@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Globe, GraduationCap, MapPin, Zap } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Zap } from "lucide-react";
 import Headline from "./Headline";
 import { doctor } from "@/content/doctor";
 import { site } from "@/content/site";
@@ -37,28 +37,13 @@ export default function Hero() {
                 <ArrowUpRight />
               </span>
             </Link>
-            <Link className="btn btn-light" href="/about">
+            <Link className="btn btn-light" href="/expertise#doctor">
               Meet {site.shortName}
             </Link>
           </div>
-          <ul className="hero-trust" data-load style={{ "--d": "680ms" }}>
-            <li>
-              <GraduationCap aria-hidden="true" />
-              {doctor.credentials.join(", ")}
-            </li>
-            <li>
-              <MapPin aria-hidden="true" />
-              {site.city}
-            </li>
-            <li>
-              <Globe aria-hidden="true" />
-              Remote advice worldwide
-            </li>
-          </ul>
         </div>
 
         <div className="stage" data-load="scale" style={{ "--d": "300ms" }}>
-          <div className="stage-ring" aria-hidden="true" />
           <div className="stage-portrait">
             <Image
               src="/images/Tariq_trumboo.jpg"

@@ -6,7 +6,6 @@ import HomeAbout from "@/components/HomeAbout";
 import Headline from "@/components/Headline";
 import Section from "@/components/Section";
 import Film from "@/components/Film";
-import RemoteFlow from "@/components/RemoteFlow";
 import ContactCta from "@/components/ContactCta";
 import BlogCard from "@/components/BlogCard";
 import PageTransition from "@/components/chrome/PageTransition";
@@ -57,9 +56,6 @@ export default function HomePage() {
           head={
             <div className="head-row" id="expertise">
               <div className="section-head">
-                <span className="eyebrow" data-reveal>
-                  Expertise
-                </span>
                 <h2 className="words">
                   <Headline text="What Dr Tramboo treats, and how." accent="and how" />
                 </h2>
@@ -77,7 +73,7 @@ export default function HomePage() {
               {railNumber(0)}
             </span>
             <span className="tag">Main focus</span>
-            <h3 style={{ fontSize: "clamp(28px, 3vw, 40px)", margin: "14px 0 12px" }}>Complex Regional Pain Syndrome</h3>
+            <h3 style={{ fontSize: "clamp(30px, 3.2vw, 42px)", margin: "14px 0 12px" }}>Complex Regional Pain Syndrome</h3>
             <p style={{ fontSize: 17 }}>{definition.summary}</p>
             <span className="link" style={{ color: "var(--mint)", marginTop: 22, alignSelf: "flex-start" }}>
               Understand CRPS
@@ -112,7 +108,6 @@ export default function HomePage() {
 
         <Section
           tone="tint"
-          eyebrow="In practice"
           title="See where the work happens."
           accent="the work"
           sub="A short film from Dr Tramboo's practice in Srinagar."
@@ -132,7 +127,6 @@ export default function HomePage() {
 
         <Section
           tone="white"
-          eyebrow="Teaching"
           title="Training other pain physicians."
           accent="pain physicians"
           sub="Hands-on workshops in basic and advanced pain procedures under ultrasound and C-arm guidance, directed by Dr Tramboo."
@@ -172,7 +166,6 @@ export default function HomePage() {
         </Section>
 
         <Section
-          eyebrow="Patient stories"
           title="What relief means to patients."
           accent="relief"
           sub="Patients describe their experience in their own words."
@@ -183,7 +176,6 @@ export default function HomePage() {
 
         <Section
           tone="white"
-          eyebrow="Writing"
           title="From the blog."
           accent="blog"
           sub="Articles on pain medicine and the treatments behind it."
@@ -198,15 +190,6 @@ export default function HomePage() {
               <BlogCard key={post.slug} post={post} />
             ))}
           </div>
-        </Section>
-
-        <Section
-          eyebrow="Remote advice"
-          title="Advice for patients anywhere."
-          accent="anywhere"
-          sub="Dr Tramboo also advises patients around the world by email and WhatsApp."
-        >
-          <RemoteFlow />
         </Section>
 
         <ContactCta />

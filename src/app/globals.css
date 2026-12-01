@@ -200,16 +200,12 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line); font-size: 13.5px; font-weight: 500; color: var(--soft); box-shadow: var(--shadow-sm); }
 .pill b { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .pill b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(44, 207, 164, 0.7); animation: ping 2.2s ease-out infinite; }
-.hero h1 { font-size: clamp(46px, 6.5vw, 94px); margin: 26px 0 0; letter-spacing: -0.045em; line-height: 0.97; }
+.hero h1 { font-size: clamp(46px, 6.5vw, 94px); font-weight: 600; margin: 26px 0 0; letter-spacing: -0.045em; line-height: 0.97; }
 .hero-lead { max-width: 50ch; margin: 28px 0 36px; font-size: 19px; color: var(--soft); }
 .hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.hero-trust { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 46px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
-.hero-trust li { display: inline-flex; align-items: center; gap: 9px; }
-.hero-trust svg { width: 18px; height: 18px; color: var(--teal); flex-shrink: 0; }
 
-.stage { position: relative; aspect-ratio: 0.92; min-height: 540px; max-height: 720px; margin-inline: auto; width: 100%; }
+.stage { position: relative; aspect-ratio: 0.92; min-height: 500px; max-height: 665px; margin-inline: auto; width: 92%; }
 .stage::before { content: ""; position: absolute; left: -4%; top: 2%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(44, 207, 164, 0.3), transparent 68%); filter: blur(12px); }
-.stage-ring { position: absolute; left: 50%; translate: -50% 0; bottom: -4%; width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(14, 124, 123, 0.28); animation: spin 70s linear infinite; }
 /* The second radius pair keeps the top a true half circle at this shape. */
 .stage-portrait { position: absolute; right: 8%; bottom: 0; width: 82%; height: 92%; overflow: hidden; border-radius: 50% 50% 44px 44px / 41% 41% 44px 44px; background: var(--tint); box-shadow: var(--shadow-lg); }
 .stage-portrait img { object-fit: cover; object-position: 70% 30%; }
@@ -550,7 +546,7 @@ a.contact-card { display: flex; }
   .hero { padding: 118px 0 50px; }
   .hero-lead { font-size: 17.5px; }
   .hero-cta .btn { width: 100%; justify-content: space-between; }
-  .stage { aspect-ratio: auto; height: 450px; min-height: 0; }
+  .stage { width: 100%; aspect-ratio: auto; height: 420px; min-height: 0; }
   .stage-portrait { border-radius: 170px 170px 36px 36px; }
   .stage-portrait .portrait-tag { left: 12px; right: 12px; bottom: 12px; gap: 10px; padding: 12px 14px; border-radius: 20px; }
   .portrait-facts { gap: 10px; padding-top: 10px; }

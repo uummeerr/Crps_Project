@@ -74,7 +74,6 @@ export default function StoryChapter({ steps }) {
       <div className="chapter-stage">
         <div className="wrap chapter-grid">
           <div>
-            <span className="eyebrow">Follow the signal</span>
             <h2 id="chapter-title">
               From a single trigger to a <span className="serif">treatment plan.</span>
             </h2>
