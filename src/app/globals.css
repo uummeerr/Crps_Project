@@ -125,8 +125,6 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
   .brand { transition: gap 0.7s var(--nav-ease) 0.04s, color 0.4s; }
   .brand-mark { overflow: visible; transition: width 0.7s var(--nav-ease) 0.04s, height 0.7s var(--nav-ease) 0.04s, box-shadow 0.5s; }
   .brand-mark img { border-radius: 50%; }
-  .brand-mark::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%;
-    background: var(--mint); box-shadow: 0 0 0 2.5px var(--night); opacity: 0; scale: 0.4; transition: opacity 0.3s, scale 0.4s var(--nav-ease); }
   .brand-text { max-width: 260px; overflow: hidden;
     transition: max-width 0.7s var(--nav-ease) 0.04s, opacity 0.45s ease 0.26s, translate 0.6s var(--nav-ease) 0.26s; }
   .nav-menu { transition: gap 0.7s var(--nav-ease) 0.04s; }
@@ -151,7 +149,6 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
   html[data-nav="compact"] .nav:not(:hover):not(:focus-within) :is(.brand, .nav-menu) { gap: 0; transition: gap 0.6s var(--nav-ease) 0.2s; }
   html[data-nav="compact"] .nav:not(:hover):not(:focus-within) .brand-mark { width: 40px; height: 40px; box-shadow: 0 0 0 2px var(--night), 0 0 0 3.5px var(--mint);
     transition: width 0.6s var(--nav-ease) 0.2s, height 0.6s var(--nav-ease) 0.2s, box-shadow 0.5s ease 0.2s; }
-  html[data-nav="compact"] .nav:not(:hover):not(:focus-within) .brand-mark::after { opacity: 1; scale: 1; transition-delay: 0.55s; }
   html[data-nav="compact"] .nav:not(:hover):not(:focus-within) .brand-text { max-width: 0; opacity: 0; translate: -8px 0;
     transition: max-width 0.6s var(--nav-ease) 0.2s, opacity 0.22s ease 0.1s, translate 0.3s ease 0.1s; }
   html[data-nav="compact"] .nav:not(:hover):not(:focus-within) .nav-links { max-width: 0; opacity: 0; translate: 0 4px; visibility: hidden;
