@@ -18,6 +18,34 @@ export const stock = {
     licence: "CC BY 3.0",
     source: "https://commons.wikimedia.org/wiki/File:Anterior_thoracic_SCS.jpg",
   },
+  crpsHand: {
+    src: "/images/stock/crps-hand.jpg",
+    alt: "A swollen, discoloured hand affected by CRPS beside the unaffected hand",
+    credit: "CRPS hand by Patientenvereniging CRPS",
+    licence: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:CRPS_002ms5.jpg",
+  },
+  scsLeads: {
+    src: "/images/stock/scs-leads.jpg",
+    alt: "X-ray showing implanted stimulator leads along the spine",
+    credit: "Spinal cord stimulator leads X-ray by Marclackey",
+    licence: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:St_Jude_medical_Spinal_Cord_Stim_leads.jpg",
+  },
+  ivInfusion: {
+    src: "/images/stock/iv-infusion.jpg",
+    alt: "A gloved clinician giving medicine into an intravenous line in a patient's arm",
+    credit: "IV line by Calleamanecer",
+    licence: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:ICU_IV_1.jpg",
+  },
+  handTherapy: {
+    src: "/images/stock/hand-therapy.jpg",
+    alt: "An occupational therapist measuring the movement of a patient's thumb",
+    credit: "Hand therapy, U.S. Air Force photo by Elizabeth Baker",
+    licence: "Public domain",
+    source: "https://commons.wikimedia.org/wiki/File:Occupational_therapist_restores_critical_skills_(6129227).jpg",
+  },
 };
 
 // Stock video clips cut together into the film behind the lower half of the

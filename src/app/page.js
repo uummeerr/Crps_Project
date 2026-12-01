@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Droplets, HandHeart, Syringe, Waves } from "lucide-react";
 import Hero from "@/components/Hero";
 import HomeAbout from "@/components/HomeAbout";
 import Headline from "@/components/Headline";
@@ -21,7 +20,14 @@ import { journey } from "@/content/journey";
 import { stock } from "@/content/stock";
 import { getPosts, toCard } from "@/lib/blog";
 
-const treatmentIcons = [Waves, Syringe, Droplets, HandHeart];
+// A photo for each treatment card, in the order of `advanced`. The C-arm is
+// the clinic's own: nerve blocks are guided by it.
+const treatmentPhotos = [
+  { ...stock.scsLeads, position: "50% 50%" },
+  { src: "/images/c-arm.jpg", alt: "C-arm X-ray machine used to guide nerve blocks", position: "50% 38%" },
+  { ...stock.ivInfusion, position: "50% 55%" },
+  { ...stock.handTherapy, position: "55% 50%" },
+];
 // Panels in the sideways gallery: the main focus, the featured treatment,
 // then the four treatments.
 const railCount = 2 + advanced.length;
@@ -68,17 +74,13 @@ export default function HomePage() {
             </div>
           }
         >
-          <Link className="card night hover rail-panel wide" href="/expertise#crps" style={{ padding: 44 }}>
-            <span className="rail-count" style={{ color: "var(--mint)" }}>
-              {railNumber(0)}
-            </span>
-            <span className="tag">Main focus</span>
-            <h3 style={{ fontSize: "clamp(30px, 3.2vw, 42px)", margin: "14px 0 12px" }}>Complex Regional Pain Syndrome</h3>
-            <p style={{ fontSize: 17 }}>{definition.summary}</p>
-            <span className="link" style={{ color: "var(--mint)", marginTop: 22, alignSelf: "flex-start" }}>
-              Understand CRPS
-              <ArrowRight aria-hidden="true" />
-            </span>
+          <Link className="photo rail-panel wide" href="/expertise#crps">
+            <Image src={stock.crpsHand.src} alt={stock.crpsHand.alt} fill sizes="(max-width: 760px) 86vw, 560px" />
+            <div className="photo-text">
+              <small>{railNumber(0)} · Main focus</small>
+              <h3>Complex Regional Pain Syndrome</h3>
+              <p>{definition.summary}</p>
+            </div>
           </Link>
 
           <Link className="photo rail-panel wide" href="/expertise#treatments">
@@ -91,15 +93,15 @@ export default function HomePage() {
           </Link>
 
           {advanced.map((item, index) => {
-            const Icon = treatmentIcons[index];
+            const photo = treatmentPhotos[index];
             return (
-              <div className="card hover spot rail-panel" key={item.title}>
-                <span className="rail-count">{railNumber(index + 2)}</span>
-                <span className="icon-badge lg" aria-hidden="true">
-                  <Icon />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+              <div className="photo rail-panel" key={item.title}>
+                <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 82vw, 430px" style={{ objectPosition: photo.position }} />
+                <div className="photo-text">
+                  <small>{railNumber(index + 2)}</small>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
               </div>
             );
           })}
