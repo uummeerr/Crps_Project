@@ -21,9 +21,6 @@ export default function HomeAbout() {
       <div className="wrap">
         <div className="about-open">
           <div>
-            <span className="eyebrow" data-reveal>
-              About
-            </span>
             <Lit as="p" className="about-lead" text={doctor.statement} accent="chronic pain" start="top 86%" end="bottom 60%" />
           </div>
           <ul className="about-facts" data-stagger>

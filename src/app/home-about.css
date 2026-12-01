@@ -45,7 +45,6 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
 .about-roles { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 72px; align-items: start; margin-top: 120px; }
 .about-title { margin-bottom: 36px; font-size: clamp(40px, 4.8vw, 68px); letter-spacing: -0.04em; }
 .about-title .role { color: var(--teal); }
-.about-meter { display: none; }
 
 .about-stack { display: flex; flex-direction: column; row-gap: var(--gap, 28px); }
 .about-card { position: relative; display: grid; grid-template-rows: auto auto; overflow: hidden; border-radius: 36px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-md); isolation: isolate; }
@@ -86,16 +85,10 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
   .about-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #06242a; opacity: calc(var(--cover, 0) * 0.3); }
 
   /* While the cards are stacking (AboutRoles.js sets data-stacking), only
-     the role of the card in front is picked out in the heading, and a small
-     counter above it shows how far through the three you are. */
+     the role of the card in front is picked out in the heading. */
   [data-stacking] .about-title .role { color: color-mix(in srgb, var(--ink) 26%, transparent);
     background: linear-gradient(var(--teal), var(--teal)) 0 94% / 0% 2px no-repeat; transition: color 0.5s, background-size 0.7s var(--ease); }
   [data-stacking] .about-title .role.on { color: var(--teal); background-size: 100% 2px; }
-  [data-stacking] .about-meter { display: flex; align-items: baseline; gap: 10px; margin-bottom: 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--dim); }
-  .about-meter b { font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: -0.04em; color: var(--teal); font-variant-numeric: tabular-nums; }
-  .about-ticks { display: flex; gap: 6px; margin-left: 12px; align-self: center; }
-  .about-ticks i { width: 34px; height: 3px; border-radius: 3px; background: var(--line); transition: background 0.5s; }
-  .about-ticks i.on { background: var(--teal); }
 }
 
 /* ---------- Smaller screens ---------- */

@@ -78,15 +78,6 @@ export default function AboutRoles({ pillars, quote, more }) {
   return (
     <div className="about-roles" data-stacking={stacking ? "" : undefined}>
       <div className="about-side">
-        <p className="about-meter" aria-hidden="true">
-          <b>{two(Math.max(0, front) + 1)}</b>
-          <span>/ {two(pillars.length)}</span>
-          <span className="about-ticks">
-            {pillars.map((pillar, index) => (
-              <i key={pillar.tag} className={index <= front ? "on" : undefined} />
-            ))}
-          </span>
-        </p>
         <h2 id="about-title" className="about-title" data-reveal>
           A {role(0)}, a {role(1)} and a {role(2)}.
         </h2>
