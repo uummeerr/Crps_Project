@@ -1,7 +1,7 @@
 // Stock photos used as stand-ins until the clinic supplies its own. Each is
 // shown on the site with a "Sample image" badge. Both licences require the
 // credit below wherever the photo is published, so either replace the photo
-// or keep the credit (the footer prints this list).
+// or keep the credit on the media credits page.
 
 export const stock = {
   dalLake: {
@@ -24,7 +24,7 @@ export const stock = {
 // home page (components/passage/Passage.js; made by
 // scripts/build-passage-film.sh, which also uses the X-ray above). All four
 // are from Pexels, whose licence allows free use and editing and does not
-// require a credit; the footer credits them anyway. The scanner is a generic
+// require a credit; the media credits page lists them. The scanner is a generic
 // one, not Dr Tramboo's equipment.
 export const footage = [
   { credit: "MRI scanner (two clips) by MART PRODUCTION", source: "https://www.pexels.com/video/mri-machine-used-for-diagnostic-7089596/" },
