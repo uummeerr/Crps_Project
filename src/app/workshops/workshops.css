@@ -1,0 +1,66 @@
+.page-head.workshop-hero {
+  padding-block: clamp(118px, 9.5vw, 146px) clamp(20px, 2vw, 28px);
+  background: linear-gradient(160deg, var(--bg) 30%, var(--tint));
+}
+
+.workshop-procedures { max-width: 46rem; margin-block-start: clamp(20px, 2.5vw, 32px); justify-content: flex-start; gap: 8px; }
+.workshop-procedures li { padding: 6px 12px; font-size: 13px; }
+
+.section.workshop-history { padding-block-start: calc(clamp(20px, 2.5vw, 32px) + clamp(12px, 1.5vw, 20px)); }
+.workshop-history .section-head h2 { margin-top: 0; font-size: clamp(42px, 5.6vw, 76px); }
+.workshop-history .section-head p { font-size: clamp(20px, 1.65vw, 23px); }
+.section.workshop-history + .cta-band {
+  margin: 0;
+  padding-block: clamp(28px, 3.5vw, 48px) clamp(48px, 6vw, 88px);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink);
+}
+.workshop-history + .cta-band .wrap { max-width: 696px; }
+.workshop-history + .cta-band::before { content: none; }
+.workshop-history + .cta-band h2 { max-width: 22ch; margin: 0 auto 14px; font-size: clamp(30px, 3.5vw, 48px); }
+.workshop-history + .cta-band .serif { color: var(--teal-deep); }
+.workshop-history + .cta-band p { margin-bottom: 20px; color: var(--soft); font-size: 16.5px; }
+.workshop-history + .cta-band .btn-mint { box-shadow: none; }
+.workshop-history + .cta-band .btn-outline { border-color: var(--line-strong); color: var(--ink); }
+.workshop-history + .cta-band .btn-outline:hover { border-color: var(--teal); color: var(--teal-deep); }
+
+.workshop-courses { gap: clamp(20px, 3vw, 36px); }
+.workshop-course.card { display: flex; flex-direction: column; padding: 0; }
+.workshop-course-media {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  aspect-ratio: 16 / 9;
+  background: var(--line);
+}
+.workshop-course-media figure { position: relative; overflow: hidden; }
+.workshop-course-media img { object-fit: cover; }
+.workshop-course-media .sample { position: absolute; bottom: 12px; left: 12px; }
+.workshop-course-details { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 32px); }
+.workshop-course h3 { margin: 0 0 10px; font-size: clamp(23px, 2.5vw, 32px); }
+.workshop-course .tag { margin-bottom: 4px; }
+.workshop-course ul {
+  display: grid;
+  gap: 4px;
+  margin-block: 16px 22px;
+  padding-inline-start: 1.2em;
+  list-style: disc;
+  color: var(--soft);
+  font-size: 15px;
+}
+.workshop-course li::marker { color: var(--teal); }
+.workshop-course-fee {
+  display: flex;
+  align-self: stretch;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.workshop-course-fee span { color: var(--dim); }
