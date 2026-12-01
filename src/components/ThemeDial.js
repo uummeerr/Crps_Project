@@ -9,7 +9,6 @@ import { useEffect, useSyncExternalStore } from "react";
 // before the first paint so there is no flash on load.
 
 const KEY = "theme";
-const BG = { light: "#f5faf8", dark: "#041317" };
 
 function read() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -35,7 +34,8 @@ export default function ThemeDial() {
 
   // Keep the browser's toolbar colour in step with the theme.
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BG[theme]);
+    const background = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", background);
   }, [theme]);
 
   function toggle(event) {
