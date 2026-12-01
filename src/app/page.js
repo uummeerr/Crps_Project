@@ -120,7 +120,6 @@ export default function HomePage() {
               loop="/images/video-loop.mp4"
               poster="/images/Happy_patient.jpg"
               title="In practice, Srinagar"
-              label="Play film"
             />
           </Progress>
         </Section>
@@ -192,7 +191,7 @@ export default function HomePage() {
           </div>
         </Section>
 
-        <ContactCta />
+        <ContactCta eyebrow={null} />
       </Passage>
     </PageTransition>
   );

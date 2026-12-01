@@ -54,7 +54,6 @@ export default function HorizontalRail({ head, count, label, children }) {
           <div className="rail-bar">
             <i />
           </div>
-          <span>Keep scrolling</span>
         </div>
       </div>
     </section>

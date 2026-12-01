@@ -82,7 +82,7 @@ export default function Film({ src, loop, poster, title, label }) {
           </span>
           <span className="film-caption">
             <strong>{title}</strong>
-            <span>{label}</span>
+            {label ? <span>{label}</span> : null}
           </span>
         </button>
       )}
