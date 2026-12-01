@@ -83,7 +83,6 @@ export default function HomePage() {
 
           <Link className="photo rail-panel wide" href="/expertise#treatments">
             <Image src={stock.scsXray.src} alt={stock.scsXray.alt} fill sizes="(max-width: 760px) 86vw, 560px" />
-            <span className="sample">Sample image</span>
             <div className="photo-text">
               <small>{railNumber(1)} · Featured treatment</small>
               <h3>{featured.title}</h3>

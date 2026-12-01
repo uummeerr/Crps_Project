@@ -12,7 +12,6 @@ export function Stats() {
             <em>{stat.suffix}</em>
           </span>
           <p>{stat.label}</p>
-          {stat.sample ? <span className="sample">Sample</span> : null}
         </div>
       ))}
     </div>
