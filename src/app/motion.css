@@ -26,8 +26,6 @@ html:active-view-transition:not([data-vt="theme"]) .theme-dial { view-transition
 ::view-transition-group(site-nav), ::view-transition-group(theme-dial) { z-index: 10; }
 
 /* A blog card's cover photo travels into the article's cover. */
-::view-transition-group(.cover-morph) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-::view-transition-old(.cover-morph), ::view-transition-new(.cover-morph) { height: 100%; object-fit: cover; }
 
 /* ---------- Intro ----------
    Shown only while layout.js's inline script has set html[data-intro="play"],

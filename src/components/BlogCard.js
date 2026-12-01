@@ -1,37 +1,7 @@
 import "@/app/blog.css";
-import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Activity,
-  ArrowRight,
-  CalendarDays,
-  Clock,
-  Droplets,
-  Dumbbell,
-  FileText,
-  FlaskConical,
-  Pill,
-  Wind,
-  Zap,
-} from "lucide-react";
-
-// A post's cover is its photo when it has one, otherwise an icon chosen by its
-// field. A field with no icon here gets the document icon.
-const fieldIcons = {
-  crps: Activity,
-  pain: Pill,
-  neuromodulation: Zap,
-  rehabilitation: Dumbbell,
-  kidney: Droplets,
-  liver: FlaskConical,
-  lungs: Wind,
-};
-
-// The name that ties a card's cover photo to the same post's cover on its
-// article page, so the photo travels from one to the other when the card is
-// opened. Used here and in app/blog/[slug]/page.js.
-export const coverName = (slug) => `post-cover-${slug}`;
+import { ArrowRight, CalendarDays, Clock, FileText } from "lucide-react";
 
 export function FieldBadge({ label, hue }) {
   return (
@@ -59,90 +29,37 @@ export function PostMeta({ post }) {
 }
 
 // One post, as a card that links to its article.
-//   featured   the large version at the top of the blog list: the photo fills
-//              the card and the text sits over it
 //   order      staggers the entrance of cards in a grid
 // Styles are in app/blog.css.
-export default function BlogCard({ post, featured = false, order = 0 }) {
-  const Icon = fieldIcons[post.field] ?? FileText;
-  const field = <span className="chip field">{post.fieldLabel}</span>;
-  const sample = post.sample ? <span className="sample">Sample</span> : null;
+export default function BlogCard({ post, order = 0 }) {
+  const byline = post.sample ? "Sample article" : post.author && `Written by ${post.author}`;
 
   return (
-    // Prefetched in full, so the article is ready the moment the card is
-    // clicked and the cover photo can travel across.
     <Link
-      className={`post${featured ? " featured" : ""}`}
+      className="post"
       href={`/blog/${post.slug}`}
       prefetch
       style={{ "--h": post.hue, "--n": order }}
     >
-      <div className={`post-cover${post.image ? " has-photo" : ""}`}>
+      <span className="post-thumb" aria-hidden="true">
         {post.image ? (
-          <ViewTransition name={coverName(post.slug)} share="cover-morph" default="none">
-            <Image
-              src={post.image.src}
-              alt={post.image.alt}
-              fill
-              sizes={featured ? "(max-width: 1240px) 100vw, 1240px" : "(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 600px"}
-            />
-          </ViewTransition>
+          <Image src={post.image.src} alt="" fill sizes="(max-width: 760px) 48px, 64px" />
         ) : (
-          <Icon aria-hidden="true" />
+          <FileText />
         )}
-        {/* On a normal card the labels sit on the photo. */}
-        {featured ? null : (
-          <>
-            <div className="post-chips">
-              {field}
-              {sample}
-            </div>
-            <span className="chip post-read">
-              <Clock aria-hidden="true" />
-              {post.minutes} min read
-            </span>
-          </>
-        )}
-      </div>
+      </span>
       <div className="post-body">
-        {featured ? (
-          <div className="post-kicker">
-            <span className="chip latest">Latest</span>
-            {field}
-            {sample}
-          </div>
-        ) : null}
-        <h3>
-          <span>{post.title}</span>
-        </h3>
-        <p>{post.excerpt}</p>
-        <div className="post-foot">
-          {featured ? (
-            <span className="post-cta">
-              Read article
-              <b aria-hidden="true">
-                <ArrowRight />
-              </b>
-            </span>
-          ) : null}
-          <div className="post-meta">
-            <span>{post.date}</span>
-            <i aria-hidden="true" />
-            <span>{post.time}</span>
-            {featured ? (
-              <>
-                <i aria-hidden="true" />
-                <span>{post.minutes} min read</span>
-              </>
-            ) : null}
-          </div>
-          {featured ? null : (
-            <span className="post-go" aria-hidden="true">
-              <ArrowRight />
-            </span>
-          )}
+        <h3>{post.title}</h3>
+        <div className="post-meta">
+          <FieldBadge label={post.fieldLabel} hue={post.hue} />
+          {byline ? <span>{byline}</span> : null}
+          <time dateTime={post.publishedAt}>{post.date}</time>
         </div>
       </div>
+      <span className="post-go">
+        View
+        <ArrowRight aria-hidden="true" />
+      </span>
     </Link>
   );
 }

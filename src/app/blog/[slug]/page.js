@@ -1,4 +1,3 @@
-import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +7,7 @@ import Section from "@/components/Section";
 import ContactCta from "@/components/ContactCta";
 import ArticleToc from "@/components/ArticleToc";
 import ShareLinks from "@/components/ShareLinks";
-import BlogCard, { coverName, FieldBadge, PostMeta } from "@/components/BlogCard";
+import BlogCard, { FieldBadge, PostMeta } from "@/components/BlogCard";
 import { doctor } from "@/content/doctor";
 import { site } from "@/content/site";
 import { getAvatar } from "@/lib/avatar";
@@ -104,11 +103,8 @@ export default async function BlogPostPage({ params }) {
       {post.image ? (
         <div className="article-cover-band">
           <div className="wrap">
-            {/* No scroll reveal here: this is where the card's photo lands. */}
             <figure className="article-cover">
-              <ViewTransition name={coverName(post.slug)} share="cover-morph" default="none">
-                <Image src={post.image.src} alt={post.image.alt} fill preload sizes="(max-width: 1240px) 100vw, 1200px" />
-              </ViewTransition>
+              <Image src={post.image.src} alt={post.image.alt} fill preload sizes="(max-width: 1240px) 100vw, 1200px" />
             </figure>
           </div>
         </div>
@@ -183,7 +179,7 @@ export default async function BlogPostPage({ params }) {
                   <ArrowUpRight />
                 </span>
               </Link>
-              <Link className="author-more" href="/about">
+              <Link className="author-more" href="/expertise#doctor">
                 About {site.shortName}
                 <ArrowRight aria-hidden="true" />
               </Link>

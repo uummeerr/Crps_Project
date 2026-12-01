@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SearchX, X } from "lucide-react";
 import BlogCard from "./BlogCard";
+import PageHeader from "./PageHeader";
 
 // The blog index: a toolbar with a filter button for each field and a search
 // box, then the posts. Filtering happens in the browser, so it is instant.
@@ -38,10 +39,7 @@ export default function BlogList({ posts, fields }) {
     });
   }, [posts, field, term]);
 
-  // The newest post is shown large only on the unfiltered list.
   const filtered = field !== "all" || Boolean(term);
-  const lead = filtered ? null : shown[0];
-  const rest = lead ? shown.slice(1) : shown;
   const activeLabel = fields.find((item) => item.key === field)?.label;
   // Changes whenever the filter does, which restarts the entrance animation.
   const view = `${field}|${term}`;
@@ -53,26 +51,12 @@ export default function BlogList({ posts, fields }) {
 
   return (
     <>
-      <div className="blog-bar">
-        <div className="filters" role="group" aria-label="Filter articles by field">
-          <button type="button" className="filter" aria-pressed={field === "all"} onClick={() => setField("all")}>
-            All
-            <b>{posts.length}</b>
-          </button>
-          {fields.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              className="filter"
-              style={{ "--h": item.hue }}
-              aria-pressed={field === item.key}
-              onClick={() => setField(item.key)}
-            >
-              {item.label}
-              <b>{item.count}</b>
-            </button>
-          ))}
-        </div>
+      <PageHeader
+        className="blog-head page-head-compact"
+        title="Writing on pain and its treatment."
+        accent="pain"
+        intro="Articles on CRPS, pain medicine and the parts of the body that pain treatment touches. Filter by field to find what you need."
+      >
         <div className="search">
           <Search aria-hidden="true" />
           <input
@@ -106,49 +90,66 @@ export default function BlogList({ posts, fields }) {
             <kbd aria-hidden="true">/</kbd>
           )}
         </div>
-      </div>
+      </PageHeader>
 
-      <div className="blog-status">
-        <p aria-live="polite">
-          <strong>{shown.length}</strong> {shown.length === 1 ? "article" : "articles"}
-          {activeLabel ? ` in ${activeLabel}` : ""}
-          {term ? ` matching “${term}”` : ""}
-        </p>
-        {filtered ? (
-          <button type="button" className="blog-reset" onClick={reset}>
-            <X aria-hidden="true" />
-            Clear filters
-          </button>
-        ) : null}
-      </div>
-
-      {shown.length ? (
-        <>
-          {lead ? (
-            <div className="blog-lead fresh" key={`lead|${view}`}>
-              <BlogCard post={lead} featured />
-            </div>
-          ) : null}
-          {rest.length ? (
-            <div className="blog-grid fresh" key={view}>
-              {rest.map((post, index) => (
-                <BlogCard key={post.slug} post={post} order={Math.min(index + (lead ? 1 : 0), 8)} />
+      <section className="section white tight blog-results" aria-label="Blog articles">
+        <div className="wrap">
+          <div className="blog-bar">
+            <div className="filters" role="group" aria-label="Filter articles by field">
+              <button type="button" className="filter" aria-pressed={field === "all"} onClick={() => setField("all")}>
+                All
+                <b>{posts.length}</b>
+              </button>
+              {fields.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className="filter"
+                  style={{ "--h": item.hue }}
+                  aria-pressed={field === item.key}
+                  onClick={() => setField(item.key)}
+                >
+                  {item.label}
+                  <b>{item.count}</b>
+                </button>
               ))}
             </div>
-          ) : null}
-        </>
-      ) : (
-        <div className="empty">
-          <span className="empty-icon" aria-hidden="true">
-            <SearchX />
-          </span>
-          <strong>No articles found</strong>
-          Try a different field or a shorter search.
-          <button type="button" className="btn btn-light" onClick={reset}>
-            Show all articles
-          </button>
+          </div>
+
+          <div className="blog-status">
+            <p aria-live="polite">
+              <strong>{shown.length}</strong> {shown.length === 1 ? "article" : "articles"}
+              {activeLabel ? ` in ${activeLabel}` : ""}
+              {term ? ` matching “${term}”` : ""}
+            </p>
+            {filtered ? (
+              <button type="button" className="blog-reset" onClick={reset}>
+                <X aria-hidden="true" />
+                Clear filters
+              </button>
+            ) : null}
+          </div>
+
+          {shown.length ? (
+            <div className="blog-grid fresh" key={view}>
+              {shown.map((post, index) => (
+                <BlogCard key={post.slug} post={post} order={Math.min(index, 8)} />
+              ))}
+            </div>
+          ) : (
+            <div className="empty">
+              <span className="empty-icon" aria-hidden="true">
+                <SearchX />
+              </span>
+              <strong>No articles found</strong>
+              Try a different field or a shorter search.
+              <button type="button" className="btn btn-light" onClick={reset}>
+                Show all articles
+              </button>
+            </div>
+          )}
         </div>
-      )}
+      </section>
     </>
   );
 }

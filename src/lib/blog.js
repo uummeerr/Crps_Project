@@ -74,9 +74,8 @@ export function getRelated(post, limit = 3) {
   return [...sameField, ...rest].slice(0, limit);
 }
 
-// The fields a card needs, without the article body. Used when posts are
-// handed to the browser for filtering.
+// The fields needed by the card and by blog search.
 export function toCard(post) {
-  const { slug, title, excerpt, field, fieldLabel, hue, date, time, minutes, sample, image } = post;
-  return { slug, title, excerpt, field, fieldLabel, hue, date, time, minutes, sample: Boolean(sample), image: image ?? null };
+  const { slug, title, excerpt, field, fieldLabel, hue, date, publishedAt, image, author, sample } = post;
+  return { slug, title, excerpt, field, fieldLabel, hue, date, publishedAt, image, author, sample };
 }
