@@ -307,17 +307,12 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .journey-steps li p { grid-column: 2; margin-top: 6px; font-size: 16px; color: rgba(255, 255, 255, 0.84); }
 
 /* Small card holding the live pain-to-relief signal (SignalLine.js). */
-.signal-card { display: grid; grid-template-rows: auto 1fr auto; gap: 14px; height: 300px; padding: 20px 22px; border-radius: 24px;
+.signal-card { display: grid; grid-template-rows: 1fr auto; gap: 14px; height: 300px; padding: 20px 22px; border-radius: 24px;
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 60px rgba(0, 0, 0, 0.25); }
 .signal-card canvas { display: block; width: 100%; height: 100%; min-height: 0; cursor: crosshair; touch-action: pan-y; }
-.signal-card-head, .signal-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+.signal-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
-.signal-live { display: inline-flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.85); }
-.signal-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(44, 207, 164, 0.18); animation: signal-pulse 2s ease-in-out infinite; }
-@keyframes signal-pulse { 50% { box-shadow: 0 0 0 7px rgba(44, 207, 164, 0); } }
-.signal-hint { font-weight: 500; letter-spacing: 0.04em; text-transform: none; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
-.signal-card-foot { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .signal-card-foot .from { color: #f0705a; }
 .signal-card-foot .to { color: var(--mint); }
 
@@ -354,8 +349,6 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .film-caption span { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
 
 /* ---------- Doctor ---------- */
-.portrait { position: relative; border-radius: 36px; overflow: hidden; aspect-ratio: 0.92; box-shadow: var(--shadow-lg); }
-.portrait img { object-fit: cover; scale: 1.1; }
 .portrait-tag { position: absolute; z-index: 2; left: 20px; bottom: 20px; right: 20px; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .portrait-tag strong { display: block; font-size: 17px; letter-spacing: -0.02em; }
 .portrait-tag span { font-size: 14px; color: var(--soft); }
@@ -391,9 +384,6 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .ticks li::before { content: ""; position: absolute; left: 0; top: 21px; width: 22px; height: 22px; border-radius: 50%; background: var(--mint-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a5a5b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
 .rows li { display: flex; justify-content: space-between; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); font-weight: 500; }
 .rows li span { color: var(--dim); font-weight: 400; text-align: right; }
-.crit li { display: grid; grid-template-columns: 62px 1fr; gap: 20px; align-items: start; padding: 26px 0; border-top: 1px solid var(--line); font-size: 19px; letter-spacing: -0.01em; }
-.crit li:last-child { border-bottom: 1px solid var(--line); }
-.crit b { font-weight: 600; font-size: 30px; letter-spacing: -0.04em; line-height: 1; color: var(--teal); font-variant-numeric: tabular-nums; }
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; padding: 26px 0; cursor: pointer; list-style: none; font-size: clamp(20px, 2vw, 25px); font-weight: 600; letter-spacing: -0.025em; transition: color 0.3s; }
@@ -577,7 +567,6 @@ a.contact-card { display: flex; }
   .film-caption { left: 20px; right: 20px; bottom: 18px; }
   .film-caption span { display: none; }
   .roles li { grid-template-columns: 1fr; gap: 2px; }
-  .crit li { grid-template-columns: 46px 1fr; font-size: 17px; }
   .cta-band { margin: 0 10px; padding: 90px 0; border-radius: 32px; }
   .cta-row .btn { width: 100%; justify-content: space-between; }
   .cta-row .btn-outline { justify-content: center; }

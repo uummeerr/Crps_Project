@@ -1,244 +1,203 @@
 import Image from "next/image";
 import {
+  ArrowDown,
+  AtSign,
   Droplets,
-  Fingerprint,
   HandHeart,
-  Layers,
-  Move,
-  Route,
+  Mail,
+  MessageCircle,
+  Phone,
   Syringe,
-  Target,
-  Thermometer,
-  Timer,
-  UserRound,
   Waves,
 } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import Headline from "@/components/Headline";
 import Journey from "@/components/Journey";
-import RemoteFlow from "@/components/RemoteFlow";
-import ContactCta from "@/components/ContactCta";
+import Progress from "@/components/fx/Progress";
 import {
-  definition,
   types,
-  budapest,
-  symptoms,
   questions,
-  clinicView,
   sourceNote,
 } from "@/content/crps";
-import { principles, featured, advanced, otherOptions } from "@/content/treatments";
+import { featured, advanced, otherOptions } from "@/content/treatments";
 import { journey } from "@/content/journey";
+import { doctor } from "@/content/doctor";
+import { site } from "@/content/site";
 import { stock } from "@/content/stock";
 import PageTransition from "@/components/chrome/PageTransition";
+import ExpertiseNav from "./ExpertiseNav";
+import "./expertise.css";
 
 export const metadata = {
   title: "Expertise: chronic pain, CRPS and neuromodulation",
   description:
-    "What Dr Tariq Tramboo treats and how: Complex Regional Pain Syndrome, its diagnosis by the Budapest criteria, spinal cord stimulation, neuromodulation, nerve blocks and rehabilitation.",
+    "What Dr Tariq Tramboo treats and how: Complex Regional Pain Syndrome, spinal cord stimulation, neuromodulation, nerve blocks and rehabilitation.",
   alternates: { canonical: "/expertise" },
 };
 
-const jump = [
-  { href: "#crps", label: "Main focus: CRPS" },
-  { href: "#diagnosis", label: "How it is diagnosed" },
-  { href: "#treatments", label: "Treatments" },
+const sections = [
+  { href: "#doctor", label: "The doctor" },
+  { href: "#crps", label: "CRPS" },
+  { href: "#symptoms", label: "Symptoms" },
   { href: "#options", label: "Other options" },
-  { href: "#questions", label: "Common questions" },
+  { href: "#pain-journey", label: "Pain journey" },
+  { href: "#treatments", label: "Services" },
+  { href: "#questions", label: "FAQs" },
+  { href: "#with-patients", label: "With patients" },
+];
+const doctorIntroduction =
+  "Pain physician in Srinagar, Kashmir, course director for hands-on procedure workshops, and chair of SpineLoop International.";
+const doctorLinks = [
+  { icon: MessageCircle, label: "WhatsApp", href: site.whatsappHref },
+  { icon: Phone, label: "Call", href: site.phoneHref },
+  { icon: Mail, label: "Email", href: `mailto:${site.email}` },
+  { icon: AtSign, label: "Twitter", href: site.twitter },
 ];
 const typeNumerals = ["I", "II", "N"];
-const categoryIcons = [Fingerprint, Thermometer, Droplets, Move];
-const principleIcons = [UserRound, Target, Timer];
 const treatmentIcons = [Waves, Syringe, Droplets, HandHeart];
 
 export default function ExpertisePage() {
   return (
     <PageTransition>
       <PageHeader
-        crumb="Expertise"
-        title="Treating pain that outlasts the injury."
-        accent="outlasts"
-        intro="Dr Tramboo treats chronic pain, with a particular focus on Complex Regional Pain Syndrome and the advanced treatments used for it."
-        jump={jump}
-      />
-
-      <Section
-        id="crps"
-        tone="white"
-        eyebrow="Main focus"
-        title="Complex Regional Pain Syndrome."
-        accent="Pain Syndrome"
-        sub={definition.summary}
+        id="doctor"
+        className="expertise-head"
+        title={doctor.name}
+        accent="Tramboo"
+        intro={doctorIntroduction}
       >
-        <div className="grid-2" data-stagger>
-          <div className="card soft">
-            <span className="icon-badge lg dark" aria-hidden="true">
-              <Route />
-            </span>
-            <span className="tag block">How it behaves</span>
-            <h3>Starts distally, beyond a single nerve</h3>
-            <p>{definition.behaviour}</p>
-          </div>
-          <div className="card soft">
-            <span className="icon-badge lg dark" aria-hidden="true">
-              <Layers />
-            </span>
-            <span className="tag block">What comes with it</span>
-            <h3>More than pain</h3>
-            <p>{definition.changes}</p>
-          </div>
-        </div>
-        <div className="grid-3" data-stagger style={{ marginTop: 22 }}>
-          {types.map((type, index) => (
-            <div className="card hover spot" data-tilt key={type.label}>
-              <span className="type-num" aria-hidden="true">
-                {typeNumerals[index]}
-              </span>
-              <span className="tag block">{type.label}</span>
-              <h3>{type.title}</h3>
-              <p>{type.text}</p>
-            </div>
+        <ul className="creds" data-stagger>
+          {doctor.credentials.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <div className="pill-links" data-reveal style={{ marginTop: 30 }}>
+          {doctorLinks.map(({ icon: Icon, label, href }) => (
+            <a className="pill-link" key={label} href={href}>
+              <Icon aria-hidden="true" />
+              {label}
+            </a>
           ))}
         </div>
-      </Section>
+      </PageHeader>
+      <ExpertiseNav sections={sections} />
 
-      <Journey steps={journey} />
-
-      <section className="section tint" id="diagnosis">
-        <div className="wrap split top">
-          <div className="sticky">
-            <span className="eyebrow" data-reveal>
-              Diagnosis
-            </span>
-            <h2 className="words" style={{ fontSize: "clamp(34px, 4.6vw, 62px)", margin: "18px 0 22px" }}>
-              <Headline text="The Budapest criteria." accent="Budapest" />
-            </h2>
-            <p data-reveal style={{ color: "var(--soft)", fontSize: 18.5, maxWidth: "48ch", marginBottom: 34 }}>
-              {budapest.intro}
-            </p>
-            <ol className="crit" data-stagger>
-              {budapest.criteria.map((text, index) => (
-                <li key={text}>
-                  <b>{index + 1}</b>
-                  <span>{text}</span>
-                </li>
+      <section id="crps" className="section white" aria-labelledby="crps-title">
+        <div className="wrap">
+          <div className="crps-opening">
+            <div className="crps-intro">
+              <h2 id="crps-title" className="words">
+                <Headline text="Complex Regional Pain Syndrome." accent="Pain Syndrome" />
+              </h2>
+              <p data-reveal>
+                CRPS causes lasting pain, usually in an arm or a leg. After an injury, the pain can be much stronger or last much longer than expected. Sometimes the trigger is unclear.
+              </p>
+              <a className="btn btn-primary" href="#symptoms" data-reveal>
+                See the signs
+                <span className="btn-dot" aria-hidden="true"><ArrowDown /></span>
+              </a>
+            </div>
+            <div className="crps-hook" data-reveal="right">
+              <h3>When even a <span>bedsheet hurts.</span></h3>
+              <p>For some people with CRPS, the light brush of fabric can feel painful. Clinicians call this allodynia.</p>
+            </div>
+          </div>
+          <section id="symptoms" className="crps-subsection" aria-labelledby="symptoms-title">
+            <div className="section-head">
+              <h3 id="symptoms-title" className="words">
+                <Headline text="Signs to watch for." accent="watch for" />
+              </h3>
+              <p data-reveal>
+                Signs may include persistent burning pain, pain from light touch, swelling or changes in skin colour or temperature, and stiffness in the affected limb.
+              </p>
+            </div>
+          </section>
+          <div className="grid-3 crps-types" data-stagger>
+            {types.map((type, index) => (
+              <div className="card hover spot" data-tilt key={type.label}>
+                <span className="type-num" aria-hidden="true">
+                  {typeNumerals[index]}
+                </span>
+                <span className="tag block">{type.label}</span>
+                <h3>{type.title}</h3>
+                <p>{type.text}</p>
+              </div>
+            ))}
+          </div>
+          <section id="options" className="crps-subsection" aria-labelledby="options-title">
+            <div className="section-head">
+              <h3 id="options-title" className="words">
+                <Headline text="What else a plan may include." accent="may include" />
+              </h3>
+              <p data-reveal>
+                Medications used for CRPS are usually meant to deal with neuropathic pain. Depending on the patient, a plan may also draw on the following.
+              </p>
+            </div>
+            <ul className="chips" data-stagger>
+              {otherOptions.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </ol>
-          </div>
-          <div className="grid-2" data-stagger>
-            {budapest.categories.map((category, index) => {
-              const Icon = categoryIcons[index];
-              return (
-                <div className="card hover spot" key={category.title}>
-                  <span className="icon-badge lg" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <span className="tag block">Category {index + 1}</span>
-                  <h3>{category.title}</h3>
-                  <p>{category.text}</p>
-                </div>
-              );
-            })}
-          </div>
+            </ul>
+            <a className="link crps-journey-link" href="#pain-journey" data-reveal>
+              Follow the pain journey <ArrowDown aria-hidden="true" />
+            </a>
+          </section>
         </div>
       </section>
 
-      <Section id="symptoms" tone="white" eyebrow="Symptoms" title="Signs to watch for." accent="watch for">
-        <div className="split top">
-          <ul className="ticks" data-stagger>
-            {symptoms.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <div className="card night" data-reveal="right" style={{ padding: 46 }}>
-            <span className="tag">In Dr Tramboo&apos;s words</span>
-            <p className="quote" style={{ margin: "20px 0 22px", color: "#fff" }}>
-              “{clinicView.quote}”
-            </p>
-            <p>{clinicView.text}</p>
-          </div>
-        </div>
-      </Section>
+      <Journey steps={journey} />
 
       <Section
         id="treatments"
-        eyebrow="Treatments"
         title="The most advanced treatments possible."
         accent="treatments"
         sub="The goal is pain relief and restored function, with a plan tailored to each patient and started as early as possible."
       >
-        <div className="grid-3" data-stagger>
-          {principles.map((item, index) => {
-            const Icon = principleIcons[index];
-            return (
-              <div className="card soft" key={item.title}>
-                <span className="icon-badge lg dark" aria-hidden="true">
-                  <Icon />
-                </span>
-                <span className="tag block">{item.label}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+        <Progress as="ul" className="treatment-trail" start="top 78%" end="bottom 62%" aria-label="Treatment options">
+          <li className="treatment-stop">
+            <div className="card feature" data-reveal>
+              <div className="feature-body">
+                <span className="tag">{featured.label}</span>
+                <h3>{featured.title}</h3>
+                <p>{featured.text}</p>
               </div>
-            );
-          })}
-        </div>
-
-        <div className="card feature" data-reveal style={{ marginTop: 22 }}>
-          <div className="feature-body">
-            <span className="tag">{featured.label}</span>
-            <h3>{featured.title}</h3>
-            <p>{featured.text}</p>
-          </div>
-          <div className="feature-media">
-            <Image src={stock.scsXray.src} alt={stock.scsXray.alt} fill sizes="(max-width: 1080px) 100vw, 560px" data-parallax="0.06" />
-            <span className="sample">Sample image</span>
-          </div>
-        </div>
-
-        <div className="grid-2" data-stagger style={{ marginTop: 22 }}>
+              <div className="feature-media">
+                <Image src={stock.scsXray.src} alt={stock.scsXray.alt} fill sizes="(max-width: 1080px) 100vw, 560px" data-parallax="0.06" />
+                <span className="sample">Sample image</span>
+              </div>
+            </div>
+          </li>
           {advanced.map((item, index) => {
             const Icon = treatmentIcons[index];
             return (
-              <div className="card hover spot" data-tilt key={item.title}>
-                <span className="icon-badge lg" aria-hidden="true">
-                  <Icon />
-                </span>
-                <span className="tag block">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                {item.steps ? (
-                  <ol className="steps-inline">
-                    {item.steps.map((step, stepIndex) => (
-                      <li key={step}>
-                        <b>{stepIndex + 1}</b>
-                        {step}
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-              </div>
+              <li className="treatment-stop" key={item.title}>
+                <div className="card hover spot treatment-card" data-reveal>
+                  <span className="icon-badge" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                    {item.steps ? (
+                      <ol className="steps-inline">
+                        {item.steps.map((step, stepIndex) => (
+                          <li key={step}>
+                            <b>{stepIndex + 1}</b>
+                            {step}
+                          </li>
+                        ))}
+                      </ol>
+                    ) : null}
+                  </div>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </Progress>
       </Section>
 
-      <Section
-        id="options"
-        tone="tint"
-        eyebrow="Other options"
-        title="What else a plan may include."
-        accent="may include"
-        sub="Medications used for CRPS are usually meant to deal with neuropathic pain. Depending on the patient, a plan may also draw on the following."
-      >
-        <ul className="chips" data-stagger>
-          {otherOptions.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="questions" tone="white" eyebrow="Questions" title="Common questions about CRPS." accent="questions">
+      <Section id="questions" tone="white" title="Common questions about CRPS." accent="questions">
         <div className="faq" data-reveal>
           {questions.map((item) => (
             <details key={item.q}>
@@ -253,21 +212,17 @@ export default function ExpertisePage() {
         <p className="note">{sourceNote}</p>
       </Section>
 
-      <Section
-        id="remote"
-        eyebrow="Remote advice"
-        title="Advice for patients anywhere."
-        accent="anywhere"
-        sub="Dr Tramboo also advises patients around the world by email and WhatsApp."
-      >
-        <RemoteFlow />
+      <Section id="with-patients" tone="tint" title="A moment together in Srinagar." accent="together">
+        <div className="photo tall" data-reveal="scale">
+          <Image
+            src="/images/Happy_patient.jpg"
+            alt="Dr Tramboo standing with a group of people in a clinic reception"
+            fill
+            sizes="(max-width: 1240px) 100vw, 1240px"
+            data-parallax="0.06"
+          />
+        </div>
       </Section>
-
-      <ContactCta
-        title="Discuss your treatment."
-        accent="treatment"
-        text="Send your history and reports on WhatsApp or email for advice on next steps."
-      />
     </PageTransition>
   );
 }

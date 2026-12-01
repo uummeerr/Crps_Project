@@ -1,16 +1,12 @@
 import Headline from "./Headline";
 import SignalLine from "./SignalLine";
 
-// "The signal, traced" on the expertise page: the four steps from trigger to
-// treatment plan, listed, beside a small card with a live pain-to-relief signal.
+// The four steps from trigger to treatment plan, alongside the pain-to-relief signal.
 export default function Journey({ steps }) {
   return (
-    <section className="journey" aria-labelledby="journey-title">
+    <section className="journey" id="pain-journey" aria-labelledby="journey-title">
       <div className="wrap journey-grid">
         <div>
-          <span className="eyebrow" data-reveal>
-            The signal, traced
-          </span>
           <h2 className="words" id="journey-title">
             <Headline text="From a single trigger to a treatment plan." accent="treatment plan" />
           </h2>

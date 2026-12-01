@@ -44,7 +44,7 @@ export default function HomeAbout() {
           </ul>
         </div>
 
-        <AboutRoles pillars={pillars} quote={doctor.quote} more={{ href: "/about", label: `More about ${site.shortName}` }} />
+        <AboutRoles pillars={pillars} quote={doctor.quote} more={{ href: "/expertise#doctor", label: `More about ${site.shortName}` }} />
       </div>
     </Progress>
   );

@@ -175,10 +175,6 @@ export default function SignalLine() {
 
   return (
     <div className="signal-card" ref={wrapRef} aria-hidden="true">
-      <div className="signal-card-head">
-        <span className="signal-live">Live signal</span>
-        <span className="signal-hint">Hover to quiet it</span>
-      </div>
       <canvas ref={canvasRef} />
       <div className="signal-card-foot">
         <span className="from">Pain</span>

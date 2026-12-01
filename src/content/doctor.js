@@ -1,4 +1,4 @@
-// Everything about the doctor, used on the home and About pages. Merges the bio post, the bio page and
+// Details about the doctor, used on the homepage and Expertise page. Merges the bio post, the bio page and
 // the Twitter post from the previous site.
 
 export const doctor = {
@@ -22,7 +22,7 @@ export const doctor = {
 };
 
 // What he does, drawn from the three roles the previous site described. Used
-// by the About section on the home page and by the About page.
+// by the About section on the home page.
 export const pillars = [
   {
     tag: "Physician",

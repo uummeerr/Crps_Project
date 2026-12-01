@@ -24,7 +24,6 @@ export const site = {
 // Links in the top menu. Contact is not listed here because the "Book a
 // consultation" button beside the menu already goes to the contact page.
 export const nav = [
-  { href: "/about", label: "About" },
   { href: "/expertise", label: "Expertise" },
   { href: "/workshops", label: "Workshops" },
   { href: "/blog", label: "Blog" },
