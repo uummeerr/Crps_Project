@@ -17,7 +17,7 @@ npm run lint
 
 | Path | What it holds |
 | --- | --- |
-| `src/app/` | Pages (home, about, expertise, workshops, blog, contact), the sitemap and robots file, and the stylesheets |
+| `src/app/` | Pages (home, expertise, workshops, blog, contact, media credits), the sitemap and robots file, and the stylesheets |
 | `src/components/` | Page sections and shared pieces (menu, footer, theme switch, scroll effects) |
 | `src/content/` | All the text: the doctor's details, treatments, workshops, blog posts, sample figures |
 | `src/lib/` | Helpers: blog loading, scroll measurement (GSAP), smooth scrolling (Lenis) |
@@ -27,12 +27,24 @@ npm run lint
 
 Contact details, the menu and the site name are set once in `src/content/site.js`.
 
+## Blog layout reference
+
+The Blog, Expertise, and Workshops hero titles use `clamp(29px, 3.65vw, 52px)` in [`src/app/globals.css`](src/app/globals.css). The Blog title uses font weight `800`. The footer has `32px` of top padding in the same file.
+
+The previous consultation section dimensions are saved here for reference.
+
+| Element | Saved setting |
+| --- | --- |
+| Consultation section | Centered, with width `min(960px, 100% - 32px)` and vertical padding `clamp(40px, 5vw, 72px)` |
+| Consultation title | `clamp(32px, 4.4vw, 62px)` with a maximum line width of `22ch` |
+| Space below the consultation section | Bottom margin `clamp(24px, 3vw, 40px)` before the footer |
+
 ## Before launch
 
 Some content is placeholder and is marked on the site with a "Sample" badge:
 
 - the headline figures and patient testimonials in `src/content/proof.js`
-- the stock photos and film footage listed in `src/content/stock.js` (their credits are printed in the footer)
+- the stock photos and film footage listed in `src/content/stock.js` (credited on `/media-credits`)
 
 ## Motion and accessibility
 
