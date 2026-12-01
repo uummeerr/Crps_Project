@@ -12,9 +12,11 @@ export default function ContactCta({
   return (
     <section className="cta-band" aria-labelledby="cta-title">
       <div className="wrap">
-        <span className="eyebrow plain" data-reveal>
-          {eyebrow}
-        </span>
+        {eyebrow ? (
+          <span className="eyebrow plain" data-reveal>
+            {eyebrow}
+          </span>
+        ) : null}
         {/* The headline fills in word by word as the band scrolls into view. */}
         <Lit as="h2" id="cta-title" text={title} accent={accent} start="top 90%" end="top 36%" />
         <p data-reveal style={{ "--d": "120ms" }}>

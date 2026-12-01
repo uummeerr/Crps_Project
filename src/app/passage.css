@@ -2,7 +2,7 @@
    signal" to "Book a consultation" (components/passage/Passage.js). Imported
    by that component, so it loads after globals.css and motion.css.
 
-   Everything here waits for <html data-passage="on">, which Passage.js sets
+   The film styles wait for <html data-passage="on">, which Passage.js sets
    once the film's first frame has arrived. Without it (reduced motion, data
    saver, no JavaScript, a failed load) none of these rules apply and the page
    is as it was.
@@ -12,6 +12,25 @@
    `html[data-passage="on"] .passage` as well as for the dark theme. */
 
 .passage-film { display: none; }
+
+html[data-theme="light"] .passage > .cta-band {
+  color-scheme: light;
+  background: var(--cta-page-surface);
+  color: var(--cta-page-ink);
+}
+html[data-theme="light"] .passage > .cta-band::before { content: none; }
+html[data-theme="light"] .passage > .cta-band :is(.eyebrow, .serif) { color: var(--cta-page-accent); }
+html[data-theme="light"] .passage > .cta-band p {
+  color: color-mix(in srgb, var(--cta-page-ink) 82%, var(--cta-page-surface));
+}
+html[data-theme="light"] .passage > .cta-band .btn-outline {
+  border-color: color-mix(in srgb, var(--cta-page-ink) 54%, var(--cta-page-surface));
+  color: var(--cta-page-ink);
+}
+html[data-theme="light"] .passage > .cta-band .btn-outline:hover {
+  border-color: var(--cta-page-accent);
+  color: var(--cta-page-accent);
+}
 
 /* The bottom padding matches the closing band's side margins, so the band
    sits inside the dark area with the same gap all round. */
@@ -41,7 +60,6 @@ html[data-passage="on"] .passage :is(.section-head, .chapter-stage, .rail-foot) 
 html[data-passage="on"] .passage :is(.card, .post, .flow li) { background: color-mix(in srgb, var(--surface) 78%, transparent); }
 html[data-passage="on"] .passage .card.soft { background: color-mix(in srgb, var(--tint) 74%, transparent); }
 html[data-passage="on"] .passage .card.night { background: color-mix(in srgb, var(--night) 78%, transparent); }
-html[data-passage="on"] .passage .cta-band { background: color-mix(in srgb, var(--night) 50%, transparent); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
 
 @media (max-width: 1080px) {
   /* Here "Follow the signal" is a long list rather than one pinned screen,

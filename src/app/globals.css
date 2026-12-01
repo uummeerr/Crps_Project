@@ -24,6 +24,11 @@
   --sky: #dcebff;
   --night: #06242a;
   --night-soft: #0c343b;
+  /* Resolve the closing band's palette before the homepage film overrides the page tokens. */
+  --cta-night: var(--night);
+  --cta-page-surface: var(--surface);
+  --cta-page-ink: var(--ink);
+  --cta-page-accent: var(--teal-deep);
 
   --radius: 28px;
   --radius-sm: 18px;
@@ -672,8 +677,9 @@ html[data-theme="dark"] .faq details[open] summary i::after { background: #0a5a5
 html[data-theme="dark"] :is(.card.night, .feature),
 html[data-passage="on"] .passage .card.night { border-color: var(--line); }
 html[data-theme="dark"] .cta-band { box-shadow: inset 0 0 0 1px var(--line); }
+html[data-theme="dark"] .cta-band::before { background: radial-gradient(closest-side, rgba(44, 207, 164, 0.24), rgba(14, 124, 123, 0.16) 50%, transparent); }
 @media (max-width: 1020px) {
-  html[data-theme="dark"] .nav-menu { background: rgba(8, 30, 35, 0.96); }
+  html[data-theme="dark"] .nav-menu { background: color-mix(in srgb, var(--surface) 96%, transparent); }
 }
 
 /* ---------- Theme dial ----------
