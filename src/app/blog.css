@@ -80,11 +80,6 @@
 .post:is(:hover, :focus-visible) .post-go { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .post:is(:hover, :focus-visible) .post-go svg { rotate: -35deg; }
 
-@media (min-width: 1081px) {
-  /* The toolbar stays in reach, just under the menu bar, while the list scrolls. */
-  .blog-bar { position: sticky; top: 84px; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 12px 30px rgba(10, 42, 45, 0.07); }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .search kbd { display: grid; }
   .post:hover { translate: 0 -6px; border-color: hsl(var(--h, 176) 50% 46% / 0.55); box-shadow: var(--shadow-md), 0 28px 50px -28px hsl(var(--h, 176) 70% 36% / 0.55); }
