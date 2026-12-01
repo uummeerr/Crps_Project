@@ -401,12 +401,31 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .flow p { color: var(--soft); font-size: 16px; }
 
 /* ---------- Contact ---------- */
-.contact-card { display: flex; flex-direction: column; gap: 6px; min-height: 250px; }
-.contact-card .big { margin-top: auto; padding-top: 30px; font-size: clamp(24px, 2.3vw, 31px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; overflow-wrap: anywhere; }
-.contact-card .big.small { font-size: clamp(19px, 1.7vw, 23px); letter-spacing: -0.02em; }
+.contact-layout { gap: clamp(22px, 4vw, 56px); }
+.contact-title { max-width: 16ch; margin-block-end: 112px; font-size: clamp(34px, 4.2vw, 56px); }
+.contact-layout .photo { min-height: clamp(460px, 38vw, 540px); }
+.contact-layout .photo img { scale: 1.04; object-position: center; }
+@media (min-width: 761px) {
+  .grid-2.contact-layout { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+}
+.contact-details { display: grid; gap: 8px; }
+.card.contact-card {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) 16px; align-items: center;
+  gap: 10px; padding: 10px clamp(10px, 1.2vw, 16px); border-radius: var(--radius-sm);
+  background: transparent; box-shadow: none; transition: background-color 0.25s, border-color 0.25s;
+}
+.contact-card:is(:hover, :focus-visible) { background-color: color-mix(in srgb, var(--mint) var(--contact-fill-strength, 55%), var(--surface)); border-color: var(--teal); }
+.contact-card:is(:hover, :focus-visible) .tag { color: var(--teal-deep); }
+html[data-theme="dark"] .contact-card { --contact-fill-strength: 28%; }
+.contact-card .icon-badge { width: 34px; height: 34px; border-radius: 10px; }
+.contact-card .icon-badge svg, .contact-arrow { width: 16px; height: 16px; }
+.contact-card .tag { font-size: 11px; }
+.contact-value { display: block; font-size: clamp(16px, 1.6vw, 20px); font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+.contact-card p { margin-top: 3px; font-size: 13px; line-height: 1.4; }
+.contact-arrow { color: var(--teal-deep); }
 
 /* ---------- Closing call to action ---------- */
-.cta-band { position: relative; isolation: isolate; overflow: hidden; margin: 0 16px; padding: 130px 0; border-radius: 44px; background: var(--night); color: #fff; text-align: center; }
+.cta-band { --night: var(--cta-night); position: relative; isolation: isolate; overflow: hidden; margin: 0 16px; padding: 130px 0; border-radius: 44px; background: var(--night); color: #fff; text-align: center; }
 .cta-band::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -46%; width: 1200px; height: 720px; translate: -50% 0; border-radius: 50%; filter: blur(60px);
   background: radial-gradient(closest-side, rgba(44, 207, 164, 0.5), rgba(14, 124, 123, 0.3) 50%, transparent); animation: breathe 7s ease-in-out infinite; }
 .cta-band .eyebrow { color: var(--mint); justify-content: center; }
@@ -453,9 +472,8 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .pill-link svg { width: 17px; height: 17px; color: var(--teal); }
 .pill-link:hover { border-color: var(--teal); color: var(--teal-deep); translate: 0 -2px; }
 a.card, a.photo { display: block; }
-a.contact-card { display: flex; }
 /* ---------- Sample images ---------- */
-.photo > .sample, .feature-media > .sample, .portrait > .sample { position: absolute; z-index: 3; top: 16px; right: 16px; }
+.photo > .sample, .feature-media > .sample { position: absolute; z-index: 3; top: 16px; right: 16px; }
 
 /* Blog styles (list, cards and article page) live in blog.css. */
 
@@ -568,6 +586,7 @@ a.contact-card { display: flex; }
   .cta-row .btn-outline { justify-content: center; }
   .page-head { padding: 136px 0 60px; }
   .photo, .photo.tall { min-height: 340px; }
+  .contact-layout .photo { min-height: 380px; }
   .type-card { grid-template-columns: 1fr; }
   .quote-card { padding: 30px 26px; }
   .span-2 { grid-column: auto; }

@@ -1,10 +1,8 @@
 import Image from "next/image";
-import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Mail, MessageCircle, Phone } from "lucide-react";
+import Headline from "@/components/Headline";
 import PageHeader from "@/components/PageHeader";
-import Section from "@/components/Section";
-import RemoteFlow from "@/components/RemoteFlow";
 import { site } from "@/content/site";
-import { stock } from "@/content/stock";
 import PageTransition from "@/components/chrome/PageTransition";
 
 export const metadata = {
@@ -14,12 +12,6 @@ export const metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const toSend = [
-  "A short history of the injury or the start of the pain",
-  "Current symptoms and how long they have lasted",
-  "Reports, scans and details of treatment so far",
-];
-
 const channels = [
   {
     icon: MessageCircle,
@@ -27,7 +19,6 @@ const channels = [
     value: site.phoneDisplay,
     note: "The quickest way to send reports and photos.",
     href: site.whatsappHref,
-    night: true,
   },
   {
     icon: Phone,
@@ -42,7 +33,13 @@ const channels = [
     value: site.email,
     note: "For detailed histories and workshop enquiries.",
     href: `mailto:${site.email}`,
-    small: true,
+  },
+  {
+    icon: CalendarClock,
+    label: "Remote Expertise",
+    value: "Book a Call",
+    note: "Request available dates and times in India Standard Time (IST, UTC+5:30).",
+    href: `${site.whatsappHref}?text=${encodeURIComponent("I'd like to book a remote consultation. Could you share the available dates and times in India Standard Time (IST)?")}`,
   },
 ];
 
@@ -50,69 +47,51 @@ export default function ContactPage() {
   return (
     <PageTransition>
       <PageHeader
-        crumb="Contact"
+        className="page-head-compact contact-head"
         title="Book a consultation."
-        accent="consultation"
-        intro={`${site.shortName} sees patients at ${site.practice.name} in Srinagar. Send your information on WhatsApp or email; patients outside India can also be advised remotely.`}
+        accent="consultation."
+        intro={`${site.shortName} sees patients at ${site.practice.name} in Srinagar and offers remote consultations worldwide. Send a short history and any reports by WhatsApp or email so he can review your case and advise on next steps.`}
       />
 
-      <Section tone="white" tight>
-        <div className="grid-3" data-stagger>
-          {channels.map((channel) => (
-            <a
-              className={`card hover spot contact-card${channel.night ? " night" : ""}`}
-              key={channel.label}
-              href={channel.href}
-            >
-              <span className={`icon-badge lg${channel.night ? "" : " dark"}`} aria-hidden="true">
-                <channel.icon />
-              </span>
-              <span className="card-arrow" aria-hidden="true">
-                <ArrowUpRight />
-              </span>
-              <span style={{ marginTop: "auto", paddingTop: 30 }}>
-                <span className="tag">{channel.label}</span>
-                <span className={`big${channel.small ? " small" : ""}`} style={{ display: "block", paddingTop: 8 }}>
-                  {channel.value}
-                </span>
-              </span>
-              <p style={{ marginTop: 10 }}>{channel.note}</p>
-            </a>
-          ))}
-        </div>
-      </Section>
-
-      <Section eyebrow="Before you write" title="What to send, and where to find us." accent="where to find us">
-        <div className="grid-2">
-          <div className="card" data-reveal style={{ padding: 44 }}>
-            <span className="tag">What to send</span>
-            <ul className="ticks" style={{ marginTop: 20 }}>
-              {toSend.map((item) => (
-                <li key={item}>{item}</li>
+      <section className="section white tight" aria-labelledby="contact-details-title">
+        <div className="wrap grid-2 contact-layout">
+          <div className="contact-panel">
+            <h2 id="contact-details-title" className="words contact-title">
+              <Headline text="Contact details and clinic location." accent="clinic location" />
+            </h2>
+            <ul className="contact-details" aria-label="Contact options" data-stagger>
+              {channels.map(({ icon: Icon, label, value, note, href }) => (
+                <li key={label}>
+                  <a className="card contact-card" href={href}>
+                    <span className="icon-badge" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <div>
+                      <span className="tag">{label}</span>
+                      <span className="contact-value">{value}</span>
+                      <p>{note}</p>
+                    </div>
+                    <ArrowUpRight className="contact-arrow" aria-hidden="true" />
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
-          <div className="photo" data-reveal style={{ "--d": "120ms" }}>
-            <Image src={stock.dalLake.src} alt={stock.dalLake.alt} fill sizes="(max-width: 760px) 100vw, 600px" data-parallax="0.07" />
-            <span className="sample">Sample image</span>
-            <div className="photo-text">
-              <small>The clinic</small>
+          <figure className="photo" data-reveal style={{ "--d": "120ms" }}>
+            <Image
+              src="/images/relief-pain-clinic.png"
+              alt="Building entrance with a Relief Pain Clinic sign"
+              fill
+              loading="eager"
+              sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1304px) 57vw, 700px"
+            />
+            <figcaption className="photo-text">
               <h3>{site.practice.name}</h3>
               <p>{site.practice.location}</p>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </div>
-      </Section>
-
-      <Section
-        tone="tint"
-        eyebrow="Remote advice"
-        title="Cannot travel? Start from home."
-        accent="from home"
-        sub="Dr Tramboo also advises patients around the world by email and WhatsApp."
-      >
-        <RemoteFlow />
-      </Section>
+      </section>
     </PageTransition>
   );
 }
