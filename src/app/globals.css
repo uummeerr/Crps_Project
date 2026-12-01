@@ -95,7 +95,7 @@ ul, ol { list-style: none; padding: 0; }
 .link:hover { background-size: 0 1.5px; background-position: 100% 100%; gap: 12px; }
 
 /* ---------- Navigation ---------- */
-.nav { position: fixed; z-index: 50; top: calc(18px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50% 0; width: min(1120px, 100% - 32px);
+.nav { --nav-top: calc(26px + env(safe-area-inset-top, 0px)); position: fixed; z-index: 50; top: var(--nav-top); left: 50%; translate: -50% 0; width: min(1120px, 100% - 32px);
   transition: translate 0.6s var(--ease), top 0.5s var(--ease); }
 .nav-shell { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; padding: 8px 8px 8px 14px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.9); backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6);
@@ -132,13 +132,13 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
   .nav .nav-cta span { transition: rotate 0.5s var(--ease), background 0.5s ease 0.04s, color 0.5s ease 0.04s; }
 
   html[data-nav="compact"] .nav:not(:hover):not(:focus-within) {
-    top: calc(14px + env(safe-area-inset-top, 0px));
+    top: calc(var(--nav-top) - 4px);
     width: calc(var(--nav-cta-w, 222px) + 64px);
     transition: translate 0.6s var(--ease), top 0.6s var(--nav-ease) 0.2s, width 0.6s var(--nav-ease) 0.2s;
   }
   html[data-nav="compact"] .nav:not(:hover):not(:focus-within) .nav-shell {
     height: 56px; padding: 6px; gap: 10px;
-    background: rgba(6, 36, 42, 0.86); border-color: rgba(255, 255, 255, 0.08);
+    background: var(--nav-compact-bg, rgba(6, 36, 42, 0.86)); border-color: rgba(255, 255, 255, 0.08);
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 18px 40px rgba(6, 36, 42, 0.28), 0 2px 6px rgba(6, 36, 42, 0.18);
     transition: height 0.6s var(--nav-ease) 0.2s, padding 0.6s var(--nav-ease) 0.2s, gap 0.6s var(--nav-ease) 0.2s,
       background 0.5s ease 0.2s, border-color 0.5s ease 0.2s, box-shadow 0.5s ease 0.2s;
@@ -157,7 +157,7 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
     transition: rotate 0.5s var(--ease), background 0.5s ease 0.2s, color 0.5s ease 0.2s; }
 }
 @media (max-width: 1020px) {
-  html[data-nav-away] .nav:not(.open):not(:focus-within) { translate: -50% calc(-100% - 40px); }
+  html[data-nav-away] .nav:not(.open):not(:focus-within) { translate: -50% calc(-100% - var(--nav-top) - 14px); }
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font-size: 16.5px; font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; }
 .brand-mark { position: relative; display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--tint); flex-shrink: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--mint); }
@@ -546,7 +546,7 @@ a.contact-card { display: flex; }
   .nav-shell { padding-left: 12px; }
   .nav-menu { display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; border-radius: 28px;
     background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: var(--shadow-lg);
-    max-height: calc(100dvh - 120px); overflow-y: auto; overscroll-behavior: contain; }
+    max-height: calc(100dvh - var(--nav-top) - 102px); overflow-y: auto; overscroll-behavior: contain; }
   .nav.open .nav-menu { display: flex; animation: menu-in 0.45s var(--ease) backwards; }
   .nav-links { flex-direction: column; align-items: stretch; margin: 0; gap: 2px; }
   .nav-links a { justify-content: space-between; min-height: 54px; padding: 0 18px; border-radius: 16px; font-size: 17px; }
