@@ -276,13 +276,13 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 /* Marks figures and quotes that are samples, to be replaced before launch. */
 .sample { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #fff4d6; color: #7a5200; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .stat .sample { position: absolute; top: 14px; right: 14px; }
-.testi { display: flex; flex-direction: column; gap: 22px; }
-.testi blockquote { font-size: 19px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink); }
-.testi-quote { width: 36px; height: 36px; color: var(--mint); }
-.testi footer { display: flex; align-items: center; gap: 13px; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); }
+.testi { display: flex; flex-direction: column; gap: 20px; padding: 30px; box-shadow: none; }
+.testi header { display: flex; align-items: center; gap: 12px; }
+.testi .avatar { width: 40px; height: 40px; font-size: 15px; }
+.testi blockquote { font-size: 17px; line-height: 1.6; letter-spacing: -0.01em; color: var(--soft); }
 .avatar { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--mint-soft); color: var(--teal-deep); font-weight: 700; flex-shrink: 0; }
-.testi cite { font-style: normal; font-weight: 600; font-size: 15.5px; display: block; color: var(--ink); }
-.testi footer span:not(.sample) { font-size: 14px; color: var(--dim); }
+.testi cite { font-style: normal; font-weight: 600; font-size: 15.5px; line-height: 1.3; display: block; color: var(--ink); }
+.testi header span span { display: block; font-size: 13.5px; color: var(--dim); }
 
 /* ---------- About CRPS blocks ---------- */
 .type-card { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; padding: 28px; }

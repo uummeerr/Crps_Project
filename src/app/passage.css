@@ -60,6 +60,8 @@ html[data-passage="on"] .passage :is(.section-head, .chapter-stage, .rail-foot) 
 html[data-passage="on"] .passage :is(.card, .post, .flow li) { background: color-mix(in srgb, var(--surface) 78%, transparent); }
 html[data-passage="on"] .passage .card.soft { background: color-mix(in srgb, var(--tint) 74%, transparent); }
 html[data-passage="on"] .passage .card.night { background: color-mix(in srgb, var(--night) 78%, transparent); }
+/* Patient testimonials stay fully opaque over the film. */
+html[data-passage="on"] .passage .card.testi { background: var(--surface); }
 
 @media (max-width: 1080px) {
   /* Here "Follow the signal" is a long list rather than one pinned screen,
