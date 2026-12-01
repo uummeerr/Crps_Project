@@ -63,6 +63,13 @@ export default function Footer({ avatar }) {
           <Link href="/media-credits">Media credits</Link>
           <span>Information on this site is educational and does not replace medical advice.</span>
         </div>
+
+        <a className="footer-credit" href="https://www.blumargins.com/" target="_blank" rel="noopener noreferrer">
+          <Image src="/images/blumargins-logo.png" alt="BluMargins Technologies" width={288} height={122} />
+          <span>
+            Designed and Developed by <strong>BluMargins Technologies</strong>
+          </span>
+        </a>
       </div>
     </footer>
   );
