@@ -2,6 +2,7 @@ import "@/app/blog.css";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, FileText } from "lucide-react";
+import NewBadge from "./NewBadge";
 
 // Nothing for a post with no field ("None").
 export function FieldBadge({ label, hue }) {
@@ -53,6 +54,7 @@ export default function BlogCard({ post, order = 0 }) {
       <div className="post-body">
         <h3>{post.title}</h3>
         <div className="post-meta">
+          <NewBadge publishedAt={post.publishedAt} />
           <FieldBadge label={post.fieldLabel} hue={post.hue} />
           {byline ? <span>{byline}</span> : null}
           <time dateTime={post.publishedAt}>{post.date}</time>

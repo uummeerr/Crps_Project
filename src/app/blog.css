@@ -10,6 +10,8 @@
 .badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
   background: hsl(var(--h, 176) 62% 92%); color: hsl(var(--h, 176) 64% 23%); }
 .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: hsl(var(--h, 176) 62% 40%); }
+/* "New" on posts published in the last 3 days (components/NewBadge.js). */
+.badge-new { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; }
 
 /* ---------- Search and field filters ---------- */
 .page-head.blog-head { padding-bottom: 40px; }
@@ -167,6 +169,7 @@
   .post { gap: 8px; padding: 12px; }
   .post-thumb { width: clamp(40px, 12vw, 48px); border-radius: 9px; }
   .post-body .badge { padding: 3px 8px; font-size: 11px; }
+  .post-body .badge-new { padding: 3px 7px; font-size: 10.5px; }
   .post-meta, .post-go { font-size: 12px; }
   .post-go { min-height: 30px; padding-inline: 8px; }
   .article-head { padding: 136px 0 44px; }
