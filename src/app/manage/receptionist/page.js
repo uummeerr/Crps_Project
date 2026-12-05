@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import PageTransition from "@/components/chrome/PageTransition";
 import { requireRole } from "@/lib/auth";
-import { LEAD_STATUSES, countLeadsByStatus, isLeadStatus, listLeads } from "@/lib/leads";
+import { LEAD_STATUSES, confirmationHref, countLeadsByStatus, isLeadStatus, listLeads } from "@/lib/leads";
 import { formatDate, formatTime } from "@/lib/slots";
 import StaffBar from "../StaffBar";
 import ReceptionNav from "./ReceptionNav";
@@ -92,9 +92,10 @@ async function Leads({ searchParams }) {
                   <td data-label="WhatsApp">
                     <a
                       className="wa-link"
-                      href={`https://wa.me/${lead.whatsapp.replace(/\D/g, "")}`}
+                      href={confirmationHref(lead)}
                       target="_blank"
                       rel="noreferrer"
+                      title="Opens WhatsApp with the confirmation message typed in, ready to send"
                     >
                       <MessageCircle aria-hidden="true" />
                       {lead.whatsapp}

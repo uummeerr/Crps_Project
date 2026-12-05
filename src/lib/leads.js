@@ -1,5 +1,7 @@
 import "server-only";
+import { site } from "@/content/site";
 import { db } from "./db";
+import { formatDate, formatTime } from "./slots";
 
 // "Book a Call" requests (the leads table in db/schema.sql). Only the contact
 // page's actions create them; only the receptionist's pages read them.
@@ -59,4 +61,25 @@ export async function countLeadsByStatus() {
 
 export async function setLeadStatus(id, status) {
   await db()`update leads set status = ${status}, updated_at = now() where id = ${id}`;
+}
+
+// The confirmation the receptionist sends on WhatsApp. Edit the wording here.
+export function confirmationMessage(lead) {
+  const clinic = site.practice.name;
+  return [
+    `Hello ${lead.patient_name},`,
+    "",
+    `Thank you for contacting ${clinic} and filling in the consultation form.`,
+    "",
+    `Your appointment with ${site.name} at ${clinic} is *confirmed*:`,
+    `📅 Date: ${formatDate(lead.slot_date)}`,
+    `⏰ Time: ${formatTime(lead.slot_time)} (IST)`,
+    "",
+    "Please keep your previous reports, scans and a list of the medicines you take ready for the consultation.",
+  ].join("\n");
+}
+
+// Opens a WhatsApp chat with the patient, with the confirmation typed in.
+export function confirmationHref(lead) {
+  return `https://wa.me/${lead.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(confirmationMessage(lead))}`;
 }
