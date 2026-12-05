@@ -8,8 +8,10 @@ Built with [Next.js](https://nextjs.org) 16 (App Router) and React 19.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build
+npx vercel env pull   # fetch DATABASE_URL and the other settings into .env.local
+npm run db:setup      # create the tables (safe to run again)
+npm run dev           # http://localhost:3000
+npm run build         # production build; needs the database
 npm run lint
 ```
 
@@ -17,15 +19,42 @@ npm run lint
 
 | Path | What it holds |
 | --- | --- |
-| `src/app/` | Pages (home, expertise, workshops, blog, contact, media credits), the sitemap and robots file, and the stylesheets |
+| `src/app/` | Pages (home, expertise, workshops, blog, contact, media credits), the staff area under `manage/`, the sitemap and robots file, and the stylesheets |
 | `src/components/` | Page sections and shared pieces (menu, footer, theme switch, scroll effects) |
-| `src/content/` | All the text: the doctor's details, treatments, workshops, blog posts, sample figures |
-| `src/lib/` | Helpers: blog loading, scroll measurement (GSAP), smooth scrolling (Lenis) |
+| `src/content/` | All the text: the doctor's details, treatments, workshops, blog fields, booking hours, sample figures |
+| `src/lib/` | Helpers: database, logins, blog loading, booking slots, scroll measurement (GSAP), smooth scrolling (Lenis) |
+| `db/schema.sql` | The database tables |
 | `public/images/` | Photos and the clinic film |
 | `public/passage/` | Frames of the scroll film behind the lower half of the home page |
 | `scripts/build-passage-film.sh` | Rebuilds those frames from the source clips |
 
 Contact details, the menu and the site name are set once in `src/content/site.js`.
+
+## Database and logins
+
+Blog posts and "Book a Call" requests are stored in a Postgres database (Neon, added to the Vercel project from its Storage tab). The tables are in `db/schema.sql`; `npm run db:setup` creates them and, the first time, copies the fields and sample posts from `src/content/blog.js`.
+
+The staff area is at `/manage`:
+
+| Page | Who | What |
+| --- | --- | --- |
+| `/manage` | anyone | Choose "Login as Doctor" or "Login as Receptionist" and enter the password |
+| `/manage/doctor` | doctor | Write, edit and delete blog posts, add or remove cover photos, and add or remove fields (topics). Changes show on the site straight away |
+| `/manage/receptionist` | receptionist | Call requests from the contact page, with each patient's WhatsApp number and chosen slot. Marking one "Cancelled" frees its slot |
+
+Booking days, hours and slot length are set in `src/content/booking.js` (India time).
+
+Settings, kept in the Vercel project (Settings → Environment Variables), never in the code:
+
+| Name | What it is |
+| --- | --- |
+| `DATABASE_URL` | Added automatically when Neon is connected |
+| `BLOB_READ_WRITE_TOKEN` | The **Public** Blob store's read-write token (vercel.com → Storage → the store → `.env.local` tab). Needed for cover photos: the doctor's browser uploads them straight to the store, so there is no size limit |
+| `SESSION_SECRET` | 64 random characters that sign the login cookie: `openssl rand -hex 32` |
+| `DOCTOR_PASSWORD_HASH` | The doctor's password, scrambled: `node scripts/hash-password.mjs 'the-password'` |
+| `RECEPTIONIST_PASSWORD_HASH` | The receptionist's password, scrambled the same way |
+
+To change a password, make a new hash, replace the value in Vercel, and redeploy. Changing `SESSION_SECRET` logs everyone out.
 
 ## Blog layout reference
 
