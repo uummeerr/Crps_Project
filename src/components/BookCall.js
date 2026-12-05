@@ -1,9 +1,9 @@
 "use client";
 
-import { startTransition, useActionState, useRef, useState, useTransition } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { ArrowUpRight, CalendarClock, CheckCircle2, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { getOpenTimes, requestCall } from "@/app/contact/actions";
-import { addDays, bookingRange, formatDate, formatTime, isOpenDate, weekday } from "@/lib/slots";
+import { getOpenDates, getOpenTimes, requestCall } from "@/app/contact/actions";
+import { addDays, bookingRange, formatDate, formatTime, weekday } from "@/lib/slots";
 
 // The "Book a Call" card on the contact page. It opens a form where a patient
 // gives their name and WhatsApp number and picks a date and time (IST). The
@@ -61,6 +61,18 @@ function BookingForm({ onDone }) {
   const [time, setTime] = useState("");
   const [times, setTimes] = useState(null);
   const [loadingTimes, startLoading] = useTransition();
+  // The dates with shifts set by the receptionist; null while loading.
+  const [openDates, setOpenDates] = useState(null);
+
+  useEffect(() => {
+    let current = true;
+    getOpenDates()
+      .then((dates) => current && setOpenDates(new Set(dates)))
+      .catch(() => current && setOpenDates(new Set()));
+    return () => {
+      current = false;
+    };
+  }, []);
   const [state, formAction, sending] = useActionState(async (previous, formData) => {
     const result = await requestCall(previous, formData);
     // The chosen time was taken while the form was open: show the times again.
@@ -179,7 +191,15 @@ function BookingForm({ onDone }) {
       <div className="book-when">
         <fieldset className="book-calendar-wrap">
           <legend>Date</legend>
-          <Calendar selected={date} onPick={pickDate} />
+          {openDates === null ? (
+            <p className="book-hint">Loading the open dates…</p>
+          ) : openDates.size === 0 ? (
+            <p className="book-hint">
+              No dates are open for booking right now. Please message the clinic on WhatsApp instead.
+            </p>
+          ) : (
+            <Calendar selected={date} openDates={openDates} onPick={pickDate} />
+          )}
           {errors.date ? <small className="field-error">{errors.date}</small> : null}
         </fieldset>
 
@@ -247,10 +267,11 @@ function BookingForm({ onDone }) {
   );
 }
 
-// A month view. Only open days in the booking window can be picked.
-function Calendar({ selected, onPick }) {
+// A month view. Only the dates the receptionist has opened can be picked.
+function Calendar({ selected, openDates, onPick }) {
   const [range] = useState(() => bookingRange());
-  const [month, setMonth] = useState(range.first.slice(0, 7));
+  // Start on the month of the first open date.
+  const [month, setMonth] = useState(() => ([...openDates].sort()[0] ?? range.first).slice(0, 7));
 
   const firstOfMonth = `${month}-01`;
   const lead = (weekday(firstOfMonth) + 6) % 7; // Monday first
@@ -294,7 +315,7 @@ function Calendar({ selected, onPick }) {
           <span key={`gap-${index}`} />
         ))}
         {days.map((day) => {
-          const open = isOpenDate(day);
+          const open = openDates.has(day);
           return (
             <button
               key={day}

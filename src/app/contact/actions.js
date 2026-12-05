@@ -1,9 +1,10 @@
 "use server";
 
+import { shiftsBetween, shiftsOn } from "@/lib/availability";
 import { UNIQUE_VIOLATION } from "@/lib/db";
 import { createLead, normaliseWhatsapp, takenTimes } from "@/lib/leads";
 import { isLimited, recordAttempt } from "@/lib/rate-limit";
-import { isOpenDate, slotsOn } from "@/lib/slots";
+import { bookingRange, isBookableDate, slotsOn } from "@/lib/slots";
 
 // Server side of the "Book a Call" form on the contact page
 // (src/components/BookCall.js).
@@ -11,11 +12,20 @@ import { isOpenDate, slotsOn } from "@/lib/slots";
 // Most booking requests one visitor can send in an hour.
 const REQUESTS_PER_HOUR = 5;
 
+// The dates the calendar lets patients pick: those in the booking window on
+// which the receptionist has added shifts with a slot still to come.
+export async function getOpenDates() {
+  const { first, last } = bookingRange();
+  const byDay = await shiftsBetween(first, last);
+  return Object.keys(byDay).filter((day) => slotsOn(day, byDay[day]).length > 0);
+}
+
 // The free times on `date`, for the time buttons in the form.
 export async function getOpenTimes(date) {
-  if (!isOpenDate(String(date))) return [];
-  const taken = await takenTimes(date);
-  return slotsOn(date).filter((time) => !taken.has(time));
+  date = String(date ?? "");
+  if (!isBookableDate(date)) return [];
+  const [shifts, taken] = await Promise.all([shiftsOn(date), takenTimes(date)]);
+  return slotsOn(date, shifts).filter((time) => !taken.has(time));
 }
 
 // Saves a booking request. Returns { ok: true, date, time } or { error,
@@ -34,8 +44,10 @@ export async function requestCall(_previous, formData) {
   const fieldErrors = {};
   if (name.length < 2 || name.length > 80) fieldErrors.name = "Enter the patient's name.";
   if (!whatsapp) fieldErrors.whatsapp = "Enter a WhatsApp number with its country code, e.g. +91 98765 43210.";
-  if (!isOpenDate(date)) fieldErrors.date = "Choose a date from the calendar.";
-  else if (!slotsOn(date).includes(time)) fieldErrors.time = "Choose one of the times shown.";
+  // Only a slot inside one of the shifts the receptionist set can be booked.
+  const slots = isBookableDate(date) ? slotsOn(date, await shiftsOn(date)) : [];
+  if (!slots.length) fieldErrors.date = "Choose a date from the calendar.";
+  else if (!slots.includes(time)) fieldErrors.time = "Choose one of the times shown.";
   if (Object.keys(fieldErrors).length) return { fieldErrors, values };
 
   if (await isLimited("book", REQUESTS_PER_HOUR, 60)) {

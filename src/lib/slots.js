@@ -1,6 +1,7 @@
-// Works out which dates and times can be booked, from the rules in
-// src/content/booking.js. Used by the booking form in the browser and checked
-// again on the server before a request is saved.
+// Works out which times can be booked from the shifts the receptionist set
+// (src/lib/availability.js) and the rules in src/content/booking.js. Used by
+// the booking form in the browser and checked again on the server before a
+// request is saved.
 //
 // Dates are "YYYY-MM-DD" and times "HH:MM", both in India time.
 
@@ -8,7 +9,7 @@ import { booking } from "@/content/booking";
 
 const IST_OFFSET_MINUTES = 5 * 60 + 30;
 
-function toMinutes(time) {
+export function toMinutes(time) {
   const [hours, minutes] = time.split(":").map(Number);
   return hours * 60 + minutes;
 }
@@ -36,28 +37,54 @@ export function weekday(date) {
   return new Date(`${date}T00:00:00Z`).getUTCDay();
 }
 
-// Every slot start time on an open day.
-export function daySlots() {
-  const times = [];
-  for (let at = toMinutes(booking.start); at + booking.slotMinutes <= toMinutes(booking.end); at += booking.slotMinutes) {
-    times.push(toTime(at));
+// "HH:MM", 00:00 to 23:59.
+export function isTime(value) {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(value ?? ""));
+}
+
+export function isDate(value) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(value ?? "")) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+}
+
+// The Monday of the week `date` is in.
+export function weekStart(date) {
+  return addDays(date, -((weekday(date) + 6) % 7));
+}
+
+// Every slot start time inside the shifts of one day: [{ starts, ends }].
+// A slot must end by the end of its shift.
+export function slotsIn(shifts) {
+  const times = new Set();
+  for (const shift of shifts) {
+    for (let at = toMinutes(shift.starts); at + booking.slotMinutes <= toMinutes(shift.ends); at += booking.slotMinutes) {
+      times.add(toTime(at));
+    }
   }
-  return times;
+  return [...times].sort();
 }
 
-// The slot start times on `date` that are not in the past (or too soon), and
-// none at all if the date is closed or out of range.
-export function slotsOn(date, now = new Date()) {
-  if (!isOpenDate(date, now)) return [];
+// The slot start times on `date` from that day's shifts, leaving out those in
+// the past (or too soon), and none at all if the date is out of range.
+export function slotsOn(date, shifts, now = new Date()) {
+  if (!isBookableDate(date, now)) return [];
   const today = indiaNow(now);
-  if (date !== today.date) return daySlots();
-  return daySlots().filter((time) => toMinutes(time) >= today.minute + booking.noticeMinutes);
+  const times = slotsIn(shifts);
+  if (date !== today.date) return times;
+  return times.filter((time) => toMinutes(time) >= today.minute + booking.noticeMinutes);
 }
 
-export function isOpenDate(date, now = new Date()) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) return false;
-  const today = indiaNow(now).date;
-  return date >= today && date < addDays(today, booking.daysAhead) && booking.days.includes(weekday(date));
+// A date patients may book on, if the receptionist has added shifts to it.
+export function isBookableDate(date, now = new Date()) {
+  if (!isDate(date)) return false;
+  const { first, last } = bookingRange(now);
+  return date >= first && date <= last;
+}
+
+// The Mondays of the weeks the receptionist can change: this week and the
+// next few.
+export function editableWeeks(now = new Date()) {
+  const first = weekStart(indiaNow(now).date);
+  return { first, last: addDays(first, (booking.weeksAhead - 1) * 7) };
 }
 
 // The dates that can be shown in the calendar, from today on.

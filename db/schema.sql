@@ -52,6 +52,18 @@ create unique index if not exists leads_slot_taken
   on leads (slot_date, slot_time) where status <> 'cancelled';
 create index if not exists leads_created on leads (created_at desc);
 
+-- When the doctor is available for calls: one row per shift on a date, set
+-- by the receptionist at /manage/receptionist/timings. Patients can book only
+-- the slots inside these shifts. Times are India time, "HH:MM".
+create table if not exists shifts (
+  id     serial primary key,
+  day    date not null,
+  starts text not null,
+  ends   text not null,
+  check (starts < ends)
+);
+create index if not exists shifts_day on shifts (day);
+
 -- One row per attempt, for limiting repeated logins and booking requests.
 -- `key` holds a one-way hash of the visitor's address, never the address.
 create table if not exists rate_hits (
