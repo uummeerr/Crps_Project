@@ -547,6 +547,25 @@ a.card, a.photo { display: block; }
   .chips li:hover { border-color: var(--teal); color: var(--teal-deep); translate: 0 -3px; }
   [data-tilt] { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 }
+/* Touch screens: the same effects while a finger presses, so phones and
+   tablets get the lift, the glow, the arrow turn, the photo zoom and the
+   tilt too (Motion.js moves the glow and tilt with the finger). */
+@media (hover: none), (pointer: coarse) {
+  .card.hover { transition-property: translate, box-shadow, border-color, scale, transform; }
+  .card.hover:active { translate: 0 -4px; scale: 0.99; box-shadow: var(--shadow-md); border-color: rgba(14, 124, 123, 0.3); }
+  .card.spot:active::before { opacity: 1; }
+  .card:active .card-arrow { background: var(--ink); color: var(--mint); border-color: var(--ink); rotate: -45deg; }
+  .photo:active img { scale: 1.2; }
+  .chips li:active { border-color: var(--teal); color: var(--teal-deep); translate: 0 -3px; }
+  .btn:active .btn-dot, .nav-cta:active span { rotate: -45deg; }
+  .btn-primary:active { background: var(--teal-deep); }
+  .btn-light:active { border-color: var(--teal); color: var(--teal-deep); }
+  .theme-dial:active .theme-dial-disc { rotate: 25deg; }
+  html[data-theme="dark"] .theme-dial:active .theme-dial-disc { rotate: 205deg; }
+  [data-tilt] { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  html[data-theme="dark"] .card:active .card-arrow,
+  html[data-passage="on"] .passage .card:active .card-arrow { color: #0a5a5b; }
+}
 
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(44, 207, 164, 0.7); } 100% { box-shadow: 0 0 0 9px rgba(44, 207, 164, 0); } }
 @keyframes breathe { 0%, 100% { opacity: 0.7; scale: 1; } 50% { opacity: 1; scale: 1.08; } }

@@ -12,6 +12,7 @@ import { isShown, routeChanged, setLenis } from "@/lib/scroll";
 //   - [data-count="25"]: counts up to the number when it comes into view
 //   - [data-parallax="0.08"]: drifts an image inside its frame while scrolling
 //   - .spot and [data-tilt]: pointer-following highlight and 3D tilt on cards
+//     (with a mouse while hovering; on a touch screen while a finger presses)
 //   - the menu shrinks to a small pill (logo + "Book a consultation") as soon
 //     as the page is scrolled, and opens out again on hover or when back at
 //     the top. On small screens the bar is instead hidden while scrolling
@@ -142,9 +143,19 @@ export default function Motion() {
         tilt.style.setProperty("--rx", `${(-down * 5).toFixed(2)}deg`);
       }
     }
+    // Touch screens: the highlight and tilt follow the finger while it is
+    // down, and the card settles back when it lifts. (An empty touchstart
+    // listener is what lets iOS Safari apply :active styles at all.)
+    function onTouchStart() {}
     if (finePointer && !reduce) {
       document.addEventListener("pointermove", onPointerMove, { passive: true });
+    } else if (!reduce) {
+      document.addEventListener("pointerdown", onPointerMove, { passive: true });
+      document.addEventListener("pointermove", onPointerMove, { passive: true });
+      document.addEventListener("pointerup", resetTilt, { passive: true });
+      document.addEventListener("pointercancel", resetTilt, { passive: true });
     }
+    document.addEventListener("touchstart", onTouchStart, { passive: true });
 
     if (!reduce && !staff) {
       lenis = new Lenis({
@@ -170,6 +181,10 @@ export default function Motion() {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerdown", onPointerMove);
+      document.removeEventListener("pointerup", resetTilt);
+      document.removeEventListener("pointercancel", resetTilt);
+      document.removeEventListener("touchstart", onTouchStart);
       cancelAnimationFrame(scrollFrame);
       cancelAnimationFrame(lenisFrame);
       if (lenis) setLenis(null);
