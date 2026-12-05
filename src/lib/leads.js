@@ -7,10 +7,10 @@ import { formatDate, formatTime } from "./slots";
 // page's actions create them; only the receptionist's pages read them.
 
 export const LEAD_STATUSES = [
-  { key: "new", label: "New" },
-  { key: "contacted", label: "Contacted" },
-  { key: "done", label: "Done" },
-  { key: "cancelled", label: "Cancelled" },
+  { key: "new", label: "New", note: "Not answered yet" },
+  { key: "contacted", label: "Contacted", note: "Confirmation sent on WhatsApp" },
+  { key: "done", label: "Done", note: "The call has taken place" },
+  { key: "cancelled", label: "Cancelled", note: "Frees the slot for other patients" },
 ];
 
 export function isLeadStatus(value) {
