@@ -738,3 +738,11 @@ html[data-vt="theme"]::view-transition-new(root) { animation: dial-reveal 0.7s c
 @media (prefers-reduced-motion: reduce) {
   .theme-dial-disc { transition: none; }
 }
+
+/* A thin ring that turns while something saves (components/Spinner.js). Takes
+   the colour and font size of the text around it. */
+.spinner { display: inline-block; flex: none; width: 1em; height: 1em; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor; animation: spinner-turn 0.7s linear infinite; vertical-align: -0.125em; }
+.btn-dot .spinner { width: 15px; height: 15px; }
+@keyframes spinner-turn { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }

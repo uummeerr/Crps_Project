@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, Plus, Trash2 } from "lucide-react";
 import { makeSlug } from "@/lib/slug";
 import { savePost } from "../actions";
 import CoverPhoto from "./CoverPhoto";
+import Spinner from "@/components/Spinner";
 
 // The form for writing or editing one blog post. The article is a list of
 // sections, each with an optional heading and its paragraphs; a blank line
@@ -283,7 +284,7 @@ export default function PostEditor({ post, defaultPublishedAt, fields, canUpload
           <button type="submit" className="btn btn-primary" disabled={saving || uploading}>
             {saving ? "Saving…" : uploading ? "Wait for the photo…" : post ? "Save changes" : "Publish post"}
             <span className="btn-dot" aria-hidden="true">
-              <ArrowUpRight />
+              {saving || uploading ? <Spinner /> : <ArrowUpRight />}
             </span>
           </button>
         </aside>

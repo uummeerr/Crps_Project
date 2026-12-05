@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { changeMessageSent } from "./actions";
+import Spinner from "@/components/Spinner";
 
 // An on/off switch under each WhatsApp number: on once the confirmation
 // message has been sent. Saves as soon as it is flipped.
@@ -36,7 +37,7 @@ export default function MessageSentSwitch({ id, sent, patient }) {
         aria-label={`Message sent to ${patient}`}
       >
         <span className="sent-track" aria-hidden="true">
-          <span className="sent-thumb" />
+          <span className="sent-thumb">{saving ? <Spinner /> : null}</span>
         </span>
         <span className="sent-label">Message sent</span>
       </button>

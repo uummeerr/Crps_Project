@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState, useTransi
 import { ArrowUpRight, CalendarClock, CheckCircle2, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { getOpenDates, getOpenTimes, requestCall } from "@/app/contact/actions";
 import { addDays, bookingRange, formatDate, formatTime, weekday } from "@/lib/slots";
+import Spinner from "@/components/Spinner";
 
 // The "Book a Call" card on the contact page. It opens a form where a patient
 // gives their name and WhatsApp number and picks a date and time (IST). The
@@ -259,7 +260,7 @@ function BookingForm({ onDone }) {
         <button type="submit" className="btn btn-primary" disabled={sending}>
           {sending ? "Sending…" : "Send request"}
           <span className="btn-dot" aria-hidden="true">
-            <ArrowUpRight />
+            {sending ? <Spinner /> : <ArrowUpRight />}
           </span>
         </button>
       </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { Check, ChevronDown, LoaderCircle, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { changeLeadStatus } from "./actions";
+import Spinner from "@/components/Spinner";
 
 // The status of one request: a coloured pill that opens a short menu. Saves as
 // soon as a status is picked, except "Customer cancelled", which first opens a
@@ -126,7 +127,7 @@ export default function StatusSelect({ id, status, reason, statuses, patient, sl
         aria-busy={saving}
         disabled={saving}
       >
-        {saving ? <LoaderCircle className="status-spin" aria-hidden="true" /> : <span className="status-dot" aria-hidden="true" />}
+        {saving ? <Spinner /> : <span className="status-dot" aria-hidden="true" />}
         <span>{saving ? "Saving…" : current.label}</span>
         <ChevronDown className="status-caret" aria-hidden="true" />
       </button>

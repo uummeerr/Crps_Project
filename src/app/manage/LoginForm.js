@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { ArrowUpRight, Headset, Stethoscope } from "lucide-react";
 import { login } from "./actions";
+import Spinner from "@/components/Spinner";
 
 const ROLES = [
   { key: "doctor", label: "Login as Doctor", note: "Write and edit blog posts.", icon: Stethoscope },
@@ -72,7 +73,7 @@ export default function LoginForm() {
           <button type="submit" className="btn btn-primary" disabled={pending}>
             {pending ? "Checking…" : chosen.label}
             <span className="btn-dot" aria-hidden="true">
-              <ArrowUpRight />
+              {pending ? <Spinner /> : <ArrowUpRight />}
             </span>
           </button>
         </div>

@@ -82,11 +82,9 @@ html[data-theme="dark"] .wa-link { color: var(--mint); }
 .status-pill:hover:not(:disabled) { border-color: hsl(var(--sh) var(--ss) 58%); box-shadow: 0 2px 10px hsl(var(--sh) var(--ss) 40% / 0.14); }
 .status-pill:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .status-pill[aria-expanded="true"] { border-color: hsl(var(--sh) var(--ss) 50%); box-shadow: 0 0 0 3px hsl(var(--sh) var(--ss) 50% / 0.16); }
-.status-pill:disabled { cursor: progress; }
+.status-pill:disabled { cursor: default; }
 .status-caret { width: 16px; height: 16px; opacity: 0.7; transition: rotate 0.2s; }
 .status-pill[aria-expanded="true"] .status-caret { rotate: 180deg; }
-.status-spin { width: 14px; height: 14px; animation: status-spin 0.8s linear infinite; }
-@keyframes status-spin { to { rotate: 360deg; } }
 
 .status-menu { position: fixed; inset: auto; margin: 0; width: 290px; padding: 6px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   box-shadow: var(--shadow-md); }
@@ -102,7 +100,6 @@ html[data-theme="dark"] .status-pill { border-color: hsl(var(--sh) var(--ss) 40%
 html[data-theme="dark"] .status-dot { background: hsl(var(--sh) var(--ss) 62%); }
 html[data-theme="dark"] :is(.status-menu button:hover, .status-menu button:focus-visible, .status-menu button[aria-checked="true"]) { background: hsl(var(--sh) var(--ss) 50% / 0.16); }
 html[data-theme="dark"] :is(.status-text strong, .status-check) { color: hsl(var(--sh) var(--ss) 82%); }
-@media (prefers-reduced-motion: reduce) { .status-spin { animation-duration: 2.4s; } }
 
 /* Fields on the doctor's page */
 .fields-manager { display: grid; gap: 16px; margin-top: 48px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
@@ -241,7 +238,7 @@ html[data-theme="dark"] .field-chip-none { background: var(--tint); color: var(-
   background: var(--surface); color: var(--soft); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s; }
 .sent-switch:hover:not(:disabled) { border-color: var(--line-strong); }
 .sent-switch:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-.sent-switch:disabled { cursor: progress; }
+.sent-switch:disabled { cursor: default; }
 .sent-track { position: relative; width: 38px; height: 22px; flex: none; border-radius: 999px; background: var(--line-strong); transition: background 0.2s; }
 .sent-thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); transition: translate 0.2s; }
 .sent-switch[aria-checked="true"] { border-color: hsl(150 52% 70%); background: hsl(150 52% 95%); color: hsl(150 52% 24%); }
@@ -266,3 +263,6 @@ html[data-theme="dark"] .sent-switch[aria-checked="true"] { border-color: hsl(15
 .cancel-close { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .cancel-close:hover { border-color: var(--teal); color: var(--teal-deep); }
 .cancel-close svg { width: 18px; height: 18px; }
+.sent-thumb { display: grid; place-items: center; }
+.sent-thumb .spinner { width: 10px; height: 10px; border-width: 1.5px; color: hsl(150 52% 32%); }
+.sent-switch[aria-checked="false"] .sent-thumb .spinner { color: var(--dim); }

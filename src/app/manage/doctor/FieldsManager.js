@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { Check, Pencil, Plus, X } from "lucide-react";
 import { addField, deleteField, updateField } from "./actions";
+import Spinner from "@/components/Spinner";
 
 // The fields (topics) posts can belong to: add, rename and remove them. Each
 // field gets its own badge colour automatically. Removing a field keeps its
@@ -77,7 +78,7 @@ export default function FieldsManager({ fields, postsWithoutField }) {
           />
         </div>
         <button type="submit" className="btn btn-light btn-small" disabled={adding}>
-          <Plus aria-hidden="true" />
+          {adding ? <Spinner /> : <Plus aria-hidden="true" />}
           {adding ? "Adding…" : "Add field"}
         </button>
       </form>

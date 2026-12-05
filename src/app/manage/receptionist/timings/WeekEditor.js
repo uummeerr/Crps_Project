@@ -4,6 +4,7 @@ import { startTransition, useActionState, useState } from "react";
 import { Copy, Eraser, Plus, Save, Trash2 } from "lucide-react";
 import { isTime, slotsIn, toMinutes } from "@/lib/slots";
 import { saveWeek } from "../actions";
+import Spinner from "@/components/Spinner";
 
 // The doctor's shifts for one week, Monday to Sunday. Each day can have
 // several shifts (e.g. 10:00–13:00 and 16:00–19:00); a day with none is
@@ -107,7 +108,7 @@ export default function WeekEditor({ week, days }) {
           )}
         </p>
         <button type="submit" className="btn btn-primary" disabled={saving || !dirty}>
-          <Save aria-hidden="true" />
+          {saving ? <Spinner /> : <Save aria-hidden="true" />}
           {saving ? "Saving…" : "Save week"}
         </button>
       </div>
