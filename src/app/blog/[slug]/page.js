@@ -141,13 +141,6 @@ export default async function BlogPostPage({ params }) {
               </section>
             ))}
 
-            <p className="note">
-              <Info aria-hidden="true" />
-              <span>
-                This article is general information and does not replace a consultation. Decisions
-                about your own treatment should be made with your doctor.
-              </span>
-            </p>
             <div className="article-end">
               <ShareLinks title={post.title} url={`${site.url}/blog/${post.slug}`} />
               <Link className="link" href="/blog">
@@ -192,7 +185,7 @@ export default async function BlogPostPage({ params }) {
       </section>
 
       {related.length ? (
-        <Section eyebrow="Keep reading" title="More from the blog." accent="blog">
+        <Section title="More from the blog." accent="blog">
           <div className="blog-grid" data-stagger>
             {related.map((item) => (
               <BlogCard key={item.slug} post={item} />
