@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { booking } from "@/content/booking";
 import { requireRole } from "@/lib/auth";
+import { UNIQUE_VIOLATION } from "@/lib/db";
 import { replaceShifts } from "@/lib/availability";
 import { isLeadStatus, setLeadStatus, setMessageSent } from "@/lib/leads";
 import { addDays, editableWeeks, formatDate, formatTime, indiaNow, isDate, isTime, toMinutes, weekday } from "@/lib/slots";
@@ -13,7 +14,16 @@ export async function changeLeadStatus(id, status) {
   if (!Number.isInteger(leadId) || leadId < 1 || !isLeadStatus(status)) {
     return { error: "That change could not be saved." };
   }
-  await setLeadStatus(leadId, status);
+  try {
+    await setLeadStatus(leadId, status);
+  } catch (error) {
+    // Reopening a cancelled request whose slot another patient has since taken.
+    if (error?.code === UNIQUE_VIOLATION) {
+      return { error: "Another patient has booked this slot since it was cancelled, so it can't be reopened." };
+    }
+    console.error("Changing a request's status failed", error?.code ?? error?.message);
+    return { error: "That change could not be saved. Please try again." };
+  }
   refresh();
   return { ok: true };
 }
