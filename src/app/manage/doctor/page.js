@@ -4,7 +4,7 @@ import { ArrowUpRight, Pencil, Plus } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import PageTransition from "@/components/chrome/PageTransition";
 import { requireRole } from "@/lib/auth";
-import { listAllPosts, listFields } from "@/lib/posts-admin";
+import { countPostsWithoutField, listAllPosts, listFields } from "@/lib/posts-admin";
 import StaffBar from "../StaffBar";
 import DeletePostButton from "./DeletePostButton";
 import FieldsManager from "./FieldsManager";
@@ -40,7 +40,12 @@ export default function DoctorPage({ searchParams }) {
 
 async function Posts({ searchParams }) {
   await requireRole("doctor");
-  const [{ saved, deleted }, posts, fields] = await Promise.all([searchParams, listAllPosts(), listFields()]);
+  const [{ saved, deleted }, posts, fields, postsWithoutField] = await Promise.all([
+    searchParams,
+    listAllPosts(),
+    listFields(),
+    countPostsWithoutField(),
+  ]);
 
   return (
     <>
@@ -106,7 +111,7 @@ async function Posts({ searchParams }) {
         </div>
       )}
 
-      <FieldsManager fields={fields} />
+      <FieldsManager fields={fields} postsWithoutField={postsWithoutField} />
     </>
   );
 }

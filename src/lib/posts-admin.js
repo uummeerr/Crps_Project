@@ -59,18 +59,31 @@ export async function fieldExists(key) {
   return Boolean(row);
 }
 
+// How many posts have no field ("None").
+export async function countPostsWithoutField() {
+  const [row] = await db()`select count(*)::int as count from posts where field is null`;
+  return row.count;
+}
+
 export async function insertField({ key, label, hue }) {
   await db()`insert into fields (key, label, hue) values (${key}, ${label}, ${hue})`;
 }
 
-// Removes a field only while no post uses it. Returns true if it was removed.
-export async function removeUnusedField(key) {
-  const rows = await db()`
-    delete from fields
-    where key = ${key} and not exists (select 1 from posts where field = ${key})
-    returning key
-  `;
+// Changes the name shown on the site. The key stays, so posts keep the field.
+// Returns true if the field was found.
+export async function renameField(key, label) {
+  const rows = await db()`update fields set label = ${label} where key = ${key} returning key`;
   return rows.length > 0;
+}
+
+// Removes a field. Its posts are kept and moved to "None". Returns how many
+// posts were moved, or null if there was no such field.
+export async function removeField(key) {
+  return db().begin(async (sql) => {
+    const moved = await sql`update posts set field = null, updated_at = now() where field = ${key} returning id`;
+    const removed = await sql`delete from fields where key = ${key} returning key`;
+    return removed.length ? moved.length : null;
+  });
 }
 
 // True while some post still has this photo as its cover.

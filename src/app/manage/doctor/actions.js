@@ -14,8 +14,9 @@ import {
   insertField,
   insertPost,
   listFields,
+  removeField,
   removePost,
-  removeUnusedField,
+  renameField,
   updatePost,
 } from "@/lib/posts-admin";
 import { makeSlug } from "@/lib/slug";
@@ -147,17 +148,38 @@ function freeHue(used) {
   return best;
 }
 
+function readLabel(formData) {
+  return String(formData.get("label") ?? "").trim().replace(/\s+/g, " ");
+}
+
+function checkLabel(label) {
+  if (label.length < 2 || label.length > 40) return "Give the field a name (2 to 40 characters).";
+  if (!makeSlug(label)) return "Use letters or numbers in the name.";
+  if (label.toLowerCase() === "none") return "“None” is already the choice for posts without a field.";
+  return null;
+}
+
+// A key no field has yet. A field keeps its key when renamed, so a new field
+// may need a number added: "crps-2".
+function freeKey(label, fields) {
+  const base = makeSlug(label);
+  const taken = new Set(fields.map((field) => field.key));
+  let key = base;
+  for (let n = 2; taken.has(key); n += 1) key = `${base}-${n}`;
+  return key;
+}
+
 export async function addField(_previous, formData) {
   await requireRole("doctor");
-  const label = String(formData.get("label") ?? "").trim().replace(/\s+/g, " ");
-  if (label.length < 2 || label.length > 40) return { error: "Give the field a name (2 to 40 characters)." };
-  const key = makeSlug(label);
-  if (!key) return { error: "Use letters or numbers in the name." };
+  const label = readLabel(formData);
+  const invalid = checkLabel(label);
+  if (invalid) return { error: invalid };
 
   const fields = await listFields();
-  if (fields.some((field) => field.key === key || field.label.toLowerCase() === label.toLowerCase())) {
+  if (fields.some((field) => field.label.toLowerCase() === label.toLowerCase())) {
     return { error: `There is already a field called “${label}”.` };
   }
+  const key = freeKey(label, fields);
   try {
     await insertField({ key, label, hue: freeHue(fields.map((field) => field.hue)) });
   } catch (error) {
@@ -170,11 +192,41 @@ export async function addField(_previous, formData) {
   return { ok: true, label };
 }
 
-export async function deleteField(key) {
+export async function updateField(_previous, formData) {
   await requireRole("doctor");
-  const removed = await removeUnusedField(String(key ?? ""));
-  if (!removed) return { error: "This field is still used by some posts. Move them to another field first." };
+  const key = String(formData.get("key") ?? "");
+  const label = readLabel(formData);
+  const invalid = checkLabel(label);
+  if (invalid) return { error: invalid };
+
+  const fields = await listFields();
+  if (fields.some((field) => field.key !== key && field.label.toLowerCase() === label.toLowerCase())) {
+    return { error: `There is already a field called “${label}”.` };
+  }
+  try {
+    if (!(await renameField(key, label))) return { error: "This field no longer exists. It may have been removed." };
+  } catch (error) {
+    if (error?.code === UNIQUE_VIOLATION) return { error: `There is already a field called “${label}”.` };
+    console.error("Renaming a field failed", error?.code ?? error?.message);
+    return { error: "The field could not be renamed. Please try again." };
+  }
   updateTag(POSTS_TAG);
   refresh();
-  return { ok: true };
+  return { ok: true, label };
+}
+
+// Removes a field. Its posts stay on the blog, with no field ("None").
+export async function deleteField(key) {
+  await requireRole("doctor");
+  let moved;
+  try {
+    moved = await removeField(String(key ?? ""));
+  } catch (error) {
+    console.error("Removing a field failed", error?.code ?? error?.message);
+    return { error: "The field could not be removed. Please try again." };
+  }
+  if (moved === null) return { error: "This field no longer exists. It may have been removed already." };
+  updateTag(POSTS_TAG);
+  refresh();
+  return { ok: true, moved };
 }

@@ -83,6 +83,14 @@ html[data-theme="dark"] .status-select[data-status="new"] select { background: c
 .field-chip button svg { width: 15px; height: 15px; }
 html[data-theme="dark"] .field-chip { background: hsl(var(--h, 176) 45% 19%); color: hsl(var(--h, 176) 75% 84%); }
 html[data-theme="dark"] .field-chip button:hover:not(:disabled) { background: hsl(var(--h, 176) 45% 28%); }
+.field-chip-tools { display: inline-flex; }
+.field-chip-none { padding-right: 14px; background: var(--tint); color: var(--soft); border: 1px dashed var(--line-strong); }
+html[data-theme="dark"] .field-chip-none { background: var(--tint); color: var(--soft); }
+.field-chip-editing { flex-wrap: wrap; padding: 4px 4px 4px 10px; }
+.field-chip-editing form { display: inline-flex; align-items: center; gap: 2px; }
+.field-chip-editing input { width: 16ch; min-height: 30px; padding: 3px 10px; border: 1px solid hsl(var(--h, 176) 40% 70%); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.field-chip-editing input:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 45%, transparent); }
+.field-chip-editing .field-error { flex-basis: 100%; padding: 2px 4px 2px 2px; font-size: 13px; }
 .field-add { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
 .field-add .field { flex: 1 1 240px; max-width: 360px; }
 

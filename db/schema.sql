@@ -1,8 +1,9 @@
 -- Database tables for the site. Safe to run more than once:
 -- `npm run db:setup` applies this file (scripts/db-setup.mjs).
 
--- Fields (topics) a post can belong to. Added and removed by the doctor at
--- /manage/doctor. `hue` is the badge colour, 0 to 360 on the colour wheel.
+-- Fields (topics) a post can belong to. Added, renamed and removed by the
+-- doctor at /manage/doctor. `hue` is the badge colour, 0 to 360 on the colour
+-- wheel. `key` never changes after a field is made, even when it is renamed.
 create table if not exists fields (
   id         serial primary key,
   key        text not null unique,            -- stored on each post, e.g. "crps"
