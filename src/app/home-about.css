@@ -23,11 +23,14 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
 @media (prefers-reduced-motion: no-preference) {
   .about { margin-top: -28px; }
 }
+/* The hero falls behind: it scrolls a little slower than the page, so the
+   sheet slides over it. --p here is the hero's own (0 to 1 as it leaves).
+   Runs on every screen; a wide screen gets a slightly deeper overlap. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fx:has(+ .about) > .hero { transform: translateY(calc(var(--p, 0) * 16vh)); }
+}
 @media (min-width: 1081px) and (prefers-reduced-motion: no-preference) {
   .about { margin-top: -40px; }
-  /* The hero falls behind: it scrolls a little slower than the page, so the
-     sheet slides over it. --p here is the hero's own (0 to 1 as it leaves). */
-  .hero-fx:has(+ .about) > .hero { transform: translateY(calc(var(--p, 0) * 16vh)); }
 }
 
 /* ---------- Opening: the statement and the facts ---------- */
@@ -72,16 +75,16 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
 .about-card.night .about-body .tag, .about-card.night .about-body .link { color: var(--mint); }
 .about-card.night .about-body p { color: rgba(255, 255, 255, 0.72); }
 
-/* ---------- Stacked version: wide screens, motion allowed ----------
-   The heading stays put while the cards stick one on top of the other, each
-   a step lower so the edge of the one before still shows. A covered card
-   shrinks back a little and dims. */
-@media (min-width: 1081px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
-  .about-side { position: sticky; top: max(128px, calc(50vh - 190px)); }
+/* ---------- Stacked version: every width, motion allowed ----------
+   The cards stick one on top of the other, each a step lower so the edge of
+   the one before still shows. A covered card shrinks back a little and dims.
+   On a wide screen the heading also stays put beside them. Must match
+   STACK_OK in AboutRoles.js. */
+@media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   .about-stack { padding-bottom: 10vh; }
-  .about-card { position: sticky; top: calc(104px + var(--i, 0) * var(--step, 16px)); height: min(600px, calc(100vh - 176px)); grid-template-rows: minmax(0, 1fr) auto;
+  .about-card { position: sticky; top: calc(104px + var(--i, 0) * var(--step, 16px)); height: min(600px, calc(100svh - 176px)); grid-template-rows: minmax(0, 1fr) auto;
     transform-origin: 50% 0; transform: scale(calc(1 - var(--cover, 0) * 0.06)); }
-  .about-media { aspect-ratio: auto; }
+  .about-card .about-media { aspect-ratio: auto; }
   .about-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #06242a; opacity: calc(var(--cover, 0) * 0.3); }
 
   /* While the cards are stacking (AboutRoles.js sets data-stacking), only
@@ -89,6 +92,20 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
   [data-stacking] .about-title .role { color: color-mix(in srgb, var(--ink) 26%, transparent);
     background: linear-gradient(var(--teal), var(--teal)) 0 94% / 0% 2px no-repeat; transition: color 0.5s, background-size 0.7s var(--ease); }
   [data-stacking] .about-title .role.on { color: var(--teal); background-size: 100% 2px; }
+}
+
+@media (min-width: 1081px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .about-side { position: sticky; top: max(128px, calc(50vh - 190px)); }
+}
+/* Stacked on a tablet or phone: the menu bar hides while scrolling down, so
+   the cards can sit higher and take more of the screen. */
+@media (max-width: 1080px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .about-card { top: calc(88px + var(--i, 0) * var(--step, 16px)); height: min(620px, calc(100svh - 128px)); }
+}
+@media (max-width: 760px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .about-card { top: calc(20px + var(--i, 0) * var(--step, 16px)); height: min(600px, calc(100svh - 72px)); }
+  .about-card .about-media { aspect-ratio: auto; min-height: 0; }
+  .about-body p { font-size: 15px; }
 }
 
 /* ---------- Smaller screens ---------- */

@@ -9,21 +9,21 @@ import { useProgress } from "@/lib/gsap";
 // "A physician, a teacher and a researcher": the three roles in the home
 // page's About section.
 //
-// On a wide screen the heading stays in place on the left while the three
-// cards on the right stack up like a deck: each new card slides over the one
-// before it, which shrinks back a little and dims. The role being shown is
-// the one picked out in the heading. The stacking itself is CSS
+// The three cards stack up like a deck on every screen width: each new card
+// slides over the one before it, which shrinks back a little and dims. On a
+// wide screen the heading also stays in place on the left, with the role
+// being shown picked out in it. The stacking itself is CSS
 // (`position: sticky`, see ".about-card" in home-about.css); this component
 // only measures how far each card is covered and which one is in front.
 //
-// On smaller or very short screens, and with reduced motion, it is a plain
-// list: heading first, then the three cards one after another.
+// On very short screens (a phone on its side), and with reduced motion, it
+// is a plain list: heading first, then the three cards one after another.
 //
 // pillars: [{ tag, title, text, href, cta }]   quote: shown on the last card
 // more: { href, label } for the button under the heading
 
 // Must match the media query for the stacked version in home-about.css.
-const STACK_OK = "(min-width: 1081px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
+const STACK_OK = "(min-height: 560px) and (prefers-reduced-motion: no-preference)";
 // Space between cards before they stack, and how much of a covered card
 // stays visible above the next one (both in px; passed to the CSS as well).
 const GAP = 28;
