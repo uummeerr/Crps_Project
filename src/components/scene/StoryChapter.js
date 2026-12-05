@@ -1,16 +1,16 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { useProgress, WIDE_AND_MOTION_OK } from "@/lib/gsap";
+import { useProgress, PIN_OK } from "@/lib/gsap";
 import { sceneState } from "./sceneState";
 
 // "Follow the signal": the full-screen story chapter on the home page.
 //
-// On a wide screen the chapter is tall and its stage sticks to the viewport
-// (CSS `position: sticky`, see ".chapter" in motion.css). As the visitor
-// scrolls through it, the four steps take turns beside the heading. On smaller
-// screens or with reduced motion, the chapter is a normal dark section with
-// all four steps listed.
+// On every screen width the chapter is tall and its stage sticks to the
+// viewport (CSS `position: sticky`, see ".chapter" in motion.css). As the
+// visitor scrolls through it, the four steps take turns beside (on a phone,
+// under) the heading. On a very short screen or with reduced motion, the
+// chapter is a normal dark section with all four steps listed.
 //
 // It also reports the scroll position to sceneState. Only HomeScene (the 3D
 // sculpture, which the home page no longer renders) reads that, to darken the
@@ -65,9 +65,9 @@ export default function StoryChapter({ steps }) {
     },
     [count],
   );
-  // Wide screens only: below that the chapter is not pinned, and it must not
-  // darken the page or move the sculpture.
-  useProgress(sectionRef, { start: "top bottom", end: "bottom top", media: WIDE_AND_MOTION_OK, onProgress });
+  // Only while pinned: otherwise it must not darken the page or move the
+  // sculpture.
+  useProgress(sectionRef, { start: "top bottom", end: "bottom top", media: PIN_OK, onProgress });
 
   return (
     <section className="chapter" ref={sectionRef} aria-labelledby="chapter-title">

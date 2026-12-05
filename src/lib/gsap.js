@@ -14,9 +14,11 @@ import { onLenis, onRoute } from "./scroll";
 
 // Scenes run only when the visitor has not asked for reduced motion.
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-// Pinned scenes also need a wide screen; below this they fall back to a
-// normal stacked layout (the stylesheet uses the same breakpoint).
-export const WIDE_AND_MOTION_OK = "(min-width: 1081px) and (prefers-reduced-motion: no-preference)";
+// Pinned scenes run on every screen width (phone, tablet and desktop) as long
+// as the screen is tall enough for the pinned stage to fit. On a very short
+// screen (a phone on its side) they fall back to a normal stacked layout.
+// The stylesheets use the same query.
+export const PIN_OK = "(min-height: 560px) and (prefers-reduced-motion: no-preference)";
 
 let ready = false;
 

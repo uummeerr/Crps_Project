@@ -75,8 +75,9 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
 .grow .film { transform: scale(calc(0.8 + var(--p, 1) * 0.2)); border-radius: calc(60px - var(--p, 1) * 24px); transform-origin: 50% 70%; }
 
 /* ---------- Sideways gallery ----------
-   components/fx/HorizontalRail.js. By default a swipeable strip; on a wide
-   screen with motion allowed, the pinned version further down takes over. */
+   components/fx/HorizontalRail.js. By default a swipeable strip; with motion
+   allowed and a screen tall enough, the pinned version further down takes
+   over on phones, tablets and desktops alike. */
 .rail { position: relative; }
 .rail-stage { padding: 110px 0; }
 .rail-head { margin-bottom: 44px; }
@@ -107,12 +108,15 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
 .chapter-detail p { max-width: 46ch; font-size: 16.5px; color: rgba(255, 255, 255, 0.86); }
 .chapter-bar { display: none; }
 
-/* ---------- Pinned versions: wide screens, motion allowed ---------- */
-@media (min-width: 1081px) and (prefers-reduced-motion: no-preference) {
+/* ---------- Pinned versions: every width, motion allowed ----------
+   Must match PIN_OK in lib/gsap.js. The stage is one screen tall: 100svh is
+   the screen with the phone browser's address bar showing, so nothing is cut
+   off at the bottom while the bar is visible. */
+@media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   /* Gallery: the section is tall, the stage sticks, and the row slides left
      by exactly its overflow. A translate percentage is the row's own width. */
   .rail { height: calc(100vh + var(--n, 6) * 30vh); }
-  .rail-stage { position: sticky; top: 0; height: 100vh; padding: 0; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
+  .rail-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
   .rail-view { overflow: visible; }
   .rail-track { transform: translateX(calc(var(--p, 0) * (100vw - 100%))); will-change: transform; }
   .rail-foot { display: flex; align-items: center; gap: 18px; margin-top: 36px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
@@ -122,7 +126,7 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
   /* Chapter: one viewport of scroll for arriving, then roughly one per step.
      --pin runs 0 to 1 while the stage is stuck. */
   .chapter { height: 440vh; }
-  .chapter-stage { position: sticky; top: 0; height: 100vh; padding: 0; display: grid; align-items: center; overflow: clip; }
+  .chapter-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: grid; align-items: center; overflow: clip; }
   .chapter-steps li { color: rgba(255, 255, 255, 0.62); transition: color 0.5s; }
   .chapter-steps li b { color: inherit; transition: color 0.5s; }
   .chapter-steps li:is(.on, .done) { color: #fff; }
@@ -149,6 +153,33 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
   .rail-stage { padding: 84px 0; }
   .rail-track { padding-inline: 20px; gap: 14px; }
   .chapter-stage { padding: 84px 0; }
+}
+
+/* Pinned on a tablet or phone: everything has to fit in one screen, so the
+   heading, the gaps and the panels are a little tighter. */
+@media (max-width: 1080px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .rail-head { margin-bottom: 28px; }
+  .rail-panel { min-height: min(440px, 48svh); }
+  .rail-foot { margin-top: 24px; }
+  .chapter-stage { align-items: center; }
+  .chapter-grid { gap: 22px; }
+  .chapter-steps li { padding: 14px 0; }
+}
+@media (max-width: 760px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .rail-stage { padding: 0; }
+  .rail-head { margin-bottom: 22px; }
+  .rail-head .head-row { gap: 16px; }
+  .rail-head h2 { font-size: clamp(30px, 8.4vw, 40px); }
+  .rail-panel, .rail-panel.wide { width: 84vw; min-height: min(400px, 46svh); }
+  .rail-foot { margin-top: 20px; gap: 12px; font-size: 11px; }
+  .chapter-stage { padding: 0; }
+  .chapter h2 { font-size: clamp(30px, 8.4vw, 40px); margin-top: 0; }
+  .chapter-grid { gap: 18px; }
+  .chapter-steps li { grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 0; }
+  .chapter-steps strong { font-size: 17px; }
+  .chapter-detail h3 { margin: 6px 0 6px; font-size: 20px; }
+  .chapter-detail p { font-size: 15px; line-height: 1.5; }
+  .chapter-bar { margin-top: 16px; }
 }
 
 /* ---------- Reduced motion ----------

@@ -1,18 +1,18 @@
 "use client";
 
 import { useRef } from "react";
-import { useProgress, WIDE_AND_MOTION_OK } from "@/lib/gsap";
+import { useProgress, PIN_OK } from "@/lib/gsap";
 
 // A row of panels that travels sideways while the visitor scrolls down.
 //
-// On a wide screen the section is tall and its inner stage sticks to the
-// viewport (CSS `position: sticky`, see ".rail" in motion.css). Scroll
+// On every screen width (phone, tablet, desktop) the section is tall and its
+// inner stage sticks to the viewport (CSS `position: sticky`, see ".rail" in motion.css). Scroll
 // progress through the section is written to --p, and the stylesheet slides
 // the row by that amount. The section's height is set in CSS from `count`,
 // so there is nothing to measure.
 //
-// Below 1081px, and with reduced motion, nothing is pinned: the row is an
-// ordinary swipeable strip with scroll-snap.
+// On a very short screen (a phone on its side), and with reduced motion,
+// nothing is pinned: the row is an ordinary swipeable strip with scroll-snap.
 //
 //   head     heading block shown above the row
 //   count    number of panels (drives the section's height)
@@ -20,13 +20,13 @@ import { useProgress, WIDE_AND_MOTION_OK } from "@/lib/gsap";
 export default function HorizontalRail({ head, count, label, children }) {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
-  useProgress(sectionRef, { start: "top top", end: "bottom bottom", media: WIDE_AND_MOTION_OK });
+  useProgress(sectionRef, { start: "top top", end: "bottom bottom", media: PIN_OK });
 
   // Keyboard users can tab to a link in a panel that is still off screen.
   // When that happens, scroll the page to the point where that panel is in
   // view, so focus is never somewhere invisible.
   function onFocus(event) {
-    if (!window.matchMedia(WIDE_AND_MOTION_OK).matches) return;
+    if (!window.matchMedia(PIN_OK).matches) return;
     const section = sectionRef.current;
     const track = trackRef.current;
     const panel = event.target.closest(".rail-panel");
