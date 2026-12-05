@@ -33,8 +33,8 @@ const treatmentPhotos = [
 const railCount = 2 + advanced.length;
 const railNumber = (index) => `${String(index + 1).padStart(2, "0")} / ${String(railCount).padStart(2, "0")}`;
 
-export default function HomePage() {
-  const latest = getPosts().slice(0, 3).map(toCard);
+export default async function HomePage() {
+  const latest = (await getPosts()).slice(0, 3).map(toCard);
 
   return (
     <PageTransition>

@@ -14,14 +14,17 @@ import { getAvatar } from "@/lib/avatar";
 import { getPost, getPosts, getRelated, toCard } from "@/lib/blog";
 import PageTransition from "@/components/chrome/PageTransition";
 
-// Every post is built as its own static page.
-export function generateStaticParams() {
-  return getPosts().map((post) => ({ slug: post.slug }));
+// Every post is built as its own static page. Posts added later are built the
+// first time they are visited. Cache Components needs at least one entry here,
+// so an empty blog lists a placeholder that leads to "not found".
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.length ? posts.map((post) => ({ slug: post.slug })) : [{ slug: "__none__" }];
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) return { title: "Article not found" };
   return {
     title: post.title,
@@ -46,10 +49,10 @@ function nameSections(sections) {
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
-  const related = getRelated(post).map(toCard);
+  const related = (await getRelated(post)).map(toCard);
   const avatar = getAvatar();
 
   // Most posts open with a section that has no heading; its first paragraph

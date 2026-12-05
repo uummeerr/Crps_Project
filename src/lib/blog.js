@@ -1,7 +1,16 @@
-// The only place pages read blog posts from. Today the posts live in
-// src/content/blog.js; if they later move to a CMS, only this file changes.
+// The only place pages read blog posts from. Posts and their fields live in
+// the `posts` and `fields` tables (db/schema.sql), managed by the doctor at
+// /manage/doctor.
+//
+// Everything here is cached under the "posts" tag and kept until a post or
+// field changes; the actions in src/app/manage/doctor/actions.js refresh it
+// with updateTag("posts").
 
-import { fields, posts } from "@/content/blog";
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { db } from "@/lib/db";
+
+export const POSTS_TAG = "posts";
 
 // Dates are always shown in India time, whatever the visitor's timezone.
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -28,13 +37,36 @@ function readMinutes(post) {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
+// Posts with their field's name and colour.
+export function selectPosts(sql) {
+  return sql`
+    select p.*, f.label as field_label, f.hue as field_hue
+    from posts p left join fields f on f.key = p.field
+  `;
+}
+
+// A database row in the shape the pages use.
+export function fromRow(row) {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    field: row.field,
+    author: row.author ?? undefined,
+    excerpt: row.excerpt,
+    image: row.image_src ? { src: row.image_src, alt: row.image_alt ?? "" } : undefined,
+    sections: row.sections,
+    sample: row.sample,
+    publishedAt: new Date(row.published_at).toISOString(),
+    fieldLabel: row.field_label ?? row.field,
+    hue: row.field_hue ?? 176,
+  };
+}
+
 function prepare(post) {
   const published = new Date(post.publishedAt);
-  const field = fields[post.field] ?? { label: post.field, hue: 176 };
   return {
     ...post,
-    fieldLabel: field.label,
-    hue: field.hue,
     date: dateFormat.format(published),
     time: `${timeFormat.format(published)} IST`,
     minutes: readMinutes(post),
@@ -42,36 +74,55 @@ function prepare(post) {
 }
 
 // All posts, newest first.
-export function getPosts() {
-  return posts
-    .map(prepare)
-    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+export async function getPosts() {
+  "use cache";
+  cacheTag(POSTS_TAG);
+  cacheLife("max");
+  const sql = db();
+  const rows = await sql`${selectPosts(sql)} order by p.published_at desc, p.id desc`;
+  return rows.map((row) => prepare(fromRow(row)));
 }
 
-export function getPost(slug) {
-  return getPosts().find((post) => post.slug === slug) ?? null;
+// One post by its address. Cached per slug, so a post added after the site
+// was built is read from the database rather than from the build-time list.
+export async function getPost(slug) {
+  "use cache";
+  cacheTag(POSTS_TAG);
+  cacheLife("max");
+  const sql = db();
+  const [row] = await sql`${selectPosts(sql)} where p.slug = ${slug}`;
+  return row ? prepare(fromRow(row)) : null;
 }
 
-// Fields that have at least one post, with how many, in the order they are
-// declared in content/blog.js.
-export function getFields() {
-  const all = getPosts();
-  return Object.entries(fields)
-    .map(([key, field]) => ({
-      key,
-      label: field.label,
-      hue: field.hue,
-      count: all.filter((post) => post.field === key).length,
-    }))
-    .filter((field) => field.count > 0);
+// Fields that have at least one post, with how many, oldest field first.
+export async function getFields() {
+  "use cache";
+  cacheTag(POSTS_TAG);
+  cacheLife("max");
+  return db()`
+    select f.key, f.label, f.hue, count(p.id)::int as count
+    from fields f join posts p on p.field = f.key
+    group by f.id order by f.id
+  `.then((rows) => rows.map((row) => ({ ...row })));
 }
 
 // Up to `limit` other posts: the same field first, then the most recent.
-export function getRelated(post, limit = 3) {
-  const others = getPosts().filter((other) => other.slug !== post.slug);
-  const sameField = others.filter((other) => other.field === post.field);
-  const rest = others.filter((other) => other.field !== post.field);
-  return [...sameField, ...rest].slice(0, limit);
+// Cached per post, for the same reason as getPost().
+export async function getRelated(post, limit = 3) {
+  return relatedTo(post.slug, post.field, limit);
+}
+
+async function relatedTo(slug, field, limit) {
+  "use cache";
+  cacheTag(POSTS_TAG);
+  cacheLife("max");
+  const sql = db();
+  const rows = await sql`
+    ${selectPosts(sql)} where p.slug <> ${slug}
+    order by (p.field = ${field}) desc, p.published_at desc, p.id desc
+    limit ${limit}
+  `;
+  return rows.map((row) => prepare(fromRow(row)));
 }
 
 // The fields needed by the card and by blog search.

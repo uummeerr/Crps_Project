@@ -9,12 +9,12 @@ export const metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default function BlogPage() {
-  const posts = getPosts();
+export default async function BlogPage() {
+  const [posts, fields] = await Promise.all([getPosts(), getFields()]);
 
   return (
     <PageTransition>
-      <BlogList posts={posts.map(toCard)} fields={getFields()} />
+      <BlogList posts={posts.map(toCard)} fields={fields} />
     </PageTransition>
   );
 }

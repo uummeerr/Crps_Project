@@ -1,30 +1,17 @@
-// The blog. Each post has a title, a field, a publish date and time, a short
-// excerpt and the article itself.
+// The blog's fields, and the posts the database started with.
+//
+// Fields and posts are now kept in the database and managed by the doctor at
+// /manage/doctor. Both lists below are only copied into an empty database by
+// `npm run db:setup`; changing them later has no effect on the site.
 //
 // ALL POSTS BELOW ARE SAMPLE ARTICLES written to test the design. They were
 // not written or reviewed by Dr Tramboo. Each one carries `sample: true`,
-// which shows a sample label on its card and a notice on its page. Replace
-// them with the doctor's own articles before launch.
-//
-// To add a post, copy one of the objects in `posts` and change:
-//   slug         the last part of the address, e.g. /blog/my-new-post
-//   title        the topic name
-//   field        one of the keys in `fields` below
-//   author       the credited writer's name, when known
-//   publishedAt  date and time with the +05:30 India offset
-//   image        optional cover photo { src, alt }, 16:9, kept in
-//                public/images/blog/. The card uses a document icon when no
-//                photo is supplied. The sample photos are from Unsplash
-//                (free to use, no credit required); replace them with the
-//                clinic's own along with the articles.
-//   excerpt      one or two opening sentences for the article and search
-//   sections     the article: each section has an optional heading and
-//                one or more paragraphs
-// Reading time is worked out automatically from the length.
+// which shows a sample label on its card and a notice on its page. The doctor
+// can delete them at /manage/doctor once real articles are up.
 
 // Fields a post can belong to. Each gets a coloured badge and a filter
 // button on the blog page. `hue` is the badge colour (0 to 360 on the colour
-// wheel). Add a field here before using it in a post.
+// wheel).
 export const fields = {
   crps: { label: "CRPS", hue: 176 },
   pain: { label: "Pain medicine", hue: 214 },
