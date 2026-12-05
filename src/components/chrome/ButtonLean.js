@@ -7,7 +7,9 @@ import { usePathname } from "next/navigation";
 // The button moves by a few pixels at most and only while already hovered, so
 // the thing being clicked never slides out from under the pointer.
 //
-// Does not run on touch screens or with reduced motion. Styles: "Button lean"
+// With a mouse it follows the pointer while hovered; on a touch screen it
+// leans toward the finger while the button is pressed and settles back when
+// the finger lifts. Does not run with reduced motion. Styles: "Button lean"
 // in motion.css.
 
 // The menu's button is left out: it lives inside a pill that clips its edges.
@@ -21,7 +23,7 @@ export default function ButtonLean() {
   useEffect(() => {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduce) return undefined;
+    if (reduce) return undefined;
 
     let leaning = null;
 
@@ -48,10 +50,18 @@ export default function ButtonLean() {
 
     document.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", straighten);
+    if (!fine) {
+      document.addEventListener("pointerdown", onMove, { passive: true });
+      document.addEventListener("pointerup", straighten, { passive: true });
+      document.addEventListener("pointercancel", straighten, { passive: true });
+    }
 
     return () => {
       document.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", straighten);
+      document.removeEventListener("pointerdown", onMove);
+      document.removeEventListener("pointerup", straighten);
+      document.removeEventListener("pointercancel", straighten);
       straighten();
     };
     // Re-run on navigation so a button that was leaning is always released.
