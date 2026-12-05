@@ -10,7 +10,7 @@ export const LEAD_STATUSES = [
   { key: "new", label: "New", note: "Not answered yet" },
   { key: "contacted", label: "Contacted", note: "Confirmation sent on WhatsApp" },
   { key: "done", label: "Done", note: "The call has taken place" },
-  { key: "cancelled", label: "Customer cancelled", note: "Asks for the reason; frees the slot" },
+  { key: "cancelled", label: "Patient cancelled", note: "Asks for the reason; frees the slot" },
 ];
 
 export function isLeadStatus(value) {

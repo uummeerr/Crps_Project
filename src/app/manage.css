@@ -247,7 +247,7 @@ html[data-theme="dark"] .field-chip-none { background: var(--tint); color: var(-
 html[data-theme="dark"] .sent-switch[aria-checked="true"] { border-color: hsl(150 52% 40% / 0.6); background: hsl(150 52% 50% / 0.14); color: hsl(150 52% 80%); }
 @media (prefers-reduced-motion: reduce) { .sent-track, .sent-thumb { transition: none; } }
 
-/* "Customer cancelled": the reason under the status, and the box asking for it */
+/* "Patient cancelled": the reason under the status, and the box asking for it */
 .cancel-reason { max-width: 30ch; font-size: 13px; line-height: 1.4; color: var(--soft); }
 .cancel-reason b { font-weight: 700; color: var(--ink); }
 .cancel-dialog { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: 0; border: 0; border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); }

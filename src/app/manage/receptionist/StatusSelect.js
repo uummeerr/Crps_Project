@@ -6,8 +6,8 @@ import { changeLeadStatus } from "./actions";
 import Spinner from "@/components/Spinner";
 
 // The status of one request: a coloured pill that opens a short menu. Saves as
-// soon as a status is picked, except "Customer cancelled", which first opens a
-// box asking for the customer's reason. The menu sits in the browser's top
+// soon as a status is picked, except "Patient cancelled", which first opens a
+// box asking for the patient's reason. The menu sits in the browser's top
 // layer (the popover attribute), so the table around it can't cut it off.
 export default function StatusSelect({ id, status, reason, statuses, patient, slot }) {
   const [value, setValue] = useState(status);
@@ -56,7 +56,7 @@ export default function StatusSelect({ id, status, reason, statuses, patient, sl
     event.preventDefault();
     const why = draft.trim();
     if (why.length < 3) {
-      setDialogError("Write why the customer cancelled, in a few words.");
+      setDialogError("Write why the patient cancelled, in a few words.");
       return;
     }
     dialog.current?.close();
@@ -178,7 +178,7 @@ export default function StatusSelect({ id, status, reason, statuses, patient, sl
         <form className="cancel-panel" onSubmit={confirmCancel} noValidate>
           <div className="cancel-head">
             <div>
-              <h2 id={`${reasonId}-title`}>Mark as {cancelled?.label.toLowerCase() ?? "customer cancelled"}?</h2>
+              <h2 id={`${reasonId}-title`}>Mark as {cancelled?.label.toLowerCase() ?? "patient cancelled"}?</h2>
               <p>
                 <strong>{patient}</strong>
                 {slot ? <> · {slot}</> : null}
@@ -190,7 +190,7 @@ export default function StatusSelect({ id, status, reason, statuses, patient, sl
           </div>
 
           <div className="field">
-            <label htmlFor={reasonId}>Why did the customer cancel?</label>
+            <label htmlFor={reasonId}>Why did the patient cancel?</label>
             <textarea
               id={reasonId}
               value={draft}
@@ -210,7 +210,7 @@ export default function StatusSelect({ id, status, reason, statuses, patient, sl
                 {dialogError}
               </small>
             ) : (
-              <small id={`${reasonId}-hint`}>Write what the customer told you. The slot becomes free for other patients.</small>
+              <small id={`${reasonId}-hint`}>Write what the patient told you. The slot becomes free for other patients.</small>
             )}
           </div>
 

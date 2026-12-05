@@ -8,8 +8,8 @@ import { replaceShifts } from "@/lib/availability";
 import { isLeadStatus, setLeadStatus, setMessageSent } from "@/lib/leads";
 import { addDays, editableWeeks, formatDate, formatTime, indiaNow, isDate, isTime, toMinutes, weekday } from "@/lib/slots";
 
-// Changes a request's status. "cancelled" (shown as "Customer cancelled")
-// needs the reason the customer gave.
+// Changes a request's status. "cancelled" (shown as "Patient cancelled")
+// needs the reason the patient gave.
 export async function changeLeadStatus(id, status, reason) {
   await requireRole("receptionist");
   const leadId = Number(id);
@@ -19,7 +19,7 @@ export async function changeLeadStatus(id, status, reason) {
   let why = null;
   if (status === "cancelled") {
     why = String(reason ?? "").trim().replace(/\s+/g, " ");
-    if (why.length < 3 || why.length > 500) return { error: "Write why the customer cancelled (3 to 500 characters)." };
+    if (why.length < 3 || why.length > 500) return { error: "Write why the patient cancelled (3 to 500 characters)." };
   }
   try {
     await setLeadStatus(leadId, status, why);

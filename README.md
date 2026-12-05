@@ -40,7 +40,7 @@ The staff area is at `/manage`:
 | --- | --- | --- |
 | `/manage` | anyone | Choose "Login as Doctor" or "Login as Receptionist" and enter the password |
 | `/manage/doctor` | doctor | Write, edit and delete blog posts, and add or remove cover photos. Add, rename and remove fields (topics): removing a field keeps its posts and sets their field to "None". Changes show on the site straight away |
-| `/manage/receptionist` | receptionist | Call requests from the contact page. Clicking a WhatsApp number opens a chat with the confirmation message typed in; the "Message sent" switch records that it went. Marking a request "Customer cancelled" asks for the reason and frees its slot |
+| `/manage/receptionist` | receptionist | Call requests from the contact page. Clicking a WhatsApp number opens a chat with the confirmation message typed in; the "Message sent" switch records that it went. Marking a request "Patient cancelled" asks for the reason and frees its slot |
 | `/manage/receptionist/timings` | receptionist | The doctor's shifts for each day, a week at a time. Patients can book only the slots inside these shifts; a day with no shifts is closed |
 
 Slot length, how far ahead patients can book and how many weeks ahead shifts can be set are in `src/content/booking.js`. The open days and hours come from the shifts the receptionist saves (India time). Until shifts are saved, no date can be booked.
