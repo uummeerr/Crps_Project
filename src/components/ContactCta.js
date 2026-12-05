@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 // The dark closing band at the bottom of every page.
 export default function ContactCta({
-  eyebrow = "Consultations",
+  eyebrow = null,
   title = "Book a consultation.",
   accent = "consultation",
   text = "Send your reports on WhatsApp or email. Patients outside India can also be advised remotely.",
