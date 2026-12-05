@@ -1,5 +1,6 @@
 import "server-only";
-import { scryptSync, timingSafeEqual } from "node:crypto";
+import { scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ROLES, SESSION_COOKIE, SESSION_HOURS, readSessionToken, signSession } from "./session-token";
@@ -21,15 +22,18 @@ export function isRole(value) {
   return ROLES.includes(value);
 }
 
+const scryptAsync = promisify(scrypt);
+
 // True when `password` matches the stored hash for `role`.
 // Format of the hash: "<salt hex>.<scrypt hash hex>" (scripts/hash-password.mjs).
-export function verifyPassword(role, password) {
+// Asynchronous, so the server can wait on the database at the same time.
+export async function verifyPassword(role, password) {
   const stored = process.env[HASH_ENV[role]];
   if (!stored || typeof password !== "string" || !password) return false;
   const [saltHex, hashHex] = stored.split(".");
   if (!saltHex || !hashHex) return false;
   const expected = Buffer.from(hashHex, "hex");
-  const actual = scryptSync(password, Buffer.from(saltHex, "hex"), expected.length);
+  const actual = await scryptAsync(password, Buffer.from(saltHex, "hex"), expected.length);
   return timingSafeEqual(actual, expected);
 }
 

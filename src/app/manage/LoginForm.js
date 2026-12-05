@@ -1,8 +1,8 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { ArrowUpRight, Headset, Stethoscope } from "lucide-react";
-import { login } from "./actions";
+import { login, warmUp } from "./actions";
 import Spinner from "@/components/Spinner";
 
 const ROLES = [
@@ -14,6 +14,12 @@ export default function LoginForm() {
   const [state, formAction, pending] = useActionState(login, null);
   const [role, setRole] = useState(state?.role ?? "");
   const chosen = ROLES.find((item) => item.key === role);
+
+  // Open the database connection while the password is being typed, so
+  // logging in and the first page after it do not wait for it.
+  useEffect(() => {
+    warmUp().catch(() => {});
+  }, []);
 
   // Sent by hand rather than with <form action>, so a failed attempt doesn't
   // reset the form and clear what was chosen.
