@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { startTransition, useActionState, useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { ArrowUpRight, CalendarClock, CheckCircle2, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { getOpenDates, getOpenTimes, requestCall } from "@/app/contact/actions";
 import { addDays, bookingRange, formatDate, formatTime, weekday } from "@/lib/slots";
@@ -16,8 +16,18 @@ const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export default function BookCall({ value, note }) {
   const dialog = useRef(null);
   const [open, setOpen] = useState(false);
+  // The open dates, asked for as soon as the visitor reaches for the card
+  // (pointer over it, keyboard focus, or a finger on it), so the calendar is
+  // usually ready by the time the form opens. Asked again on the next open.
+  const dates = useRef(null);
 
+  function prepare() {
+    dates.current ??= getOpenDates();
+  }
+  // Hands the form the request already under way (or starts one).
+  const takeDates = useCallback(() => dates.current ?? getOpenDates(), []);
   function show() {
+    prepare();
     setOpen(true);
     dialog.current?.showModal();
   }
@@ -27,7 +37,15 @@ export default function BookCall({ value, note }) {
 
   return (
     <>
-      <button type="button" className="card contact-card book-trigger" onClick={show} aria-haspopup="dialog">
+      <button
+        type="button"
+        className="card contact-card book-trigger"
+        onClick={show}
+        onPointerEnter={prepare}
+        onPointerDown={prepare}
+        onFocus={prepare}
+        aria-haspopup="dialog"
+      >
         <span className="icon-badge" aria-hidden="true">
           <CalendarClock />
         </span>
@@ -43,19 +61,22 @@ export default function BookCall({ value, note }) {
         className="book-dialog"
         aria-labelledby="book-title"
         data-lenis-prevent
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          dates.current = null;
+        }}
         onClick={(event) => {
           // A click on the dimmed area outside the panel closes it.
           if (event.target === dialog.current) hide();
         }}
       >
-        {open ? <BookingForm onDone={hide} /> : null}
+        {open ? <BookingForm onDone={hide} takeDates={takeDates} /> : null}
       </dialog>
     </>
   );
 }
 
-function BookingForm({ onDone }) {
+function BookingForm({ onDone, takeDates }) {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [date, setDate] = useState("");
@@ -67,13 +88,13 @@ function BookingForm({ onDone }) {
 
   useEffect(() => {
     let current = true;
-    getOpenDates()
+    takeDates()
       .then((dates) => current && setOpenDates(new Set(dates)))
       .catch(() => current && setOpenDates(new Set()));
     return () => {
       current = false;
     };
-  }, []);
+  }, [takeDates]);
   const [state, formAction, sending] = useActionState(async (previous, formData) => {
     const result = await requestCall(previous, formData);
     // The chosen time was taken while the form was open: show the times again.

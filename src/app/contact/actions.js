@@ -44,22 +44,31 @@ export async function requestCall(_previous, formData) {
   const fieldErrors = {};
   if (name.length < 2 || name.length > 80) fieldErrors.name = "Enter the patient's name.";
   if (!whatsapp) fieldErrors.whatsapp = "Enter a WhatsApp number with its country code, e.g. +91 98765 43210.";
+
+  // The three lookups go to the database together (one wait instead of three):
+  // the day's shifts, whether this visitor has sent too many requests, and
+  // the times already taken that day.
+  const bookable = isBookableDate(date);
+  const [shifts, limited, taken] = bookable
+    ? await Promise.all([shiftsOn(date), isLimited("book", REQUESTS_PER_HOUR, 60), takenTimes(date)])
+    : [[], false, new Set()];
+
   // Only a slot inside one of the shifts the receptionist set can be booked.
-  const slots = isBookableDate(date) ? slotsOn(date, await shiftsOn(date)) : [];
+  const slots = bookable ? slotsOn(date, shifts) : [];
   if (!slots.length) fieldErrors.date = "Choose a date from the calendar.";
   else if (!slots.includes(time)) fieldErrors.time = "Choose one of the times shown.";
   if (Object.keys(fieldErrors).length) return { fieldErrors, values };
 
-  if (await isLimited("book", REQUESTS_PER_HOUR, 60)) {
+  if (limited) {
     return { error: "Too many requests from this connection. Please message us on WhatsApp instead.", values };
   }
-  await recordAttempt("book");
-
-  if ((await takenTimes(date)).has(time)) {
+  if (taken.has(time)) {
+    await recordAttempt("book");
     return { fieldErrors: { time: "Someone has just taken that time. Please choose another." }, values, refreshTimes: true };
   }
   try {
-    await createLead({ name, whatsapp, date, time });
+    // Counted towards the hourly limit and saved, side by side.
+    await Promise.all([recordAttempt("book"), createLead({ name, whatsapp, date, time })]);
   } catch (error) {
     if (error?.code === UNIQUE_VIOLATION) {
       return { fieldErrors: { time: "Someone has just taken that time. Please choose another." }, values, refreshTimes: true };
