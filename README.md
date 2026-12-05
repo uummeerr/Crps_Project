@@ -21,7 +21,7 @@ npm run lint
 | --- | --- |
 | `src/app/` | Pages (home, expertise, workshops, blog, contact, media credits), the staff area under `manage/`, the sitemap and robots file, and the stylesheets |
 | `src/components/` | Page sections and shared pieces (menu, footer, theme switch, scroll effects) |
-| `src/content/` | All the text: the doctor's details, treatments, workshops, blog fields, booking hours, sample figures |
+| `src/content/` | All the text: the doctor's details, treatments, workshops, blog fields, booking rules, sample figures |
 | `src/lib/` | Helpers: database, logins, blog loading, booking slots, scroll measurement (GSAP), smooth scrolling (Lenis) |
 | `db/schema.sql` | The database tables |
 | `public/images/` | Photos and the clinic film |
@@ -39,10 +39,11 @@ The staff area is at `/manage`:
 | Page | Who | What |
 | --- | --- | --- |
 | `/manage` | anyone | Choose "Login as Doctor" or "Login as Receptionist" and enter the password |
-| `/manage/doctor` | doctor | Write, edit and delete blog posts, add or remove cover photos, and add or remove fields (topics). Changes show on the site straight away |
-| `/manage/receptionist` | receptionist | Call requests from the contact page, with each patient's WhatsApp number and chosen slot. Marking one "Cancelled" frees its slot |
+| `/manage/doctor` | doctor | Write, edit and delete blog posts, and add or remove cover photos. Add, rename and remove fields (topics): removing a field keeps its posts and sets their field to "None". Changes show on the site straight away |
+| `/manage/receptionist` | receptionist | Call requests from the contact page. Clicking a WhatsApp number opens a chat with the confirmation message typed in; the "Message sent" switch records that it went. Marking a request "Customer cancelled" asks for the reason and frees its slot |
+| `/manage/receptionist/timings` | receptionist | The doctor's shifts for each day, a week at a time. Patients can book only the slots inside these shifts; a day with no shifts is closed |
 
-Booking days, hours and slot length are set in `src/content/booking.js` (India time).
+Slot length, how far ahead patients can book and how many weeks ahead shifts can be set are in `src/content/booking.js`. The open days and hours come from the shifts the receptionist saves (India time). Until shifts are saved, no date can be booked.
 
 Settings, kept in the Vercel project (Settings → Environment Variables), never in the code:
 
