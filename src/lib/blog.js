@@ -51,14 +51,15 @@ export function fromRow(row) {
     id: row.id,
     slug: row.slug,
     title: row.title,
-    field: row.field,
+    field: row.field ?? null,
     author: row.author ?? undefined,
     excerpt: row.excerpt,
     image: row.image_src ? { src: row.image_src, alt: row.image_alt ?? "" } : undefined,
     sections: row.sections,
     sample: row.sample,
     publishedAt: new Date(row.published_at).toISOString(),
-    fieldLabel: row.field_label ?? row.field,
+    // null when the post has no field ("None"): no badge is shown.
+    fieldLabel: row.field ? (row.field_label ?? row.field) : null,
     hue: row.field_hue ?? 176,
   };
 }
@@ -119,7 +120,7 @@ async function relatedTo(slug, field, limit) {
   const sql = db();
   const rows = await sql`
     ${selectPosts(sql)} where p.slug <> ${slug}
-    order by (p.field = ${field}) desc, p.published_at desc, p.id desc
+    order by coalesce(p.field = ${field}, false) desc, p.published_at desc, p.id desc
     limit ${limit}
   `;
   return rows.map((row) => prepare(fromRow(row)));

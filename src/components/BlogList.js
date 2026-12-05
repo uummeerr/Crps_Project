@@ -34,7 +34,7 @@ export default function BlogList({ posts, fields }) {
     const words = term.toLowerCase().split(/\s+/).filter(Boolean);
     return posts.filter((post) => {
       if (field !== "all" && post.field !== field) return false;
-      const text = `${post.title} ${post.excerpt} ${post.fieldLabel}`.toLowerCase();
+      const text = `${post.title} ${post.excerpt} ${post.fieldLabel ?? ""}`.toLowerCase();
       return words.every((word) => text.includes(word));
     });
   }, [posts, field, term]);

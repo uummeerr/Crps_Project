@@ -84,7 +84,7 @@ async function Posts({ searchParams }) {
                     {post.title}
                     {post.sample ? <span className="sample">Sample</span> : null}
                   </th>
-                  <td data-label="Field">{post.fieldLabel}</td>
+                  <td data-label="Field">{post.fieldLabel ?? <span className="manage-muted">None</span>}</td>
                   <td data-label="Published">{published.format(new Date(post.publishedAt))}</td>
                   <td>
                     <div className="row-actions">

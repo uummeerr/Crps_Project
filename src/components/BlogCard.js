@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, FileText } from "lucide-react";
 
+// Nothing for a post with no field ("None").
 export function FieldBadge({ label, hue }) {
+  if (!label) return null;
   return (
     <span className="badge" style={{ "--h": hue }}>
       {label}

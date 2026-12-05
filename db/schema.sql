@@ -16,7 +16,7 @@ create table if not exists posts (
   id           serial primary key,
   slug         text not null unique,          -- the last part of the address: /blog/<slug>
   title        text not null,
-  field        text not null,                 -- fields.key
+  field        text,                          -- fields.key, or null for "None"
   author       text,
   excerpt      text not null,
   image_src    text,                          -- cover photo address, or null
@@ -27,6 +27,10 @@ create table if not exists posts (
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );
+
+-- Databases made before posts could have no field: allow "None". Removing a
+-- field moves its posts to "None"; the posts themselves are kept.
+alter table posts alter column field drop not null;
 
 -- "Book a Call" requests from /contact, read by the receptionist at
 -- /manage/receptionist.

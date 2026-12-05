@@ -77,8 +77,12 @@ export default async function BlogPostPage({ params }) {
             <Link href="/">Home</Link>
             <ChevronRight aria-hidden="true" />
             <Link href="/blog">Blog</Link>
-            <ChevronRight aria-hidden="true" />
-            <span aria-current="page">{post.fieldLabel}</span>
+            {post.fieldLabel ? (
+              <>
+                <ChevronRight aria-hidden="true" />
+                <span aria-current="page">{post.fieldLabel}</span>
+              </>
+            ) : null}
           </nav>
           <div className="article-kicker" data-load style={{ "--d": "80ms" }}>
             <FieldBadge label={post.fieldLabel} hue={post.hue} />

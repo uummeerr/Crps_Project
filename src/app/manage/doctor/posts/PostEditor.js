@@ -29,7 +29,8 @@ export default function PostEditor({ post, defaultPublishedAt, fields, canUpload
   const [title, setTitle] = useState(post?.title ?? "");
   const [slug, setSlug] = useState(post?.slug ?? "");
   const [slugEdited, setSlugEdited] = useState(Boolean(post));
-  const [field, setField] = useState(post?.field ?? fields[0]?.key ?? "");
+  // "" is "None": the post belongs to no field.
+  const [field, setField] = useState(post ? (post.field ?? "") : (fields[0]?.key ?? ""));
   const [author, setAuthor] = useState(post?.author ?? "");
   const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
   const [publishedAt, setPublishedAt] = useState(defaultPublishedAt);
@@ -203,6 +204,7 @@ export default function PostEditor({ post, defaultPublishedAt, fields, canUpload
           <div className="field">
             <label htmlFor="post-field">Field</label>
             <select id="post-field" name="field" value={field} onChange={(event) => setField(event.target.value)} {...errorProps("field")}>
+              <option value="">None</option>
               {fields.map((item) => (
                 <option key={item.key} value={item.key}>
                   {item.label}

@@ -66,7 +66,8 @@ export async function savePost(_previous, formData) {
   const id = Number(formData.get("id")) || null;
   const title = String(formData.get("title") ?? "").trim();
   const slug = makeSlug(formData.get("slug") || title);
-  const field = String(formData.get("field") ?? "");
+  // An empty value is "None": the post belongs to no field.
+  const field = String(formData.get("field") ?? "") || null;
   const author = String(formData.get("author") ?? "").trim() || null;
   const excerpt = String(formData.get("excerpt") ?? "").trim().replace(/\s+/g, " ");
   const publishedInput = String(formData.get("publishedAt") ?? "");
@@ -81,7 +82,7 @@ export async function savePost(_previous, formData) {
   const fieldErrors = {};
   if (title.length < 3 || title.length > 200) fieldErrors.title = "Give the post a title (3 to 200 characters).";
   if (slug.length < 3) fieldErrors.slug = "The web address needs at least 3 letters or numbers.";
-  if (!field || !(await fieldExists(field))) fieldErrors.field = "Choose a field.";
+  if (field && !(await fieldExists(field))) fieldErrors.field = "This field was removed. Choose another, or None.";
   if (author && author.length > 100) fieldErrors.author = "Keep the author's name under 100 characters.";
   if (excerpt.length < 10 || excerpt.length > 400) fieldErrors.excerpt = "Write a short summary (10 to 400 characters).";
   const publishedAt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(publishedInput) ? `${publishedInput}:00+05:30` : null;
