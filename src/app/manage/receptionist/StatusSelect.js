@@ -1,35 +1,65 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { Check, ChevronDown, LoaderCircle } from "lucide-react";
+import { Check, ChevronDown, LoaderCircle, X } from "lucide-react";
 import { changeLeadStatus } from "./actions";
 
 // The status of one request: a coloured pill that opens a short menu. Saves as
-// soon as a status is picked. The menu sits in the browser's top layer (the
-// popover attribute), so the table around it can't cut it off.
-export default function StatusSelect({ id, status, statuses, patient }) {
+// soon as a status is picked, except "Customer cancelled", which first opens a
+// box asking for the customer's reason. The menu sits in the browser's top
+// layer (the popover attribute), so the table around it can't cut it off.
+export default function StatusSelect({ id, status, reason, statuses, patient, slot }) {
   const [value, setValue] = useState(status);
+  const [savedReason, setSavedReason] = useState(reason ?? "");
   const [error, setError] = useState("");
   const [saving, startSaving] = useTransition();
   const button = useRef(null);
   const menu = useRef(null);
+  const dialog = useRef(null);
   const menuId = useId();
+  const reasonId = useId();
   const current = statuses.find((item) => item.key === value) ?? statuses[0];
+  const cancelled = statuses.find((item) => item.key === "cancelled");
+  const [draft, setDraft] = useState("");
+  const [dialogError, setDialogError] = useState("");
 
-  function pick(next) {
-    menu.current?.hidePopover();
-    button.current?.focus();
-    if (next === value) return;
+  function save(next, why) {
     const previous = value;
     setValue(next);
     setError("");
     startSaving(async () => {
-      const result = await changeLeadStatus(id, next);
+      const result = await changeLeadStatus(id, next, why);
       if (result?.error) {
         setValue(previous);
         setError(result.error);
+      } else {
+        setSavedReason(result.reason ?? "");
       }
     });
+  }
+
+  function pick(next) {
+    menu.current?.hidePopover();
+    if (next === "cancelled") {
+      // Ask for the reason first (or edit it, if already cancelled).
+      setDraft(value === "cancelled" ? savedReason : "");
+      setDialogError("");
+      dialog.current?.showModal();
+      return;
+    }
+    button.current?.focus();
+    if (next !== value) save(next);
+  }
+
+  function confirmCancel(event) {
+    event.preventDefault();
+    const why = draft.trim();
+    if (why.length < 3) {
+      setDialogError("Write why the customer cancelled, in a few words.");
+      return;
+    }
+    dialog.current?.close();
+    save("cancelled", why);
   }
 
   // Place the menu under the pill (or above it near the bottom of the screen),
@@ -122,11 +152,77 @@ export default function StatusSelect({ id, status, statuses, patient }) {
         ))}
       </ul>
 
+      {value === "cancelled" && savedReason ? (
+        <small className="cancel-reason">
+          <b>Reason:</b> {savedReason}
+        </small>
+      ) : null}
+
       {error ? (
         <small className="field-error" role="alert">
           {error}
         </small>
       ) : null}
+
+      <dialog
+        ref={dialog}
+        className="cancel-dialog"
+        aria-labelledby={`${reasonId}-title`}
+        onClose={() => button.current?.focus()}
+        onClick={(event) => {
+          // A click on the dimmed area outside the box closes it.
+          if (event.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <form className="cancel-panel" onSubmit={confirmCancel} noValidate>
+          <div className="cancel-head">
+            <div>
+              <h2 id={`${reasonId}-title`}>Mark as {cancelled?.label.toLowerCase() ?? "customer cancelled"}?</h2>
+              <p>
+                <strong>{patient}</strong>
+                {slot ? <> · {slot}</> : null}
+              </p>
+            </div>
+            <button type="button" className="cancel-close" onClick={() => dialog.current?.close()} aria-label="Close">
+              <X aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="field">
+            <label htmlFor={reasonId}>Why did the customer cancel?</label>
+            <textarea
+              id={reasonId}
+              value={draft}
+              onChange={(event) => {
+                setDraft(event.target.value);
+                setDialogError("");
+              }}
+              rows={4}
+              maxLength={500}
+              placeholder="e.g. Travelling that week, will book again later"
+              required
+              aria-invalid={dialogError ? true : undefined}
+              aria-describedby={dialogError ? `${reasonId}-error` : `${reasonId}-hint`}
+            />
+            {dialogError ? (
+              <small id={`${reasonId}-error`} className="field-error">
+                {dialogError}
+              </small>
+            ) : (
+              <small id={`${reasonId}-hint`}>Write what the customer told you. The slot becomes free for other patients.</small>
+            )}
+          </div>
+
+          <div className="cancel-actions">
+            <button type="button" className="btn btn-light btn-small" onClick={() => dialog.current?.close()}>
+              Keep the request
+            </button>
+            <button type="submit" className="btn btn-primary btn-small">
+              Confirm cancellation
+            </button>
+          </div>
+        </form>
+      </dialog>
     </span>
   );
 }

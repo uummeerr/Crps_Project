@@ -49,6 +49,9 @@ create table if not exists leads (
 
 -- Ticked by the receptionist once the WhatsApp confirmation has been sent.
 alter table leads add column if not exists message_sent boolean not null default false;
+-- Why the customer cancelled, written by the receptionist when marking a
+-- request "Customer cancelled". Cleared if the request is reopened.
+alter table leads add column if not exists cancel_reason text;
 
 -- A slot can be held by only one request. Cancelling a request frees its slot.
 create unique index if not exists leads_slot_taken

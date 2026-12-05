@@ -8,14 +8,21 @@ import { replaceShifts } from "@/lib/availability";
 import { isLeadStatus, setLeadStatus, setMessageSent } from "@/lib/leads";
 import { addDays, editableWeeks, formatDate, formatTime, indiaNow, isDate, isTime, toMinutes, weekday } from "@/lib/slots";
 
-export async function changeLeadStatus(id, status) {
+// Changes a request's status. "cancelled" (shown as "Customer cancelled")
+// needs the reason the customer gave.
+export async function changeLeadStatus(id, status, reason) {
   await requireRole("receptionist");
   const leadId = Number(id);
   if (!Number.isInteger(leadId) || leadId < 1 || !isLeadStatus(status)) {
     return { error: "That change could not be saved." };
   }
+  let why = null;
+  if (status === "cancelled") {
+    why = String(reason ?? "").trim().replace(/\s+/g, " ");
+    if (why.length < 3 || why.length > 500) return { error: "Write why the customer cancelled (3 to 500 characters)." };
+  }
   try {
-    await setLeadStatus(leadId, status);
+    await setLeadStatus(leadId, status, why);
   } catch (error) {
     // Reopening a cancelled request whose slot another patient has since taken.
     if (error?.code === UNIQUE_VIOLATION) {
@@ -25,7 +32,7 @@ export async function changeLeadStatus(id, status) {
     return { error: "That change could not be saved. Please try again." };
   }
   refresh();
-  return { ok: true };
+  return { ok: true, reason: why };
 }
 
 // The "Message sent" switch next to each WhatsApp number.

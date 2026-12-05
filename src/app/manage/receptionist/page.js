@@ -112,7 +112,14 @@ async function Leads({ searchParams }) {
                   </td>
                   <td data-label="Received">{received.format(lead.created_at)}</td>
                   <td data-label="Status">
-                    <StatusSelect id={lead.id} status={lead.status} statuses={LEAD_STATUSES} patient={lead.patient_name} />
+                    <StatusSelect
+                      id={lead.id}
+                      status={lead.status}
+                      reason={lead.cancel_reason}
+                      statuses={LEAD_STATUSES}
+                      patient={lead.patient_name}
+                      slot={`${formatDate(lead.slot_date)}, ${formatTime(lead.slot_time)} IST`}
+                    />
                   </td>
                 </tr>
               ))}

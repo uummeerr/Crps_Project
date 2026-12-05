@@ -10,7 +10,7 @@ export const LEAD_STATUSES = [
   { key: "new", label: "New", note: "Not answered yet" },
   { key: "contacted", label: "Contacted", note: "Confirmation sent on WhatsApp" },
   { key: "done", label: "Done", note: "The call has taken place" },
-  { key: "cancelled", label: "Cancelled", note: "Frees the slot for other patients" },
+  { key: "cancelled", label: "Customer cancelled", note: "Asks for the reason; frees the slot" },
 ];
 
 export function isLeadStatus(value) {
@@ -46,7 +46,7 @@ export async function createLead({ name, whatsapp, date, time }) {
 export async function listLeads(status) {
   const sql = db();
   return sql`
-    select id, patient_name, whatsapp, slot_date::text as slot_date, slot_time, status, message_sent, created_at
+    select id, patient_name, whatsapp, slot_date::text as slot_date, slot_time, status, message_sent, cancel_reason, created_at
     from leads
     ${status ? sql`where status = ${status}` : sql``}
     order by created_at desc
@@ -63,8 +63,12 @@ export async function setMessageSent(id, sent) {
   await db()`update leads set message_sent = ${sent}, updated_at = now() where id = ${id}`;
 }
 
-export async function setLeadStatus(id, status) {
-  await db()`update leads set status = ${status}, updated_at = now() where id = ${id}`;
+// `reason` is kept only for "cancelled"; any other status clears it.
+export async function setLeadStatus(id, status, reason = null) {
+  await db()`
+    update leads set status = ${status}, cancel_reason = ${status === "cancelled" ? reason : null}, updated_at = now()
+    where id = ${id}
+  `;
 }
 
 // The confirmation the receptionist sends on WhatsApp. Edit the wording here.
