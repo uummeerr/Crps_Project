@@ -1,0 +1,59 @@
+"use server";
+
+import { UNIQUE_VIOLATION } from "@/lib/db";
+import { createLead, normaliseWhatsapp, takenTimes } from "@/lib/leads";
+import { isLimited, recordAttempt } from "@/lib/rate-limit";
+import { isOpenDate, slotsOn } from "@/lib/slots";
+
+// Server side of the "Book a Call" form on the contact page
+// (src/components/BookCall.js).
+
+// Most booking requests one visitor can send in an hour.
+const REQUESTS_PER_HOUR = 5;
+
+// The free times on `date`, for the time buttons in the form.
+export async function getOpenTimes(date) {
+  if (!isOpenDate(String(date))) return [];
+  const taken = await takenTimes(date);
+  return slotsOn(date).filter((time) => !taken.has(time));
+}
+
+// Saves a booking request. Returns { ok: true, date, time } or { error,
+// fieldErrors }, which the form shows.
+export async function requestCall(_previous, formData) {
+  const name = String(formData.get("name") ?? "").trim().replace(/\s+/g, " ");
+  const whatsapp = normaliseWhatsapp(formData.get("whatsapp"));
+  const date = String(formData.get("date") ?? "");
+  const time = String(formData.get("time") ?? "");
+  const values = { name, whatsapp: String(formData.get("whatsapp") ?? ""), date, time };
+
+  // A hidden field people never see. Anything filled in here is a bot: say it
+  // worked and save nothing.
+  if (String(formData.get("website") ?? "")) return { ok: true, date, time };
+
+  const fieldErrors = {};
+  if (name.length < 2 || name.length > 80) fieldErrors.name = "Enter the patient's name.";
+  if (!whatsapp) fieldErrors.whatsapp = "Enter a WhatsApp number with its country code, e.g. +91 98765 43210.";
+  if (!isOpenDate(date)) fieldErrors.date = "Choose a date from the calendar.";
+  else if (!slotsOn(date).includes(time)) fieldErrors.time = "Choose one of the times shown.";
+  if (Object.keys(fieldErrors).length) return { fieldErrors, values };
+
+  if (await isLimited("book", REQUESTS_PER_HOUR, 60)) {
+    return { error: "Too many requests from this connection. Please message us on WhatsApp instead.", values };
+  }
+  await recordAttempt("book");
+
+  if ((await takenTimes(date)).has(time)) {
+    return { fieldErrors: { time: "Someone has just taken that time. Please choose another." }, values, refreshTimes: true };
+  }
+  try {
+    await createLead({ name, whatsapp, date, time });
+  } catch (error) {
+    if (error?.code === UNIQUE_VIOLATION) {
+      return { fieldErrors: { time: "Someone has just taken that time. Please choose another." }, values, refreshTimes: true };
+    }
+    console.error("Saving a booking request failed", error?.code ?? error?.message);
+    return { error: "Your request could not be sent. Please try again, or message us on WhatsApp.", values };
+  }
+  return { ok: true, date, time };
+}

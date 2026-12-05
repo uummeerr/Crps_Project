@@ -1,0 +1,92 @@
+@import "./forms.css";
+
+/* "Book a Call" on the contact page (components/BookCall.js). */
+
+.book-trigger { width: 100%; text-align: left; cursor: pointer; font: inherit; }
+.contact-value.book-value { font-weight: 800; }
+
+/* The card itself: solid brand green with white text (white card in the dark theme, below). */
+.card.contact-card.book-trigger { background: #0a6968; border-color: #0a6968; color: #fff; }
+.card.contact-card.book-trigger:is(:hover, :focus-visible) { background: #074a4b; border-color: #074a4b; }
+.contact-card.book-trigger p { color: rgba(255, 255, 255, 0.86); }
+.contact-card.book-trigger .icon-badge { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.book-trigger .contact-arrow { color: #fff; }
+
+/* Size: the largest card in the list, so it stands out. */
+.card.contact-card.book-trigger { grid-template-columns: 64px minmax(0, 1fr) 26px; gap: 18px; padding: clamp(20px, 2.4vw, 30px) clamp(18px, 2.2vw, 28px); margin-bottom: 8px; box-shadow: 0 14px 34px rgba(5, 29, 32, 0.18); }
+.contact-card.book-trigger .icon-badge { width: 64px; height: 64px; border-radius: 18px; }
+.book-trigger .icon-badge svg, .book-trigger .contact-arrow { width: 28px; height: 28px; }
+.contact-value.book-value { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.01em; }
+.contact-card.book-trigger p { margin-top: 10px; font-size: clamp(15.5px, 1.4vw, 18px); line-height: 1.45; font-weight: 500; }
+
+/* The other contact cards: a step smaller next to it. */
+.contact-details a.contact-card .contact-value { font-size: clamp(14px, 1.3vw, 17px); }
+.contact-details a.contact-card p { font-size: 12.5px; }
+
+/* Dark theme: a white card with dark text and green accents. */
+html[data-theme="dark"] .card.contact-card.book-trigger { background: #fff; border-color: #fff; color: #051d20; }
+html[data-theme="dark"] .card.contact-card.book-trigger:is(:hover, :focus-visible) { background: #d6f4ea; border-color: #d6f4ea; }
+html[data-theme="dark"] .book-trigger p { color: #3d5558; }
+html[data-theme="dark"] .book-trigger .icon-badge { background: #d6f4ea; color: #0a6968; }
+html[data-theme="dark"] .book-trigger .contact-arrow { color: #0a6968; }
+
+.book-dialog {
+  width: min(860px, 100% - 24px); max-height: min(92dvh, 900px); margin: auto; padding: 0; border: 0;
+  border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: auto;
+  overscroll-behavior: contain;
+}
+.book-dialog::backdrop { background: rgba(3, 20, 23, 0.55); backdrop-filter: blur(4px); }
+.book-dialog[open] { animation: rise 0.5s var(--ease) both; }
+
+.book-panel { display: grid; gap: 26px; padding: clamp(22px, 4vw, 40px); }
+.book-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.book-head h2 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 44px); }
+.book-head p { max-width: 56ch; color: var(--soft); font-size: 15.5px; }
+.book-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.book-close:hover { border-color: var(--teal); color: var(--teal-deep); }
+.book-close svg { width: 18px; height: 18px; }
+
+.book-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.book-when { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 24px; align-items: start; }
+
+.calendar { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.calendar-head strong { font-size: 15.5px; }
+.calendar-head button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.calendar-head button:disabled { opacity: 0.35; cursor: default; }
+.calendar-head svg { width: 17px; height: 17px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendar-weekday { padding-bottom: 4px; text-align: center; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.calendar-day { aspect-ratio: 1; min-height: 38px; border-radius: 12px; border: 1px solid transparent; background: var(--tint); font-size: 14.5px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.calendar-day:hover:not(:disabled) { border-color: var(--teal); }
+.calendar-day:disabled { background: transparent; color: var(--line-strong); font-weight: 400; cursor: default; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--line-strong) 50%, transparent); }
+.calendar-day[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+html[data-theme="dark"] .calendar-day[aria-pressed="true"] { background: var(--mint); color: var(--night); }
+
+.book-times { display: grid; align-content: start; }
+.book-hint { padding: 16px; border-radius: var(--radius-sm); background: var(--tint); color: var(--soft); font-size: 14.5px; }
+.time-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; max-height: 330px; overflow: auto; padding: 2px; }
+.time-chip { position: relative; display: block; cursor: pointer; }
+.time-chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.time-chip span { display: grid; place-items: center; min-height: 44px; border-radius: 12px; border: 1px solid var(--line-strong); font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.time-chip:hover span { border-color: var(--teal); }
+.time-chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+html[data-theme="dark"] .time-chip input:checked + span { background: var(--mint); border-color: var(--mint); color: var(--night); }
+.time-chip input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.book-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.book-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--line); }
+.book-foot p { color: var(--soft); font-size: 15px; }
+
+.book-done { justify-items: start; }
+.book-done-icon { width: 46px; height: 46px; color: var(--teal); }
+.book-done h2 { font-size: clamp(30px, 4vw, 44px); }
+.book-done p { max-width: 52ch; color: var(--soft); }
+
+@media (max-width: 760px) {
+  .book-fields, .book-when { grid-template-columns: 1fr; }
+  .book-foot .btn { width: 100%; }
+}

@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { ArrowUpRight, CalendarClock, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import Headline from "@/components/Headline";
 import PageHeader from "@/components/PageHeader";
 import { site } from "@/content/site";
 import PageTransition from "@/components/chrome/PageTransition";
+import BookCall from "@/components/BookCall";
+import "../booking.css";
 
 export const metadata = {
   title: "Contact and consultations",
@@ -34,14 +36,13 @@ const channels = [
     note: "For detailed histories and workshop enquiries.",
     href: `mailto:${site.email}`,
   },
-  {
-    icon: CalendarClock,
-    label: "Remote Expertise",
-    value: "Book a Call",
-    note: "Request available dates and times in India Standard Time (IST, UTC+5:30).",
-    href: `${site.whatsappHref}?text=${encodeURIComponent("I'd like to book a remote consultation. Could you share the available dates and times in India Standard Time (IST)?")}`,
-  },
 ];
+
+// The first card opens the booking form (components/BookCall.js).
+const bookCall = {
+  value: "Book a Call",
+  note: "Pick a date and time in India Standard Time (IST, UTC+5:30).",
+};
 
 export default function ContactPage() {
   return (
@@ -60,6 +61,9 @@ export default function ContactPage() {
               <Headline text="Contact details and clinic location." accent="clinic location" />
             </h2>
             <ul className="contact-details" aria-label="Contact options" data-stagger>
+              <li>
+                <BookCall {...bookCall} />
+              </li>
               {channels.map(({ icon: Icon, label, value, note, href }) => (
                 <li key={label}>
                   <a className="card contact-card" href={href}>
