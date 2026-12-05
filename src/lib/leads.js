@@ -46,7 +46,7 @@ export async function createLead({ name, whatsapp, date, time }) {
 export async function listLeads(status) {
   const sql = db();
   return sql`
-    select id, patient_name, whatsapp, slot_date::text as slot_date, slot_time, status, created_at
+    select id, patient_name, whatsapp, slot_date::text as slot_date, slot_time, status, message_sent, created_at
     from leads
     ${status ? sql`where status = ${status}` : sql``}
     order by created_at desc
@@ -57,6 +57,10 @@ export async function listLeads(status) {
 export async function countLeadsByStatus() {
   const rows = await db()`select status, count(*)::int as count from leads group by status`;
   return Object.fromEntries(rows.map((row) => [row.status, row.count]));
+}
+
+export async function setMessageSent(id, sent) {
+  await db()`update leads set message_sent = ${sent}, updated_at = now() where id = ${id}`;
 }
 
 export async function setLeadStatus(id, status) {

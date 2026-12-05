@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { booking } from "@/content/booking";
 import { requireRole } from "@/lib/auth";
 import { replaceShifts } from "@/lib/availability";
-import { isLeadStatus, setLeadStatus } from "@/lib/leads";
+import { isLeadStatus, setLeadStatus, setMessageSent } from "@/lib/leads";
 import { addDays, editableWeeks, formatDate, formatTime, indiaNow, isDate, isTime, toMinutes, weekday } from "@/lib/slots";
 
 export async function changeLeadStatus(id, status) {
@@ -14,6 +14,18 @@ export async function changeLeadStatus(id, status) {
     return { error: "That change could not be saved." };
   }
   await setLeadStatus(leadId, status);
+  refresh();
+  return { ok: true };
+}
+
+// The "Message sent" switch next to each WhatsApp number.
+export async function changeMessageSent(id, sent) {
+  await requireRole("receptionist");
+  const leadId = Number(id);
+  if (!Number.isInteger(leadId) || leadId < 1 || typeof sent !== "boolean") {
+    return { error: "That change could not be saved." };
+  }
+  await setMessageSent(leadId, sent);
   refresh();
   return { ok: true };
 }

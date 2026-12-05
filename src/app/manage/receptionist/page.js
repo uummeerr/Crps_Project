@@ -8,6 +8,7 @@ import { LEAD_STATUSES, confirmationHref, countLeadsByStatus, isLeadStatus, list
 import { formatDate, formatTime } from "@/lib/slots";
 import StaffBar from "../StaffBar";
 import ReceptionNav from "./ReceptionNav";
+import MessageSentSwitch from "./MessageSentSwitch";
 import StatusSelect from "./StatusSelect";
 
 export const metadata = { title: "Call requests" };
@@ -90,6 +91,7 @@ async function Leads({ searchParams }) {
                     {lead.patient_name}
                   </th>
                   <td data-label="WhatsApp">
+                    <div className="wa-cell">
                     <a
                       className="wa-link"
                       href={confirmationHref(lead)}
@@ -100,6 +102,8 @@ async function Leads({ searchParams }) {
                       <MessageCircle aria-hidden="true" />
                       {lead.whatsapp}
                     </a>
+                    <MessageSentSwitch id={lead.id} sent={lead.message_sent} patient={lead.patient_name} />
+                    </div>
                   </td>
                   <td data-label="Requested slot">
                     <strong>{formatDate(lead.slot_date)}</strong>

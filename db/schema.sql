@@ -47,6 +47,9 @@ create table if not exists leads (
   updated_at   timestamptz not null default now()
 );
 
+-- Ticked by the receptionist once the WhatsApp confirmation has been sent.
+alter table leads add column if not exists message_sent boolean not null default false;
+
 -- A slot can be held by only one request. Cancelling a request frees its slot.
 create unique index if not exists leads_slot_taken
   on leads (slot_date, slot_time) where status <> 'cancelled';
