@@ -7,6 +7,7 @@ import { requireRole } from "@/lib/auth";
 import { LEAD_STATUSES, countLeadsByStatus, isLeadStatus, listLeads } from "@/lib/leads";
 import { formatDate, formatTime } from "@/lib/slots";
 import StaffBar from "../StaffBar";
+import ReceptionNav from "./ReceptionNav";
 import StatusSelect from "./StatusSelect";
 
 export const metadata = { title: "Call requests" };
@@ -28,7 +29,9 @@ export default function ReceptionistPage({ searchParams }) {
         title="Call requests."
         accent="requests."
         intro="Requests sent with “Book a Call” on the contact page, newest first. Times are India Standard Time."
-      />
+      >
+        <ReceptionNav current="requests" />
+      </PageHeader>
       <section className="section white tight">
         <div className="wrap">
           <Suspense fallback={<p className="manage-muted">Loading requests…</p>}>

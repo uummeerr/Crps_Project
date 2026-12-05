@@ -8,6 +8,7 @@ import { requireRole } from "@/lib/auth";
 import { requestsBetween, shiftsBetween } from "@/lib/availability";
 import { addDays, editableWeeks, indiaNow, isDate, weekStart } from "@/lib/slots";
 import StaffBar from "../../StaffBar";
+import ReceptionNav from "../ReceptionNav";
 import WeekEditor from "./WeekEditor";
 
 export const metadata = { title: "Update timings" };
@@ -29,7 +30,9 @@ export default function TimingsPage({ searchParams }) {
         title="Update timings."
         accent="timings."
         intro={`Add the hours the doctor is available on each day. Patients can book only ${booking.slotMinutes}-minute slots inside these shifts. A day with no shifts is closed. Times are India Standard Time.`}
-      />
+      >
+        <ReceptionNav current="timings" />
+      </PageHeader>
       <section className="section white tight">
         <div className="wrap">
           <Suspense fallback={<p className="manage-muted">Loading timings…</p>}>

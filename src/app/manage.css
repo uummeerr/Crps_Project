@@ -6,6 +6,9 @@
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .manage-head { padding-bottom: 40px; }
+/* Let the dropdown under the title open over the content below. The header's
+   background effects clip themselves, so nothing else spills out. */
+.manage-head { overflow: visible; z-index: 2; }
 .manage-narrow { max-width: 760px; }
 .manage-muted { color: var(--dim); font-size: 15px; }
 .manage-empty { padding: 40px 24px; border-radius: var(--radius); background: var(--tint); color: var(--soft); text-align: center; }
@@ -137,6 +140,24 @@ html[data-theme="dark"] .field-chip-none { background: var(--tint); color: var(-
   .manage-table td:not([data-label]) { display: block; }
   .row-actions { justify-content: flex-start; }
 }
+
+/* Receptionist: the dropdown under the page title */
+.view-switch { position: relative; display: inline-block; margin-top: 22px; z-index: 5; }
+.view-switch summary { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px 8px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface);
+  font-size: 15.5px; font-weight: 700; cursor: pointer; list-style: none; box-shadow: var(--shadow-sm); transition: border-color 0.2s; }
+.view-switch summary::-webkit-details-marker { display: none; }
+.view-switch summary:hover, .view-switch[open] summary { border-color: var(--teal); }
+.view-switch summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.view-switch summary > svg { width: 18px; height: 18px; color: var(--teal-deep); }
+.view-switch .view-switch-caret { color: var(--dim); transition: rotate 0.2s; }
+.view-switch[open] .view-switch-caret { rotate: 180deg; }
+.view-switch ul { position: absolute; top: calc(100% + 8px); left: 0; display: grid; gap: 4px; min-width: 280px; padding: 6px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-md); }
+.view-switch li a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; }
+.view-switch li a:hover { background: var(--tint); }
+.view-switch li a[aria-current="page"] { background: color-mix(in srgb, var(--mint) 18%, var(--surface)); }
+.view-switch li svg { width: 20px; height: 20px; flex: none; color: var(--teal-deep); }
+.view-switch li strong { display: block; font-size: 15px; }
+.view-switch li small { display: block; font-size: 13px; color: var(--soft); }
 
 /* Receptionist: week of timings */
 .week-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
