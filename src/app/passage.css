@@ -35,6 +35,8 @@ html[data-theme="light"] .passage > .cta-band .btn-outline:hover {
 /* The bottom padding matches the closing band's side margins, so the band
    sits inside the dark area with the same gap all round. */
 html[data-passage="on"] .passage { position: relative; isolation: isolate; padding-bottom: 16px; background: var(--bg); color: var(--ink); }
+/* The wrapper's padding already gives the gap above the footer. */
+html[data-passage="on"] .passage > .cta-band { margin-bottom: 0; }
 
 /* The film. The outer box covers the whole wrapper without taking any room;
    the screen inside it is one viewport tall and sticks to the top, so it

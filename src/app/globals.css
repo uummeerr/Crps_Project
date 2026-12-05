@@ -427,7 +427,7 @@ html[data-theme="dark"] .contact-card { --contact-fill-strength: 28%; }
 .contact-arrow { color: var(--teal-deep); }
 
 /* ---------- Closing call to action ---------- */
-.cta-band { --night: var(--cta-night); position: relative; isolation: isolate; overflow: hidden; margin: 0 16px; padding: 130px 0; border-radius: 44px; background: var(--night); color: #fff; text-align: center; }
+.cta-band { --night: var(--cta-night); position: relative; isolation: isolate; overflow: hidden; margin: 0 16px clamp(24px, 3vw, 40px); padding: 130px 0; border-radius: 44px; background: var(--night); color: #fff; text-align: center; }
 .cta-band::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -46%; width: 1200px; height: 720px; translate: -50% 0; border-radius: 50%; filter: blur(60px);
   background: radial-gradient(closest-side, rgba(44, 207, 164, 0.5), rgba(14, 124, 123, 0.3) 50%, transparent); animation: breathe 7s ease-in-out infinite; }
 .cta-band .eyebrow { color: var(--mint); justify-content: center; }
@@ -614,7 +614,7 @@ a.card, a.photo { display: block; }
   .film-caption { left: 20px; right: 20px; bottom: 18px; }
   .film-caption span { display: none; }
   .roles li { grid-template-columns: 1fr; gap: 2px; }
-  .cta-band { margin: 0 10px; padding: 90px 0; border-radius: 32px; }
+  .cta-band { margin: 0 10px 24px; padding: 90px 0; border-radius: 32px; }
   .cta-row .btn { width: 100%; justify-content: space-between; }
   .cta-row .btn-outline { justify-content: center; }
   .page-head { padding: 136px 0 60px; }
