@@ -137,3 +137,47 @@ html[data-theme="dark"] .field-chip-none { background: var(--tint); color: var(-
   .manage-table td:not([data-label]) { display: block; }
   .row-actions { justify-content: flex-start; }
 }
+
+/* Receptionist: week of timings */
+.week-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.week-nav p { display: grid; text-align: center; }
+.week-nav p strong { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-deep); }
+.week-nav p span { font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.01em; }
+.week-nav .icon-btn[aria-disabled="true"] { opacity: 0.4; }
+.week-editor { display: grid; gap: 18px; }
+.week-tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.week-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 14px; }
+.day-card { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); }
+.day-card[data-today] { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.day-card[data-past] { opacity: 0.55; }
+.day-card[data-error] { border-color: #b3261e; }
+.day-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.day-head h3 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1; }
+.day-date { font-size: 15px; font-weight: 600; color: var(--soft); }
+.day-tags { display: inline-flex; gap: 6px; margin-left: auto; }
+.day-tag { padding: 3px 9px; border-radius: 999px; background: var(--tint); font-size: 12px; font-weight: 600; color: var(--soft); white-space: nowrap; }
+.day-tag-busy { background: color-mix(in srgb, var(--mint) 22%, var(--surface)); color: var(--teal-deep); }
+.day-closed { padding: 14px; border-radius: 12px; border: 1px dashed var(--line-strong); color: var(--dim); font-size: 14.5px; text-align: center; }
+.shift-list { display: grid; gap: 8px; }
+.shift-row { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 8px; }
+.shift-row label { display: grid; gap: 4px; min-width: 0; }
+.shift-row label span { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.shift-row input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 8px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.shift-row input:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 45%, transparent); }
+.shift-remove { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--dim); cursor: pointer; }
+.shift-remove:hover:not(:disabled) { border-color: #b3261e; color: #b3261e; }
+.shift-remove:disabled { opacity: 0.4; cursor: default; }
+.shift-remove svg { width: 16px; height: 16px; }
+.day-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.day-slots { font-size: 13.5px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.week-save { position: sticky; bottom: 16px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 12px 12px 22px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
+.week-save[data-dirty] { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal), var(--shadow-sm); }
+.week-save p { font-size: 14.5px; color: var(--soft); }
+.week-save .btn svg { width: 18px; height: 18px; }
+@media (max-width: 560px) {
+  .week-nav .icon-btn { padding-inline: 10px; font-size: 0; gap: 0; }
+  .week-nav .icon-btn svg { width: 18px; height: 18px; }
+  .week-save { border-radius: var(--radius-sm); }
+  .week-save .btn { width: 100%; justify-content: center; }
+}

@@ -1,8 +1,11 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { booking } from "@/content/booking";
 import { requireRole } from "@/lib/auth";
+import { replaceShifts } from "@/lib/availability";
 import { isLeadStatus, setLeadStatus } from "@/lib/leads";
+import { addDays, editableWeeks, formatDate, formatTime, indiaNow, isDate, isTime, toMinutes, weekday } from "@/lib/slots";
 
 export async function changeLeadStatus(id, status) {
   await requireRole("receptionist");
@@ -13,4 +16,73 @@ export async function changeLeadStatus(id, status) {
   await setLeadStatus(leadId, status);
   refresh();
   return { ok: true };
+}
+
+// Most shifts one day can have.
+const MAX_SHIFTS = 6;
+
+// Checks one day's shifts. Returns an error message, or null if they are fine.
+function checkDay(shifts) {
+  if (shifts.length > MAX_SHIFTS) return `Add at most ${MAX_SHIFTS} shifts a day.`;
+  for (const shift of shifts) {
+    if (!isTime(shift.starts) || !isTime(shift.ends)) return "Fill in both times of each shift.";
+    if (toMinutes(shift.ends) - toMinutes(shift.starts) < booking.slotMinutes) {
+      return `Each shift must end after it starts, and be at least ${booking.slotMinutes} minutes long.`;
+    }
+  }
+  const sorted = [...shifts].sort((a, b) => a.starts.localeCompare(b.starts));
+  for (let i = 1; i < sorted.length; i += 1) {
+    if (sorted[i].starts < sorted[i - 1].ends) {
+      return `The shifts ${formatTime(sorted[i - 1].starts)}–${formatTime(sorted[i - 1].ends)} and ${formatTime(
+        sorted[i].starts,
+      )}–${formatTime(sorted[i].ends)} overlap.`;
+    }
+  }
+  return null;
+}
+
+// Saves the shifts for one week (Monday to Sunday). Days already past are left
+// as they were. Returns { ok } or { error, dayErrors: { date: message } }.
+export async function saveWeek(_previous, formData) {
+  await requireRole("receptionist");
+  const week = String(formData.get("week") ?? "");
+  const { first, last } = editableWeeks();
+  if (!isDate(week) || weekday(week) !== 1 || week < first || week > last) {
+    return { error: "This week can no longer be changed. Reload the page." };
+  }
+
+  let input;
+  try {
+    input = JSON.parse(String(formData.get("shifts") ?? "{}"));
+  } catch {
+    input = null;
+  }
+  if (!input || typeof input !== "object") return { error: "The timings could not be read. Please try again." };
+
+  const today = indiaNow().date;
+  const dates = Array.from({ length: 7 }, (_, index) => addDays(week, index)).filter((date) => date >= today);
+  const byDay = {};
+  const dayErrors = {};
+  for (const date of dates) {
+    const shifts = (Array.isArray(input[date]) ? input[date] : []).map((shift) => ({
+      starts: String(shift?.starts ?? ""),
+      ends: String(shift?.ends ?? ""),
+    }));
+    const problem = checkDay(shifts);
+    if (problem) dayErrors[date] = problem;
+    else byDay[date] = shifts.sort((a, b) => a.starts.localeCompare(b.starts));
+  }
+  if (Object.keys(dayErrors).length) {
+    const days = Object.keys(dayErrors).map((date) => formatDate(date)).join(", ");
+    return { error: `Fix the timings on ${days}, then save again.`, dayErrors };
+  }
+
+  try {
+    await replaceShifts(dates, byDay);
+  } catch (error) {
+    console.error("Saving shifts failed", error?.code ?? error?.message);
+    return { error: "The timings could not be saved. Please try again." };
+  }
+  refresh();
+  return { ok: true, at: Date.now() };
 }
