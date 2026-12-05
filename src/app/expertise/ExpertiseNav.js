@@ -32,6 +32,16 @@ export default function ExpertiseNav({ sections }) {
     };
   }, [sections]);
 
+  // On a tablet or phone the menu is a row of chips that scrolls sideways:
+  // keep the current section's chip in view.
+  useEffect(() => {
+    const list = navRef.current?.querySelector("ol");
+    const chip = list?.querySelector('[aria-current="location"]');
+    if (!list || !chip || list.scrollWidth <= list.clientWidth) return;
+    const left = chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2;
+    list.scrollTo({ left, behavior: "smooth" });
+  }, [active]);
+
   const middle = (sections.length - 1) / 2;
 
   return (

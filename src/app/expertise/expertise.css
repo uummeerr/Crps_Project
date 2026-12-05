@@ -111,6 +111,34 @@
   .crps-opening { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Tablets and phones: the section menu becomes a bar of chips that sticks
+   under the menu bar and scrolls sideways, so the sections can be reached
+   from anywhere on the page, as the side menu does on a wide screen. It moves
+   up into the menu bar's place while that is hidden (scrolling down). */
+@media (max-width: 1020px), (max-height: 479px) {
+  .expertise-nav {
+    position: sticky;
+    z-index: 6;
+    top: calc(106px + env(safe-area-inset-top, 0px));
+    width: min(1240px, 100% - 24px);
+    margin-bottom: 20px;
+    padding: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: var(--shadow-sm);
+    transition: top 0.6s var(--ease);
+  }
+  html[data-nav-away] .expertise-nav { top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .expertise-nav ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+  .expertise-nav ol::-webkit-scrollbar { display: none; }
+  .expertise-nav li { flex: none; scroll-snap-align: start; }
+  .expertise-nav a { min-height: 36px; padding-inline: 14px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+  .expertise-nav ~ .journey[id], .expertise-nav ~ * [id] { scroll-margin-top: 150px; }
+}
+
 @media (min-width: 1021px) and (min-height: 480px) {
   .page:has(> .expertise-nav) {
     --expertise-inset: max(152px, (100% - 1240px) / 2);
