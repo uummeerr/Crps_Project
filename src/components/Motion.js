@@ -6,7 +6,7 @@ import Lenis from "lenis";
 import { isShown, routeChanged, setLenis } from "@/lib/scroll";
 
 // Site-wide motion, set up once per page:
-//   - smooth scrolling (Lenis)
+//   - smooth scrolling (Lenis), except on the staff pages under /manage
 //   - reveal on scroll: adds .is-in to [data-reveal], [data-stagger] and
 //     .words when they enter the viewport (the animations live in globals.css)
 //   - [data-count="25"]: counts up to the number when it comes into view
@@ -29,6 +29,9 @@ export default function Motion() {
     const root = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    // The staff pages under /manage scroll normally: no smooth scrolling.
+    const staff = pathname === "/manage" || pathname.startsWith("/manage/");
+    root.style.scrollBehavior = staff ? "auto" : "";
     let lenis;
     let lenisFrame = 0;
     let scrollFrame = 0;
@@ -143,7 +146,7 @@ export default function Motion() {
       document.addEventListener("pointermove", onPointerMove, { passive: true });
     }
 
-    if (!reduce) {
+    if (!reduce && !staff) {
       lenis = new Lenis({
         autoRaf: false,
         lerp: 0.09,
