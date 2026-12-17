@@ -3,7 +3,17 @@ import { scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { ROLES, SESSION_COOKIE, SESSION_HOURS, readSessionToken, signSession } from "./session-token";
+import {
+  DEVICE_COOKIE,
+  DEVICE_DAYS,
+  ROLES,
+  SESSION_COOKIE,
+  SESSION_HOURS,
+  isDeviceToken,
+  readSessionToken,
+  signDevice,
+  signSession,
+} from "./session-token";
 
 // Staff logins for /manage. There are two accounts, one per role, and their
 // passwords are stored scrambled in Vercel's settings:
@@ -26,7 +36,7 @@ const scryptAsync = promisify(scrypt);
 
 // True when `password` matches the stored hash for `role`.
 // Format of the hash: "<salt hex>.<scrypt hash hex>" (scripts/hash-password.mjs).
-// Asynchronous, so the server can wait on the database at the same time.
+// Call allowLoginAttempt() (src/lib/rate-limit.js) first.
 export async function verifyPassword(role, password) {
   const stored = process.env[HASH_ENV[role]];
   if (!stored || typeof password !== "string" || !password) return false;
@@ -46,6 +56,21 @@ export async function startSession(role) {
     path: "/",
     maxAge: SESSION_HOURS * 60 * 60,
   });
+}
+
+// Remembers that this device has logged in as `role`. Kept after logging out.
+export async function rememberDevice(role) {
+  (await cookies()).set(DEVICE_COOKIE, await signDevice(role), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/manage",
+    maxAge: DEVICE_DAYS * 24 * 60 * 60,
+  });
+}
+
+export async function isKnownDevice(role) {
+  return isDeviceToken((await cookies()).get(DEVICE_COOKIE)?.value, role);
 }
 
 export async function endSession() {

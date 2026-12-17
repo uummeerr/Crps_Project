@@ -1,29 +1,26 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { endSession, isRole, startSession, verifyPassword } from "@/lib/auth";
+import { endSession, isKnownDevice, isRole, rememberDevice, startSession, verifyPassword } from "@/lib/auth";
 import { warmDatabase } from "@/lib/db";
-import { isLimited, recordAttempt } from "@/lib/rate-limit";
-
-// Wrong passwords one visitor may try in 15 minutes before being made to wait.
-const FAILED_LOGINS = 8;
+import { allowLoginAttempt, clearLoginAttempts } from "@/lib/rate-limit";
 
 export async function login(_previous, formData) {
   const role = String(formData.get("role") ?? "");
   const password = String(formData.get("password") ?? "");
   if (!isRole(role)) return { error: "Choose Doctor or Receptionist." };
 
-  // The limit check (a database round trip) and the password check run side
-  // by side; the answer is the same as doing them one after the other.
-  const [limited, correct] = await Promise.all([isLimited("login", FAILED_LOGINS, 15), verifyPassword(role, password)]);
-  if (limited) {
-    return { role, error: "Too many wrong passwords. Wait 15 minutes, then try again." };
+  // Counted before the password is checked, one after the other: that is what
+  // stops many guesses sent at the same moment (see allowLoginAttempt).
+  if (!(await allowLoginAttempt(role, await isKnownDevice(role)))) {
+    return { role, error: "Too many login attempts. Wait 15 minutes, then try again." };
   }
-  if (!correct) {
-    await recordAttempt("login");
+  if (!(await verifyPassword(role, password))) {
     return { role, error: "That password is not right for this login." };
   }
+  await clearLoginAttempts(role);
   await startSession(role);
+  await rememberDevice(role);
   redirect(`/manage/${role}`);
 }
 
