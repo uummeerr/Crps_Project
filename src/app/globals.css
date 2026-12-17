@@ -202,18 +202,21 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line); font-size: 13.5px; font-weight: 500; color: var(--soft); box-shadow: var(--shadow-sm); }
 .pill b { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .pill b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(44, 207, 164, 0.7); animation: ping 2.2s ease-out infinite; }
-.hero h1 { font-size: clamp(46px, 6.5vw, 94px); font-weight: 600; margin: 26px 0 0; letter-spacing: -0.045em; line-height: 0.97; }
+.hero h1 { font-size: clamp(46px, 6.5vw, 94px); font-weight: 600; margin: 0; letter-spacing: -0.045em; line-height: 0.97; }
 .hero-lead { max-width: 50ch; margin: 28px 0 36px; font-size: 19px; color: var(--soft); }
 .hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
-.stage { position: relative; aspect-ratio: 0.92; min-height: 500px; max-height: 665px; margin-inline: auto; width: 92%; }
+/* Nearly square, like the photo itself, so almost all of it shows. A taller
+   frame would crop the sides and bring him closer. */
+.stage { position: relative; aspect-ratio: 1.04; margin-inline: auto; width: 80%; }
 .stage::before { content: ""; position: absolute; left: -4%; top: 2%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(44, 207, 164, 0.3), transparent 68%); filter: blur(12px); }
-/* The second radius pair keeps the top a true half circle at this shape. */
-.stage-portrait { position: absolute; right: 8%; bottom: 0; width: 82%; height: 92%; overflow: hidden; border-radius: 50% 50% 44px 44px / 41% 41% 44px 44px; background: var(--tint); box-shadow: var(--shadow-lg); }
+/* Gently curved: softer shoulders at the top than at the foot. */
+.stage-portrait { position: absolute; inset: 0; overflow: hidden; border-radius: 84px 84px 36px 36px; background: var(--tint); box-shadow: var(--shadow-lg); }
 .stage-portrait img { object-fit: cover; object-position: 70% 30%; }
 /* One card at the foot of the portrait: the name, then two facts side by side. */
-.stage-portrait .portrait-tag { left: 16px; right: 16px; bottom: 16px; display: grid; gap: 12px; }
-.portrait-who { display: flex; align-items: center; gap: 14px; }
+.portrait-tag { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 12px; padding: 16px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.portrait-tag strong { display: block; font-size: 17px; letter-spacing: -0.02em; }
+.portrait-tag span { font-size: 14px; color: var(--soft); }
 .portrait-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .portrait-facts li { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .portrait-facts svg { width: 20px; height: 20px; color: var(--teal); flex-shrink: 0; }
@@ -347,9 +350,6 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .film-caption span { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
 
 /* ---------- Doctor ---------- */
-.portrait-tag { position: absolute; z-index: 2; left: 20px; bottom: 20px; right: 20px; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.portrait-tag strong { display: block; font-size: 17px; letter-spacing: -0.02em; }
-.portrait-tag span { font-size: 14px; color: var(--soft); }
 .quote { font-size: clamp(30px, 3.8vw, 52px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; }
 .card p.quote { font-size: clamp(26px, 3vw, 42px); }
 .creds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
@@ -580,7 +580,7 @@ a.card, a.photo { display: block; }
 @media (max-width: 1080px) {
   .hero-grid, .split, .journey-grid, .feature { grid-template-columns: 1fr; }
   .hero { padding-top: 130px; }
-  .stage { max-width: 520px; min-height: 410px; }
+  .stage { max-width: 470px; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -615,9 +615,9 @@ a.card, a.photo { display: block; }
   .hero { padding: 118px 0 50px; }
   .hero-lead { font-size: 17.5px; }
   .hero-cta .btn { width: 100%; justify-content: space-between; }
-  .stage { width: 100%; aspect-ratio: auto; height: 420px; min-height: 0; }
-  .stage-portrait { border-radius: 170px 170px 36px 36px; }
-  .stage-portrait .portrait-tag { left: 12px; right: 12px; bottom: 12px; gap: 10px; padding: 12px 14px; border-radius: 20px; }
+  .stage { width: 88%; aspect-ratio: 0.96; }
+  .stage-portrait { border-radius: 60px 60px 30px 30px; }
+  .portrait-tag { left: 12px; right: 12px; bottom: 12px; gap: 10px; padding: 12px 14px; border-radius: 20px; }
   .portrait-facts { gap: 10px; padding-top: 10px; }
   .portrait-facts svg { display: none; }
   .portrait-facts li strong { font-size: 13px; }
@@ -765,3 +765,6 @@ html[data-vt="theme"]::view-transition-new(root) { animation: dial-reveal 0.7s c
 .btn-dot .spinner { width: 15px; height: 15px; }
 @keyframes spinner-turn { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }
+
+/* The smallest phones: the hero photo stays full width, so its card clears the face. */
+@media (max-width: 359px) { .stage { width: 100%; aspect-ratio: 0.9; } }

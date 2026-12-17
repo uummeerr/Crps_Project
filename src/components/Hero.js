@@ -19,10 +19,6 @@ export default function Hero() {
 
       <div className="wrap hero-grid">
         <div>
-          <p className="pill" data-load>
-            <b>{site.role}</b>
-            {doctor.name}
-          </p>
           <h1 className="words" data-load style={{ "--d": "120ms" }}>
             <Headline text="Rewiring the signal of pain." accent="signal" />
           </h1>
@@ -50,18 +46,13 @@ export default function Hero() {
               alt="Dr Tariq Tramboo beside medical imaging equipment"
               fill
               preload
-              sizes="(max-width: 1080px) 80vw, 460px"
+              sizes="(max-width: 600px) 88vw, 490px"
             />
             {/* All the text on the photo lives in this one card. */}
             <div className="portrait-tag">
-              <div className="portrait-who">
-                <span className="avatar" aria-hidden="true">
-                  {site.initials}
-                </span>
-                <span>
-                  <strong>{doctor.name}</strong>
-                  <span>{site.role}</span>
-                </span>
+              <div>
+                <strong>{doctor.name}</strong>
+                <span>{site.role}</span>
               </div>
               <ul className="portrait-facts">
                 <li>

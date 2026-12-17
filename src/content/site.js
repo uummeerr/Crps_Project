@@ -5,7 +5,6 @@
 export const site = {
   name: "Dr Tariq Tramboo",
   shortName: "Dr Tramboo",
-  initials: "TT",
   role: "Pain physician",
   city: "Srinagar, Kashmir",
   url: "https://www.crps.com",
