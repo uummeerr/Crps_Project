@@ -61,15 +61,11 @@ export default function Footer() {
         <div className="footer-bottom">
           <strong>© {site.clinic.name}, {site.city}</strong>
           <Link href="/media-credits">Media credits</Link>
-          <span>Information on this site is educational and does not replace medical advice.</span>
+          <a className="footer-credit" href="https://www.blumargins.com/" target="_blank" rel="noopener noreferrer">
+            Tech partner
+            <Image src="/images/blumargins-logo.png" alt="BluMargins Technologies" width={288} height={122} />
+          </a>
         </div>
-
-        <a className="footer-credit" href="https://www.blumargins.com/" target="_blank" rel="noopener noreferrer">
-          <Image src="/images/blumargins-logo.png" alt="BluMargins Technologies" width={288} height={122} />
-          <span>
-            Designed and Developed by <strong>BluMargins Technologies</strong>
-          </span>
-        </a>
       </div>
     </footer>
   );
