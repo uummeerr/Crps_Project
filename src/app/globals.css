@@ -370,7 +370,8 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 
 /* ---------- Photo cards ---------- */
 .photo { position: relative; overflow: hidden; border-radius: var(--radius); min-height: 420px; background: var(--night); color: #fff; isolation: isolate; }
-.photo img { object-fit: cover; scale: 1.14; transition: scale 1.2s var(--ease); }
+/* --zoom is the photo at rest; hovering adds a gentle 2.5% to whatever it is. */
+.photo img { --zoom: 1.14; object-fit: cover; scale: var(--zoom); transition: scale 1.2s var(--ease); }
 .photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(6, 36, 42, 0) 30%, rgba(6, 36, 42, 0.86)); }
 .photo-text { position: absolute; z-index: 2; left: 30px; right: 30px; bottom: 28px; }
 .photo-text small { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
@@ -409,7 +410,7 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .contact-layout { gap: clamp(22px, 4vw, 56px); }
 .contact-title { max-width: 16ch; margin-block-end: 112px; font-size: clamp(34px, 4.2vw, 56px); }
 .contact-layout .photo { min-height: clamp(460px, 38vw, 540px); }
-.contact-layout .photo img { scale: 1.04; object-position: center; }
+.contact-layout .photo img { --zoom: 1.04; object-position: center; }
 @media (min-width: 761px) {
   .grid-2.contact-layout { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
 }
@@ -547,7 +548,7 @@ a.card, a.photo { display: block; }
   .card.hover:hover { translate: 0 -8px; box-shadow: var(--shadow-md); border-color: rgba(14, 124, 123, 0.3); }
   .card.spot:hover::before { opacity: 1; }
   .card:hover .card-arrow { background: var(--ink); color: var(--mint); border-color: var(--ink); rotate: -45deg; }
-  .photo:hover img { scale: 1.2; }
+  .photo:hover img { scale: calc(var(--zoom) * 1.025); }
   .chips li:hover { border-color: var(--teal); color: var(--teal-deep); translate: 0 -3px; }
   [data-tilt] { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 }
@@ -559,7 +560,7 @@ a.card, a.photo { display: block; }
   .card.hover:active { translate: 0 -4px; scale: 0.99; box-shadow: var(--shadow-md); border-color: rgba(14, 124, 123, 0.3); }
   .card.spot:active::before { opacity: 1; }
   .card:active .card-arrow { background: var(--ink); color: var(--mint); border-color: var(--ink); rotate: -45deg; }
-  .photo:active img { scale: 1.2; }
+  .photo:active img { scale: calc(var(--zoom) * 1.025); }
   .chips li:active { border-color: var(--teal); color: var(--teal-deep); translate: 0 -3px; }
   .btn:active .btn-dot, .nav-cta:active span { rotate: -45deg; }
   .btn-primary:active { background: var(--teal-deep); }
