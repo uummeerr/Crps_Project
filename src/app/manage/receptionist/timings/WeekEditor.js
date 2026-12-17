@@ -1,7 +1,8 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { Copy, Eraser, Plus, Save, Trash2 } from "lucide-react";
+import { booking } from "@/content/booking";
 import { isTime, slotsIn, toMinutes } from "@/lib/slots";
 import { saveWeek } from "../actions";
 import Spinner from "@/components/Spinner";
@@ -19,17 +20,18 @@ function toTime(total) {
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 }
 
-// A sensible next shift: 10:00–13:00 on an empty day, otherwise starting an
-// hour after the last one ends.
+// A sensible next shift: the usual hours on an empty day, otherwise starting
+// an hour after the last one ends.
 function suggestShift(shifts) {
   const last = shifts.filter((shift) => isTime(shift.ends)).at(-1);
-  if (!last) return { starts: "10:00", ends: "13:00" };
+  if (!last) return { ...booking.usualHours };
   const starts = toMinutes(last.ends) + 60;
   if (starts + 60 > 24 * 60 - 1) return { starts: "", ends: "" };
   return { starts: toTime(starts), ends: toTime(Math.min(starts + 180, 23 * 60 + 30)) };
 }
 
-export default function WeekEditor({ week, days }) {
+// `onDirty` is told whether there are changes not saved yet.
+export default function WeekEditor({ week, days, onDirty }) {
   const initial = () => Object.fromEntries(days.map((day) => [day.date, withIds(day.shifts)]));
   const [byDay, setByDay] = useState(initial);
   const [saved, setSaved] = useState(() => strip(initial()));
@@ -42,6 +44,7 @@ export default function WeekEditor({ week, days }) {
   const editable = days.filter((day) => !day.past);
   const current = strip(byDay);
   const dirty = current !== saved;
+  useEffect(() => onDirty?.(dirty), [dirty, onDirty]);
   const hasLastWeek = editable.some((day) => day.lastWeek.length > 0);
 
   function update(date, change) {

@@ -70,6 +70,34 @@ function checkDay(shifts) {
   return null;
 }
 
+// Sets the same hours on every day from one date to another, replacing the
+// shifts those days had. Returns { ok, from, to, count, at } or { error }.
+export async function saveRange(_previous, formData) {
+  await requireRole("receptionist");
+  const [from, to, starts, ends] = ["from", "to", "starts", "ends"].map((name) => String(formData.get(name) ?? ""));
+  const today = indiaNow().date;
+  const lastDay = addDays(editableWeeks().last, 6);
+
+  // addDays(x, 0) differs from x for a date that does not exist, like 30 Feb.
+  if (![from, to].every((date) => isDate(date) && addDays(date, 0) === date)) return { error: "Choose both dates." };
+  if (from < today) return { error: "The first date has already passed. Choose today or later." };
+  if (to < from) return { error: "The last date must be the same as the first date or after it." };
+  if (to > lastDay) return { error: `Timings can be set up to ${formatDate(lastDay)}.` };
+  const problem = checkDay([{ starts, ends }]);
+  if (problem) return { error: problem };
+
+  const dates = [];
+  for (let date = from; date <= to; date = addDays(date, 1)) dates.push(date);
+  try {
+    await replaceShifts(dates, Object.fromEntries(dates.map((date) => [date, [{ starts, ends }]])));
+  } catch (error) {
+    console.error("Saving a range of shifts failed", error?.code ?? error?.message);
+    return { error: "The timings could not be saved. Please try again." };
+  }
+  refresh();
+  return { ok: true, from, to, starts, ends, count: dates.length, at: Date.now() };
+}
+
 // Saves the shifts for one week (Monday to Sunday). Days already past are left
 // as they were. Returns { ok } or { error, dayErrors: { date: message } }.
 export async function saveWeek(_previous, formData) {

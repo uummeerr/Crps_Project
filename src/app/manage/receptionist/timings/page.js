@@ -6,10 +6,10 @@ import PageTransition from "@/components/chrome/PageTransition";
 import { booking } from "@/content/booking";
 import { requireRole } from "@/lib/auth";
 import { requestsBetween, shiftsBetween } from "@/lib/availability";
-import { addDays, editableWeeks, indiaNow, isDate, weekStart } from "@/lib/slots";
+import { addDays, bookingRange, editableWeeks, indiaNow, isDate, weekStart } from "@/lib/slots";
 import StaffBar from "../../StaffBar";
 import ReceptionNav from "../ReceptionNav";
-import WeekEditor from "./WeekEditor";
+import TimingsEditor from "./TimingsEditor";
 
 export const metadata = { title: "Update timings" };
 
@@ -83,39 +83,39 @@ async function Timings({ searchParams }) {
     <>
       <StaffBar role="receptionist" />
 
-      <nav className="week-nav" aria-label="Choose a week">
-        {prev ? (
-          <Link className="icon-btn" href={`/manage/receptionist/timings?week=${prev}`} aria-label="Previous week">
-            <ChevronLeft aria-hidden="true" />
-            Previous
-          </Link>
-        ) : (
-          <span className="icon-btn" aria-disabled="true">
-            <ChevronLeft aria-hidden="true" />
-            Previous
-          </span>
-        )}
-        <p>
-          <strong>{which}</strong>
-          <span>
-            {shortDate.format(asDate(week))} – {fullDate.format(asDate(weekEnd))}
-          </span>
-        </p>
-        {next ? (
-          <Link className="icon-btn" href={`/manage/receptionist/timings?week=${next}`} aria-label="Next week">
-            Next
-            <ChevronRight aria-hidden="true" />
-          </Link>
-        ) : (
-          <span className="icon-btn" aria-disabled="true">
-            Next
-            <ChevronRight aria-hidden="true" />
-          </span>
-        )}
-      </nav>
-
       {/* Keyed by week, so moving to another week starts from what is saved. */}
-      <WeekEditor key={week} week={week} days={days} />
+      <TimingsEditor key={week} week={week} days={days} first={today} last={addDays(last, 6)} until={bookingRange().last}>
+        <nav className="week-nav" aria-label="Choose a week">
+          {prev ? (
+            <Link className="icon-btn" href={`/manage/receptionist/timings?week=${prev}`} aria-label="Previous week">
+              <ChevronLeft aria-hidden="true" />
+              Previous
+            </Link>
+          ) : (
+            <span className="icon-btn" aria-disabled="true">
+              <ChevronLeft aria-hidden="true" />
+              Previous
+            </span>
+          )}
+          <p>
+            <strong>{which}</strong>
+            <span>
+              {shortDate.format(asDate(week))} – {fullDate.format(asDate(weekEnd))}
+            </span>
+          </p>
+          {next ? (
+            <Link className="icon-btn" href={`/manage/receptionist/timings?week=${next}`} aria-label="Next week">
+              Next
+              <ChevronRight aria-hidden="true" />
+            </Link>
+          ) : (
+            <span className="icon-btn" aria-disabled="true">
+              Next
+              <ChevronRight aria-hidden="true" />
+            </span>
+          )}
+        </nav>
+      </TimingsEditor>
     </>
   );
 }

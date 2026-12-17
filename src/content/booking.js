@@ -12,6 +12,9 @@ export const booking = {
   // Length of each slot, in minutes. A shift of 10:00 to 12:00 gives 10:00,
   // 10:30, 11:00 and 11:30.
   slotMinutes: 30,
+  // The doctor's usual hours, "HH:MM". Filled in for the receptionist when
+  // setting timings; nothing opens for booking until they are saved.
+  usualHours: { starts: "10:00", ends: "17:00" },
   // How far ahead patients can book, in days, counting today.
   daysAhead: 30,
   // How many weeks ahead the receptionist can set shifts.
