@@ -46,7 +46,6 @@ const sections = [
   { href: "#pain-journey", label: "Pain journey" },
   { href: "#treatments", label: "Services" },
   { href: "#questions", label: "FAQs" },
-  { href: "#with-patients", label: "With patients" },
 ];
 const doctorIntroduction =
   "Pain physician in Srinagar, Kashmir, course director for hands-on procedure workshops, and chair of SpineLoop International.";
@@ -168,13 +167,11 @@ export default function ExpertisePage() {
           <li className="treatment-stop">
             <div className="card feature" data-reveal>
               <div className="feature-body">
-                <span className="tag">{featured.label}</span>
                 <h3>{featured.title}</h3>
                 <p>{featured.text}</p>
               </div>
               <div className="feature-media">
                 <Image src={stock.scsXray.src} alt={stock.scsXray.alt} fill sizes="(max-width: 1080px) 100vw, 560px" data-parallax="0.06" />
-                <span className="sample">Sample image</span>
               </div>
             </div>
           </li>

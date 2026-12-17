@@ -21,7 +21,6 @@ export const principles = [
 ];
 
 export const featured = {
-  label: "Featured · Upper limb CRPS",
   title: "Spinal cord stimulation",
   text: "Placement of spinal cord stimulator leads for upper limb CRPS, performed by Dr Tramboo and his team.",
 };

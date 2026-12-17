@@ -1,5 +1,5 @@
 // Stock photos used as stand-ins until the clinic supplies its own. Each is
-// shown on the site with a "Sample image" badge. Both licences require the
+// credited on the Media credits page (no badge on the photos). Both licences require the
 // credit below wherever the photo is published, so either replace the photo
 // or keep the credit on the media credits page.
 
