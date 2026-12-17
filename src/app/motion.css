@@ -54,7 +54,7 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
    that darkens the page for the story chapter, and the sculpture's canvas.
    Sections with a solid background cover it; the rest let it show through. */
 .scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.scene-backdrop { position: absolute; inset: 0; background: #06242a; opacity: 0; }
+.scene-backdrop { position: absolute; inset: 0; background: var(--deep); opacity: 0; }
 .scene-canvas, .scene-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ---------- Hero drift ----------
@@ -94,7 +94,7 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
 /* ---------- Story chapter ----------
    components/scene/StoryChapter.js. By default a normal dark section: the
    heading on the left, the four steps on the right. */
-.chapter { position: relative; background: #06242a; color: #fff; }
+.chapter { position: relative; background: var(--deep); color: #fff; }
 .chapter-stage { padding: 110px 0; }
 .chapter-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 60px; align-items: center; }
 .chapter-grid > * { min-width: 0; }

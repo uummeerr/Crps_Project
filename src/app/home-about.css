@@ -85,7 +85,7 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
   .about-card { position: sticky; top: calc(104px + var(--i, 0) * var(--step, 16px)); height: min(600px, calc(100svh - 176px)); grid-template-rows: minmax(0, 1fr) auto;
     transform-origin: 50% 0; transform: scale(calc(1 - var(--cover, 0) * 0.06)); }
   .about-card .about-media { aspect-ratio: auto; }
-  .about-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #06242a; opacity: calc(var(--cover, 0) * 0.3); }
+  .about-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--deep); opacity: calc(var(--cover, 0) * 0.3); }
 
   /* While the cards are stacking (AboutRoles.js sets data-stacking), only
      the role of the card in front is picked out in the heading. */

@@ -22,6 +22,7 @@
   --mint: #2ccfa4;
   --mint-soft: #d6f4ea;
   --sky: #dcebff;
+  --deep: #06242a; /* loader, story chapter and its backdrop */
   --night: #06242a;
   --night-soft: #0c343b;
   /* Resolve the closing band's palette before the homepage film overrides the page tokens. */
@@ -693,15 +694,20 @@ html[data-passage="on"] .passage {
 }
 html[data-theme="dark"],
 html[data-theme="dark"][data-passage="on"] .passage {
-  --bg: #02080a;
-  --surface: #071417;
-  --tint: #0c1d20;
-  --mint-soft: #0b2a27;
-  --sky: #0a2033;
-  --night: #071f24;
-  --night-soft: #0c2b30;
-  --glass: rgba(4, 15, 18, 0.92);
-  --nav-compact-bg: rgba(3, 12, 14, 0.94);
+  --bg: #050708;
+  --surface: #0c1012;
+  --tint: #12181a;
+  --soft: #bcc8ca;
+  --dim: #929fa2;
+  --line: #222b2e;
+  --line-strong: #5f7073;
+  --mint-soft: #10241f;
+  --sky: #0e1a24;
+  --night: #0b1416;
+  --night-soft: #132023;
+  --glass: rgba(9, 12, 14, 0.92);
+  --nav-compact-bg: rgba(7, 10, 11, 0.94);
+  --deep: #080d0f;
 }
 html[data-theme="dark"] :is(.skip, .btn-primary, .nav-cta, .pill b, .steps-inline li b),
 html[data-passage="on"] .passage .btn-primary { color: var(--bg); }
@@ -714,7 +720,7 @@ html[data-theme="dark"] .nav-links a:hover { background: rgba(255, 255, 255, 0.0
 html[data-theme="dark"] .brand-mark { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--mint); }
 html[data-theme="dark"] :is(.pill, .marquee, .portrait-tag) { background: var(--glass); border-color: var(--line); }
 html[data-theme="dark"] .dots { background-image: radial-gradient(rgba(228, 243, 239, 0.075) 1px, transparent 1.4px); }
-html[data-theme="dark"] .aurora i { opacity: 0.32; }
+html[data-theme="dark"] .aurora i { opacity: 0.22; }
 html[data-theme="dark"] .stage::before { opacity: 0.65; }
 html[data-theme="dark"] .film-play,
 html[data-passage="on"] .passage .film-play { color: #0a2a2d; }
