@@ -14,7 +14,7 @@ export const journey = [
   },
   {
     label: "Diagnosis",
-    title: "The Budapest criteria turn symptoms into a diagnosis.",
+    title: "Evidence-based, patient-centric treatment.",
     text: "Symptoms in at least 3 of 4 categories, signs seen at examination in at least 2, and no other diagnosis that explains them better.",
   },
   {

@@ -25,7 +25,7 @@ export const doctor = {
 // by the About section on the home page.
 export const pillars = [
   {
-    tag: "Physician",
+    tag: "Pain physician",
     title: "Treats chronic pain",
     text: "Diagnosis and treatment of chronic pain, with a particular focus on Complex Regional Pain Syndrome.",
     href: "/expertise",

@@ -27,8 +27,8 @@ export default function Hero() {
             <Headline text="Rewiring the signal of pain." accent="signal" />
           </h1>
           <p className="hero-lead" data-load style={{ "--d": "420ms" }}>
-            {site.shortName} is a pain physician in Srinagar, Kashmir. He treats chronic pain with
-            advanced neuromodulation, and trains other physicians to do the same.
+            {site.shortName} is a world-renowned interventional pain specialist. He treats chronic pain
+            with advanced neuromodulation, and trains other physicians to do the same.
           </p>
           <div className="hero-cta" data-load style={{ "--d": "540ms" }}>
             <Link className="btn btn-primary" href="/contact">

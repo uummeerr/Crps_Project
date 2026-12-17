@@ -6,7 +6,7 @@ import { useCallback, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useProgress } from "@/lib/gsap";
 
-// "A physician, a teacher and a researcher": the three roles in the home
+// "A pain physician, a teacher and a researcher": the three roles in the home
 // page's About section.
 //
 // The three cards stack up like a deck on every screen width: each new card
