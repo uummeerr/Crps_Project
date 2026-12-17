@@ -57,7 +57,6 @@ html[data-theme="dark"] .icon-btn.danger:hover:not(:disabled) { border-color: #f
 .row-actions form { display: contents; }
 .wa-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--teal-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wa-link svg { width: 16px; height: 16px; }
-.wa-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 html[data-theme="dark"] .wa-link { color: var(--mint); }
 
 .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }

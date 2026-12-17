@@ -96,9 +96,9 @@ ul, ol { list-style: none; padding: 0; }
 .btn-mint .btn-dot { background: var(--night); color: var(--mint); }
 .btn-mint:hover { background: #46e0b8; translate: 0 -2px; }
 .btn-plain { padding-inline: 26px; }
-.link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15.5px; color: var(--teal-deep); padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; transition: background-size 0.5s var(--ease), gap 0.4s var(--ease); }
+.link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15.5px; color: var(--teal-deep); padding: 10px 0; transition: gap 0.4s var(--ease); }
 .link svg { width: 17px; height: 17px; transition: translate 0.4s var(--ease); }
-.link:hover { background-size: 0 1.5px; background-position: 100% 100%; gap: 12px; }
+.link:hover { gap: 12px; }
 
 /* ---------- Navigation ---------- */
 .nav { --nav-top: calc(26px + env(safe-area-inset-top, 0px)); position: fixed; z-index: 50; top: var(--nav-top); left: 50%; translate: -50% 0; width: min(1120px, 100% - 32px);
@@ -467,12 +467,12 @@ html[data-theme="dark"] .contact-card { --contact-fill-strength: 28%; }
 .footer-more ul, .footer-contact ul { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; }
 .footer-more { margin-top: 2px; }
 .footer-contact h2 { margin-block: 6px 10px; }
-.footer-more a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 32px; text-underline-offset: 4px; }
+.footer-more a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 32px; }
 .footer-more a { color: var(--soft); font-size: 14px; }
 .footer-contact a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--teal-deep); transition: background 0.2s, border-color 0.2s; }
 .footer-contact a:is(:hover, :focus-visible) { background: var(--mint-soft); border-color: var(--teal); }
 .footer-contact svg { width: 19px; height: 19px; }
-.footer a:is(:hover, :focus-visible) { color: var(--teal-deep); text-decoration: underline; }
+.footer a:is(:hover, :focus-visible) { color: var(--teal-deep); }
 .footer-bottom { display: flex; align-items: center; gap: 2px 16px; flex-wrap: wrap; padding-top: 4px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); }
 .footer-bottom strong { color: var(--ink); font-weight: 700; }
 .footer-bottom span:last-child { margin-inline-start: auto; }
