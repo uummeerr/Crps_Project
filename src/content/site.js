@@ -11,7 +11,7 @@ export const site = {
   url: "https://www.crps.com",
   tagline: "Pain physician in Srinagar, Kashmir, treating chronic pain with advanced neuromodulation.",
   description:
-    "Dr Tariq Ahmad Tramboo, MBBS, MD, FIPP (USA), is a pain physician in Srinagar, Kashmir, treating chronic pain, including Complex Regional Pain Syndrome, with advanced neuromodulation.",
+    "Dr Tariq Tramboo, MBBS, MD, FIPP (USA), is a pain physician in Srinagar, Kashmir, treating chronic pain, including Complex Regional Pain Syndrome, with advanced neuromodulation.",
   // Where Dr Tramboo sees patients. Shown on the contact page only.
   practice: { name: "Relief Pain Clinic", location: "Srinagar, Kashmir, India" },
   phoneDisplay: "+91 97972 12222",

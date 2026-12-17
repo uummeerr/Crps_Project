@@ -47,7 +47,7 @@ export default function Hero() {
           <div className="stage-portrait">
             <Image
               src="/images/Tariq_trumboo.jpg"
-              alt="Dr Tariq Ahmad Tramboo beside medical imaging equipment"
+              alt="Dr Tariq Tramboo beside medical imaging equipment"
               fill
               preload
               sizes="(max-width: 1080px) 80vw, 460px"

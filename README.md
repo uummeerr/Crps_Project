@@ -1,6 +1,6 @@
 # Dr Tariq Tramboo — website
 
-The personal website of Dr Tariq Ahmad Tramboo, a pain physician in Srinagar, Kashmir. It covers his work in chronic pain and Complex Regional Pain Syndrome, his procedure workshops for other physicians, a blog, and how to book a consultation.
+The personal website of Dr Tariq Tramboo, a pain physician in Srinagar, Kashmir. It covers his work in chronic pain and Complex Regional Pain Syndrome, his procedure workshops for other physicians, a blog, and how to book a consultation.
 
 Built with [Next.js](https://nextjs.org) 16 (App Router) and React 19.
 

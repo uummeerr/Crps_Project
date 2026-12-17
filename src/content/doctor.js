@@ -2,7 +2,7 @@
 // the Twitter post from the previous site.
 
 export const doctor = {
-  name: "Dr Tariq Ahmad Tramboo",
+  name: "Dr Tariq Tramboo",
   credentials: ["MBBS", "MD", "FIPP (USA)"],
   roles: [
     { title: "Head", place: "Relief Pain Clinic, Srinagar, India" },
