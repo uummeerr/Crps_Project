@@ -83,8 +83,8 @@ export default function ContactPage() {
           </div>
           <figure className="photo" data-reveal style={{ "--d": "120ms" }}>
             <Image
-              src="/images/relief-pain-clinic.png"
-              alt="Building entrance with a Relief Pain Clinic sign"
+              src="/images/relief-pain-services-building.jpg"
+              alt="The Relief Pain Services building, with its name on two sides"
               fill
               loading="eager"
               sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1304px) 57vw, 700px"
