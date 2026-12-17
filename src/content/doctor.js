@@ -21,6 +21,15 @@ export const doctor = {
   quote: "CRPS is in the brain and not in the limb.",
 };
 
+// "Notable achievements" on the Expertise page, from the doctor's own profile
+// document. The patents beside it are in patents.js.
+export const achievements = [
+  { title: "Loop track for spinal stenosis", status: "Protected by international patents" },
+  { title: "Loop track for carpal tunnel (CTS) release", status: "Protected intellectual property" },
+  { title: "Zero-mobility spinal cord stimulation lead with a fixed distal end", status: "US patent granted, further protection pending" },
+  { title: "Single-segment fixed loop for spinal cord stimulation", status: "Patents pending" },
+];
+
 // What he does, drawn from the three roles the previous site described. Used
 // by the About section on the home page.
 export const pillars = [

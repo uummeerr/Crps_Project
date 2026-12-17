@@ -28,6 +28,7 @@ import { getAvatar } from "@/lib/avatar";
 import { stock } from "@/content/stock";
 import PageTransition from "@/components/chrome/PageTransition";
 import ExpertiseNav from "./ExpertiseNav";
+import DoctorShowcase from "./DoctorShowcase";
 import "./expertise.css";
 
 export const metadata = {
@@ -90,6 +91,7 @@ export default function ExpertisePage() {
         </div>
       </PageHeader>
       <ExpertiseNav sections={sections} />
+      <DoctorShowcase />
 
       <section id="crps" className="section white" aria-labelledby="crps-title">
         <div className="wrap">
