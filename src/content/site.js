@@ -6,9 +6,13 @@ export const site = {
   name: "Dr Tariq Tramboo",
   shortName: "Dr Tramboo",
   role: "Pain physician",
+  // The name and line beside the logo in the menu bar and the footer.
+  clinic: { name: "Relief Pain Services", role: "Pain specialists" },
   city: "Srinagar, Kashmir",
   url: "https://www.crps.com",
-  tagline: "Pain physician in Srinagar, Kashmir, treating chronic pain with advanced neuromodulation.",
+  // The line under the logo in the footer.
+  tagline:
+    "World-renowned pain management and palliative care services based in Srinagar, Kashmir, treating chronic pain with advanced neuromodulation.",
   description:
     "Dr Tariq Tramboo, MBBS, MD, FIPP (USA), is a pain physician in Srinagar, Kashmir, treating chronic pain, including Complex Regional Pain Syndrome, with advanced neuromodulation.",
   // Where Dr Tramboo sees patients. Shown on the contact page only.

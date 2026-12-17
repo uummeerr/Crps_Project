@@ -7,8 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { nav, site } from "@/content/site";
 
-// `avatar` is the round logo photo: { src, position }. See lib/avatar.js.
-export default function Nav({ avatar }) {
+// The round badge on the left is the Relief Pain Services logo. (The blog
+// still uses the doctor's photo; see lib/avatar.js.)
+export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const navRef = useRef(null);
@@ -64,13 +65,13 @@ export default function Nav({ avatar }) {
   return (
     <nav ref={navRef} className={`nav${open ? " open" : ""}`} aria-label="Main">
       <div className="nav-shell">
-        <Link className="brand" href="/" onClick={close} aria-label={`${site.name}, home`}>
-          <span className="brand-mark">
-            <Image src={avatar.src} alt="" width={44} height={44} style={{ objectPosition: avatar.position }} />
+        <Link className="brand" href="/" onClick={close} aria-label={`${site.clinic.name}, home`}>
+          <span className="brand-mark logo">
+            <Image src="/images/relief-pain-services-logo.png" alt="" width={52} height={52} />
           </span>
           <span className="brand-text">
-            {site.name}
-            <small>{site.role}</small>
+            {site.clinic.name}
+            <small>{site.clinic.role}</small>
           </span>
         </Link>
 

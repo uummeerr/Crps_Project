@@ -5,19 +5,19 @@ import { pages, site } from "@/content/site";
 
 const moreLinks = pages.filter(({ href }) => href === "/blog" || href === "/contact");
 
-export default function Footer({ avatar }) {
+export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <Link className="brand" href="/" aria-label={`${site.name}, home`}>
-              <span className="brand-mark">
-                <Image src={avatar.src} alt="" width={56} height={56} style={{ objectPosition: avatar.position }} />
+            <Link className="brand" href="/" aria-label={`${site.clinic.name}, home`}>
+              <span className="brand-mark logo">
+                <Image src="/images/relief-pain-services-logo.png" alt="" width={56} height={56} />
               </span>
               <span className="brand-text">
-                {site.name}
-                <small>{site.role}</small>
+                {site.clinic.name}
+                <small>{site.clinic.role}</small>
               </span>
             </Link>
             <p>{site.tagline}</p>
@@ -59,7 +59,7 @@ export default function Footer({ avatar }) {
         </div>
 
         <div className="footer-bottom">
-          <strong>© {site.name}, {site.city}</strong>
+          <strong>© {site.clinic.name}, {site.city}</strong>
           <Link href="/media-credits">Media credits</Link>
           <span>Information on this site is educational and does not replace medical advice.</span>
         </div>

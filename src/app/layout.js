@@ -9,7 +9,6 @@ import ThemeDial from "@/components/ThemeDial";
 import Intro from "@/components/chrome/Intro";
 import ButtonLean from "@/components/chrome/ButtonLean";
 import { site } from "@/content/site";
-import { getAvatar } from "@/lib/avatar";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
@@ -46,8 +45,6 @@ const noScriptStyles =
   "[data-reveal],[data-stagger]>*{opacity:1!important}.words .w>span{translate:none!important}";
 
 export default function RootLayout({ children }) {
-  const avatar = getAvatar();
-
   return (
     <html
       lang="en"
@@ -68,9 +65,9 @@ export default function RootLayout({ children }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Nav avatar={avatar} />
+        <Nav />
         <main id="main">{children}</main>
-        <Footer avatar={avatar} />
+        <Footer />
         <ThemeDial />
         <Motion />
         <ButtonLean />
