@@ -24,6 +24,7 @@ import { featured, advanced, otherOptions } from "@/content/treatments";
 import { journey } from "@/content/journey";
 import { doctor } from "@/content/doctor";
 import { site } from "@/content/site";
+import { getAvatar } from "@/lib/avatar";
 import { stock } from "@/content/stock";
 import PageTransition from "@/components/chrome/PageTransition";
 import ExpertiseNav from "./ExpertiseNav";
@@ -58,6 +59,8 @@ const typeNumerals = ["I", "II", "N"];
 const treatmentIcons = [Waves, Syringe, Droplets, HandHeart];
 
 export default function ExpertisePage() {
+  const avatar = getAvatar();
+
   return (
     <PageTransition>
       <PageHeader
@@ -65,6 +68,11 @@ export default function ExpertisePage() {
         className="expertise-head"
         title={doctor.name}
         accent="Tramboo"
+        photo={
+          <span className="doctor-photo" data-load>
+            <Image src={avatar.src} alt="Portrait of Dr Tariq Tramboo" fill sizes="80px" loading="eager" style={{ objectPosition: avatar.position }} />
+          </span>
+        }
         intro={doctorIntroduction}
       >
         <ul className="creds" data-stagger>

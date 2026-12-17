@@ -1,5 +1,9 @@
 .page-head.expertise-head { padding-bottom: clamp(28px, 4vw, 56px); }
 .page-head.expertise-head .lead { font-size: clamp(15px, 1.2vw, 16.5px); }
+/* The doctor's portrait, in a small circle beside his name. */
+.title-row { display: flex; align-items: center; gap: clamp(10px, 1.1vw, 15px); }
+.doctor-photo { position: relative; flex: none; width: clamp(48px, 4.8vw, 64px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px var(--mint); }
+.doctor-photo img { object-fit: cover; }
 .expertise-head .creds li { font-size: 11.5px; }
 .expertise-head .pill-link { font-size: 12.5px; }
 .crps-opening {

@@ -1,10 +1,12 @@
-// The round photo shown as the logo in the menu bar and footer.
+// The round photo of the doctor shown on blog articles and beside his
+// name on the Expertise page.
+// (The menu bar and footer show the clinic's logo instead.)
 //
 // To change it, save the doctor's portrait as
 //   public/images/doctor-avatar.jpg   (.jpeg, .png and .webp also work)
-// Until that file exists, the logo falls back to the portrait already used
+// Until that file exists, the photo falls back to the portrait already used
 // elsewhere on the site. This file reads the disk, so it only runs on the
-// server; the result is passed to the menu bar as a prop.
+// server.
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
