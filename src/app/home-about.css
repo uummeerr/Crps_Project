@@ -53,12 +53,8 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
 .about-card { position: relative; display: grid; grid-template-rows: auto auto; overflow: hidden; border-radius: 36px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-md); isolation: isolate; }
 .about-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--night); color: #fff; }
 .about-media img { object-fit: cover; }
-/* A soft shade at the top keeps the number readable on a bright photo. */
-.about-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6, 36, 42, 0.5), rgba(6, 36, 42, 0) 48%); }
-.about-num { position: absolute; z-index: 1; left: 30px; top: 24px; font-weight: 600; font-size: 48px; letter-spacing: -0.05em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .about-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; padding: 28px 34px 30px; }
-.about-body .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
-.about-body h3 { margin: 10px 0 8px; font-size: clamp(26px, 2.3vw, 32px); letter-spacing: -0.03em; line-height: 1.1; }
+.about-body h3 { margin: 0 0 8px; font-size: clamp(26px, 2.3vw, 32px); letter-spacing: -0.03em; line-height: 1.1; }
 .about-body p { max-width: 44ch; font-size: 16.5px; color: var(--soft); }
 .about-body .link { flex-shrink: 0; white-space: nowrap; }
 
@@ -67,12 +63,10 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
 .about-card.night .about-media { background: radial-gradient(70% 90% at 86% 0%, rgba(44, 207, 164, 0.26), transparent 70%); }
 .about-card.night .about-media::before { content: ""; position: absolute; right: -10%; top: -52%; width: 54%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(44, 207, 164, 0.32);
   box-shadow: 0 0 0 34px rgba(44, 207, 164, 0.07), 0 0 0 78px rgba(44, 207, 164, 0.04); }
-.about-card.night .about-media::after { display: none; }
-.about-card.night .about-num { color: var(--mint); }
 .about-media blockquote { position: absolute; left: 34px; right: 34px; bottom: 30px; max-width: 12em; font-size: clamp(30px, 3.5vw, 52px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; }
 .about-media blockquote small { display: block; margin-bottom: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); }
 .about-card.night .about-body { border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.about-card.night .about-body .tag, .about-card.night .about-body .link { color: var(--mint); }
+.about-card.night .about-body .link { color: var(--mint); }
 .about-card.night .about-body p { color: rgba(255, 255, 255, 0.72); }
 
 /* ---------- Stacked version: every width, motion allowed ----------
@@ -89,9 +83,8 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
 
   /* While the cards are stacking (AboutRoles.js sets data-stacking), only
      the role of the card in front is picked out in the heading. */
-  [data-stacking] .about-title .role { color: color-mix(in srgb, var(--ink) 26%, transparent);
-    background: linear-gradient(var(--teal), var(--teal)) 0 94% / 0% 2px no-repeat; transition: color 0.5s, background-size 0.7s var(--ease); }
-  [data-stacking] .about-title .role.on { color: var(--teal); background-size: 100% 2px; }
+  [data-stacking] .about-title .role { color: color-mix(in srgb, var(--ink) 26%, transparent); transition: color 0.5s; }
+  [data-stacking] .about-title .role.on { color: var(--teal); }
 }
 
 @media (min-width: 1081px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
@@ -125,7 +118,6 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
   .about-facts li:nth-last-child(2) { border-bottom: 0; }
   .about-card { border-radius: 26px; }
   .about-media { aspect-ratio: 4 / 3; }
-  .about-num { left: 22px; top: 16px; font-size: 46px; }
   .about-media blockquote { left: 24px; right: 24px; bottom: 24px; }
   .about-body { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 24px 26px; }
 }

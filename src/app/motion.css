@@ -91,9 +91,6 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
 .rail-track { display: flex; gap: 22px; width: max-content; padding-inline: max(32px, calc((100vw - 1240px) / 2)); }
 .rail-panel { flex: 0 0 auto; width: min(430px, 82vw); min-height: min(440px, 52vh); scroll-snap-align: center; display: flex; flex-direction: column; }
 .rail-panel.wide { width: min(560px, 86vw); }
-.rail-foot { display: none; }
-.rail-count { font-weight: 600; font-size: 26px; letter-spacing: -0.03em; line-height: 1; color: var(--teal); font-variant-numeric: tabular-nums; }
-.rail-panel .rail-count { margin-bottom: auto; padding-bottom: 28px; }
 
 /* ---------- Story chapter ----------
    components/scene/StoryChapter.js. By default a normal dark section: the
@@ -105,12 +102,10 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
 .chapter .eyebrow { color: #2ccfa4; }
 .chapter h2 { font-size: var(--section-title-size); margin: 18px 0 0; }
 .chapter .serif { color: #2ccfa4; }
-.chapter-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-.chapter-steps b { padding-top: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #2ccfa4; }
+.chapter-steps li { padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
 .chapter-steps strong { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
 .chapter-detail h3 { margin: 10px 0 8px; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.15; }
 .chapter-detail p { max-width: 46ch; font-size: 16.5px; color: rgba(255, 255, 255, 0.86); }
-.chapter-bar { display: none; }
 
 /* ---------- Pinned versions: every width, motion allowed ----------
    Must match PIN_OK in lib/gsap.js. The stage is one screen tall: 100svh is
@@ -123,24 +118,17 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
   .rail-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
   .rail-view { overflow: visible; }
   .rail-track { transform: translateX(calc(var(--p, 0) * (100vw - 100%))); will-change: transform; }
-  .rail-foot { display: flex; align-items: center; gap: 18px; margin-top: 36px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
-  .rail-bar { flex: 1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
-  .rail-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--mint)); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
   /* Chapter: one viewport of scroll for arriving, then roughly one per step.
      --pin runs 0 to 1 while the stage is stuck. */
   .chapter { height: 440vh; }
   .chapter-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: grid; align-items: center; overflow: clip; }
   .chapter-steps li { color: rgba(255, 255, 255, 0.62); transition: color 0.5s; }
-  .chapter-steps li b { color: inherit; transition: color 0.5s; }
   .chapter-steps li:is(.on, .done) { color: #fff; }
-  .chapter-steps li:is(.on, .done) b { color: #2ccfa4; }
   /* Only the current step shows its text; the rows open and close smoothly. */
   .chapter-detail { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease), opacity 0.45s; }
   .chapter-detail > div { overflow: hidden; }
   .chapter-steps li.on .chapter-detail { grid-template-rows: 1fr; opacity: 1; }
-  .chapter-bar { display: block; height: 3px; margin-top: 26px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-  .chapter-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2ccfa4, #7fb4ff); transform-origin: left; transform: scaleX(var(--pin, 0)); }
 
   /* With the 3D running, the chapter itself is see-through: the scene's
      backdrop darkens the page behind it, the sculpture fills the right-hand
@@ -164,7 +152,6 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
 @media (max-width: 1080px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   .rail-head { margin-bottom: 28px; }
   .rail-panel { min-height: min(440px, 48svh); }
-  .rail-foot { margin-top: 24px; }
   .chapter-stage { align-items: center; }
   .chapter-grid { gap: 22px; }
   .chapter-steps li { padding: 14px 0; }
@@ -175,15 +162,13 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
   .rail-head .head-row { gap: 16px; }
   .rail-head h2 { font-size: clamp(30px, 8.4vw, 40px); }
   .rail-panel, .rail-panel.wide { width: 84vw; min-height: min(400px, 46svh); }
-  .rail-foot { margin-top: 20px; gap: 12px; font-size: 11px; }
   .chapter-stage { padding: 0; }
   .chapter h2 { font-size: clamp(30px, 8.4vw, 40px); margin-top: 0; }
   .chapter-grid { gap: 18px; }
-  .chapter-steps li { grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 0; }
+  .chapter-steps li { padding: 11px 0; }
   .chapter-steps strong { font-size: 17px; }
   .chapter-detail h3 { margin: 6px 0 6px; font-size: 20px; }
   .chapter-detail p { font-size: 15px; line-height: 1.5; }
-  .chapter-bar { margin-top: 16px; }
 }
 
 /* ---------- Reduced motion ----------

@@ -31,7 +31,6 @@ const treatmentPhotos = [
 // Panels in the sideways gallery: the main focus, the featured treatment,
 // then the four treatments.
 const railCount = 2 + advanced.length;
-const railNumber = (index) => `${String(index + 1).padStart(2, "0")} / ${String(railCount).padStart(2, "0")}`;
 
 export default async function HomePage() {
   const latest = (await getPosts()).slice(0, 3).map(toCard);
@@ -77,7 +76,6 @@ export default async function HomePage() {
           <Link className="photo rail-panel wide" href="/expertise#crps">
             <Image src={stock.crpsHand.src} alt={stock.crpsHand.alt} fill sizes="(max-width: 760px) 86vw, 560px" />
             <div className="photo-text">
-              <small>{railNumber(0)} · Main focus</small>
               <h3>Complex Regional Pain Syndrome</h3>
               <p>{definition.summary}</p>
             </div>
@@ -86,7 +84,6 @@ export default async function HomePage() {
           <Link className="photo rail-panel wide" href="/expertise#treatments">
             <Image src={stock.scsXray.src} alt={stock.scsXray.alt} fill sizes="(max-width: 760px) 86vw, 560px" />
             <div className="photo-text">
-              <small>{railNumber(1)} · Featured treatment</small>
               <h3>{featured.title}</h3>
               <p>{featured.text}</p>
             </div>
@@ -98,7 +95,6 @@ export default async function HomePage() {
               <div className="photo rail-panel" key={item.title}>
                 <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 82vw, 430px" style={{ objectPosition: photo.position }} />
                 <div className="photo-text">
-                  <small>{railNumber(index + 2)}</small>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </div>

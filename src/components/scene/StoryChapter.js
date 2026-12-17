@@ -82,7 +82,6 @@ export default function StoryChapter({ steps }) {
             <ol className="chapter-steps">
               {steps.map((step, index) => (
                 <li key={step.label} className={index === active ? "on" : index < active ? "done" : undefined}>
-                  <b>{String(index + 1).padStart(2, "0")}</b>
                   <div>
                     <strong>{step.label}</strong>
                     <div className="chapter-detail">
@@ -95,9 +94,6 @@ export default function StoryChapter({ steps }) {
                 </li>
               ))}
             </ol>
-            <div className="chapter-bar" aria-hidden="true">
-              <i />
-            </div>
           </div>
         </div>
       </div>

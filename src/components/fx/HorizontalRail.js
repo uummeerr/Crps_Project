@@ -50,11 +50,6 @@ export default function HorizontalRail({ head, count, label, children }) {
             {children}
           </div>
         </div>
-        <div className="wrap rail-foot" aria-hidden="true">
-          <div className="rail-bar">
-            <i />
-          </div>
-        </div>
       </div>
     </section>
   );

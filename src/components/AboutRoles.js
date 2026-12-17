@@ -20,6 +20,7 @@ import { useProgress } from "@/lib/gsap";
 // is a plain list: heading first, then the three cards one after another.
 //
 // pillars: [{ tag, title, text, href, cta }]   quote: shown on the last card
+//   (`tag` is the role named in the heading; the cards do not repeat it)
 // more: { href, label } for the button under the heading
 
 // Must match the media query for the stacked version in home-about.css.
@@ -37,7 +38,6 @@ const PHOTOS = [
 ];
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
-const two = (number) => String(number).padStart(2, "0");
 
 export default function AboutRoles({ pillars, quote, more }) {
   const stackRef = useRef(null);
@@ -105,13 +105,9 @@ export default function AboutRoles({ pillars, quote, more }) {
                     “{quote}”
                   </blockquote>
                 )}
-                <span className="about-num" aria-hidden="true">
-                  {two(index + 1)}
-                </span>
               </div>
               <div className="about-body">
                 <div>
-                  <span className="tag">{pillar.tag}</span>
                   <h3>{pillar.title}</h3>
                   <p>{pillar.text}</p>
                 </div>

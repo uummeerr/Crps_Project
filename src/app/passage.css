@@ -56,7 +56,7 @@ html[data-passage="on"] .passage > :not(.passage-film) { position: relative; z-i
 html[data-passage="on"] .passage :is(.chapter, .section.white, .section.tint) { background: transparent; }
 /* Text that sits straight on the film gets a soft dark halo, so it stays
    readable where the picture behind it is bright. */
-html[data-passage="on"] .passage :is(.section-head, .chapter-stage, .rail-foot) { text-shadow: 0 1px 16px rgb(4 19 23 / 0.75), 0 0 2px rgb(4 19 23 / 0.5); }
+html[data-passage="on"] .passage :is(.section-head, .chapter-stage) { text-shadow: 0 1px 16px rgb(4 19 23 / 0.75), 0 0 2px rgb(4 19 23 / 0.5); }
 
 /* Cards become dark panels the film shows through a little. */
 html[data-passage="on"] .passage :is(.card, .post, .flow li) { background: color-mix(in srgb, var(--surface) 78%, transparent); }

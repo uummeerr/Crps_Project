@@ -11,9 +11,8 @@ export default function Journey({ steps }) {
             <Headline text="From a single trigger to a treatment plan." accent="treatment plan" />
           </h2>
           <ol className="journey-steps" data-stagger>
-            {steps.map((step, index) => (
+            {steps.map((step) => (
               <li key={step.label}>
-                <b>{String(index + 1).padStart(2, "0")}</b>
                 <span>{step.label}</span>
                 <p>
                   {step.title} {step.text}
