@@ -7,7 +7,7 @@
 .workshop-procedures li { padding: 6px 12px; font-size: 13px; }
 
 .section.workshop-history { padding-block-start: calc(clamp(20px, 2.5vw, 32px) + clamp(12px, 1.5vw, 20px)); }
-.workshop-history .section-head h2 { margin-top: 0; font-size: clamp(42px, 5.6vw, 76px); }
+.workshop-history .section-head h2 { margin-top: 0; font-size: var(--section-title-size); }
 .workshop-history .section-head p { font-size: clamp(20px, 1.65vw, 23px); }
 .section.workshop-history + .cta-band {
   margin: 0;
@@ -19,7 +19,7 @@
 }
 .workshop-history + .cta-band .wrap { max-width: 696px; }
 .workshop-history + .cta-band::before { content: none; }
-.workshop-history + .cta-band h2 { max-width: 22ch; margin: 0 auto 14px; font-size: clamp(30px, 3.5vw, 48px); }
+.workshop-history + .cta-band h2 { max-width: 22ch; margin: 0 auto 14px; font-size: var(--section-title-size); }
 .workshop-history + .cta-band .serif { color: var(--teal-deep); }
 .workshop-history + .cta-band p { margin-bottom: 20px; color: var(--soft); font-size: 16.5px; }
 .workshop-history + .cta-band .btn-mint { box-shadow: none; }

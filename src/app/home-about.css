@@ -46,7 +46,7 @@ html[data-theme="dark"] .about::before { box-shadow: 0 -26px 70px rgba(0, 0, 0, 
 /* ---------- The three roles ----------
    By default a plain list: the heading, then the cards one after another. */
 .about-roles { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 72px; align-items: start; margin-top: 120px; }
-.about-title { margin-bottom: 36px; font-size: clamp(40px, 4.8vw, 68px); letter-spacing: -0.04em; }
+.about-title { margin-bottom: 36px; font-size: var(--section-title-size); letter-spacing: -0.04em; }
 .about-title .role { color: var(--teal); }
 
 .about-stack { display: flex; flex-direction: column; row-gap: var(--gap, 28px); }

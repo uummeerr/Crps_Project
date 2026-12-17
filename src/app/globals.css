@@ -39,7 +39,11 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-body: var(--font-figtree), system-ui, sans-serif;
-  --section-title-size: clamp(36px, 4.9vw, 66px);
+  /* One scale for the whole site: the home hero is largest, then page titles,
+     then section titles, then titles inside a section. */
+  --page-title-size: clamp(min(34px, 9vw), 4.2vw, 60px);
+  --section-title-size: clamp(min(32px, 8.6vw), 3.8vw, 54px);
+  --sub-title-size: clamp(26px, 2.8vw, 40px);
   /* Accent words and large numerals use the main typeface. The name is from the
      earlier serif italic and is kept because other stylesheets read it. */
   --font-serif-accent: var(--font-body);
@@ -324,7 +328,7 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .feature { display: grid; grid-template-columns: 1.1fr 0.9fr; padding: 0; background: var(--night); color: #fff; border-color: transparent; min-height: 440px; }
 .feature-body { display: flex; flex-direction: column; justify-content: flex-end; padding: 52px; }
 .feature .tag { color: var(--mint); }
-.feature h3 { font-size: clamp(36px, 4.2vw, 58px); margin: 16px 0 14px; }
+.feature h3 { font-size: var(--sub-title-size); margin: 16px 0 14px; }
 .feature p { color: rgba(255, 255, 255, 0.86); font-size: 18px; max-width: 46ch; }
 .feature-media { position: relative; overflow: hidden; min-height: 320px; }
 .feature-media img { object-fit: cover; scale: 1.14; }
@@ -439,7 +443,7 @@ html[data-theme="dark"] .contact-card { --contact-fill-strength: 28%; }
 .cta-band::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -46%; width: 1200px; height: 720px; translate: -50% 0; border-radius: 50%; filter: blur(60px);
   background: radial-gradient(closest-side, rgba(44, 207, 164, 0.5), rgba(14, 124, 123, 0.3) 50%, transparent); animation: breathe 7s ease-in-out infinite; }
 .cta-band .eyebrow { color: var(--mint); justify-content: center; }
-.cta-band h2 { font-size: clamp(46px, 7.3vw, 104px); margin: 20px auto 22px; max-width: 13ch; letter-spacing: -0.045em; line-height: 0.98; }
+.cta-band h2 { font-size: clamp(min(38px, 10.5vw), 4.9vw, 70px); margin: 20px auto 22px; max-width: 13ch; letter-spacing: -0.045em; line-height: 0.98; }
 .cta-band .serif { color: var(--mint); }
 .cta-band p { max-width: 50ch; margin: 0 auto 40px; color: rgba(255, 255, 255, 0.86); font-size: 18.5px; }
 .cta-row { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -494,9 +498,7 @@ html[data-theme="dark"] .contact-card { --contact-fill-strength: 28%; }
 .crumbs a:hover { color: var(--teal-deep); }
 .crumbs svg { width: 14px; height: 14px; }
 .crumbs span { color: var(--ink); font-weight: 500; }
-.page-head h1 { font-size: clamp(min(48px, 14vw), 6.9vw, 98px); max-width: 15ch; letter-spacing: -0.045em; line-height: 0.98; }
-.page-head.page-head-compact h1 { font-size: clamp(min(46px, 13.5vw), 6.2vw, 88px); font-weight: 800; }
-.page-head:is(.expertise-head, .blog-head, .workshop-hero) h1 { font-size: clamp(29px, 3.65vw, 52px); }
+.page-head h1 { font-size: var(--page-title-size); max-width: 15ch; letter-spacing: -0.045em; line-height: 0.98; }
 .contact-head h1 .serif { display: block; }
 .page-head .lead { max-width: 58ch; margin-top: 28px; font-size: 19.5px; color: var(--soft); }
 
