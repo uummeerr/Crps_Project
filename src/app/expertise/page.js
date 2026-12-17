@@ -213,13 +213,12 @@ export default function ExpertisePage() {
       </Section>
 
       <Section id="with-patients" tone="tint" title="A moment together in Srinagar." accent="together">
-        <div className="photo tall" data-reveal="scale">
+        <div className="photo whole clinic-team" data-reveal="scale">
           <Image
-            src="/images/Happy_patient.jpg"
-            alt="Dr Tramboo standing with a group of people in a clinic reception"
+            src="/images/clinic-team.jpg"
+            alt="Six men standing together at the Relief Pain Services reception desk"
             fill
             sizes="(max-width: 1240px) 100vw, 1240px"
-            data-parallax="0.06"
           />
         </div>
       </Section>

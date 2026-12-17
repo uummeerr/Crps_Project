@@ -107,6 +107,11 @@
 .expertise-nav a[aria-current="location"] { font-weight: 750; }
 .expertise-nav ~ .journey[id] { scroll-margin-top: 30px; }
 
+/* An upright photo: a wide screen shows it from the logo down to the knees, a
+   phone shows nearly all of it. Everyone stays in the frame. */
+.photo.clinic-team img { object-position: 50% 65%; }
+
+
 @media (max-width: 760px) {
   .crps-opening { grid-template-columns: minmax(0, 1fr); }
 }

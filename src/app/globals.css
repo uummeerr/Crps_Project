@@ -378,6 +378,10 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 .photo-text h3 { font-size: clamp(26px, 2.8vw, 36px); margin-top: 10px; }
 .photo-text p { margin-top: 8px; color: rgba(255, 255, 255, 0.88); font-size: 16px; }
 .photo.tall { min-height: 560px; }
+/* A group photo: the frame follows the photo's shape and nothing is zoomed, so
+   nobody is cut off. */
+.photo.whole { min-height: 0; aspect-ratio: 3 / 2; align-self: start; }
+.photo.whole img { --zoom: 1; object-position: 50% 25%; }
 
 /* ---------- Lists ---------- */
 .ticks { display: grid; }
@@ -643,6 +647,7 @@ a.card, a.photo { display: block; }
   .page-head { padding: 136px 0 60px; }
   .photo, .photo.tall { min-height: 340px; }
   .contact-layout .photo { min-height: 380px; }
+  .photo.whole { aspect-ratio: 4 / 3; }
   .type-card { grid-template-columns: 1fr; }
   .quote-card { padding: 30px 26px; }
   .span-2 { grid-column: auto; }

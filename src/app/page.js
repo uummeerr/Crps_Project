@@ -133,18 +133,13 @@ export default async function HomePage() {
           }
         >
           <div className="grid-3">
-            <div className="photo span-2" data-reveal>
+            <div className="photo whole span-2" data-reveal>
               <Image
-                src="/images/training-lab.jpg"
-                alt="Training lab with C-arm X-ray machines at numbered stations"
+                src="/images/training-team.jpg"
+                alt="Seven members of a medical team around a COOLIEF radiofrequency machine in a procedure room"
                 fill
                 sizes="(max-width: 1080px) 100vw, 820px"
-                data-parallax="0.07"
               />
-              <div className="photo-text">
-                <small>Training lab</small>
-                <h3>Procedures under ultrasound and C-arm.</h3>
-              </div>
             </div>
             <div className="card soft" data-reveal style={{ "--d": "120ms" }}>
               <span className="tag">Past courses</span>
