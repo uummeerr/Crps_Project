@@ -114,14 +114,14 @@ html[data-intro="play"] main .words[data-load] .w > span { animation-delay: calc
 @media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
   /* Gallery: the section is tall, the stage sticks, and the row slides left
      by exactly its overflow. A translate percentage is the row's own width. */
-  .rail { height: calc(100vh + var(--n, 6) * 30vh); }
+  .rail { height: calc(100vh + var(--n, 6) * 20vh); }
   .rail-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
   .rail-view { overflow: visible; }
   .rail-track { transform: translateX(calc(var(--p, 0) * (100vw - 100%))); will-change: transform; }
 
-  /* Chapter: one viewport of scroll for arriving, then roughly one per step.
+  /* Chapter: one viewport of scroll for arriving, then about half a screen per step.
      --pin runs 0 to 1 while the stage is stuck. */
-  .chapter { height: 440vh; }
+  .chapter { height: 300vh; }
   .chapter-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: grid; align-items: center; overflow: clip; }
   .chapter-steps li { color: rgba(255, 255, 255, 0.62); transition: color 0.5s; }
   .chapter-steps li:is(.on, .done) { color: #fff; }
