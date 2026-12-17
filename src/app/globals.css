@@ -416,7 +416,7 @@ html[data-scrolled] .nav-shell { background: rgba(255, 255, 255, 0.9); box-shado
 
 /* ---------- Contact ---------- */
 .contact-layout { gap: clamp(22px, 4vw, 56px); }
-.contact-title { max-width: 16ch; margin-block-end: 112px; font-size: clamp(34px, 4.2vw, 56px); }
+.contact-title { max-width: 16ch; margin-block-end: clamp(20px, 2.4vw, 32px); font-size: clamp(28px, 3vw, 42px); }
 .contact-layout .photo { min-height: clamp(460px, 38vw, 540px); }
 .contact-layout .photo img { --zoom: 1.04; object-position: center; }
 @media (min-width: 761px) {
@@ -499,7 +499,10 @@ html[data-theme="dark"] .contact-card { --contact-fill-strength: 28%; }
 .crumbs svg { width: 14px; height: 14px; }
 .crumbs span { color: var(--ink); font-weight: 500; }
 .page-head h1 { font-size: var(--page-title-size); max-width: 15ch; letter-spacing: -0.045em; line-height: 0.98; }
-.contact-head h1 .serif { display: block; }
+.page-head.contact-head { padding: clamp(118px, 9.5vw, 140px) 0 clamp(26px, 3vw, 44px); }
+.page-head.contact-head h1 { max-width: none; }
+.page-head.contact-head .lead { max-width: 76ch; margin-top: 18px; font-size: clamp(16px, 1.3vw, 18px); }
+.contact-head + .section.tight { padding-top: clamp(30px, 3.4vw, 52px); }
 .page-head .lead { max-width: 58ch; margin-top: 28px; font-size: 19.5px; color: var(--soft); }
 
 /* ---------- Not found ---------- */
